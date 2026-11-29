@@ -1,5 +1,5 @@
-number = 46
-slug = "e85-operators"
+number = 48
+slug = "e95-operators"
 status = "pending"
 description = "Per docs/mode-e.md: each and APL2's operator rules (derived functions, operat..."
 role = "production"

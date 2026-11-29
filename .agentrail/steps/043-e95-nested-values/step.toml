@@ -1,5 +1,5 @@
 number = 43
-slug = "e85-nested-values"
+slug = "e95-nested-values"
 status = "pending"
 description = "Per docs/plan.md and docs/mode-e.md: the nested array value for E in its own ..."
 role = "production"

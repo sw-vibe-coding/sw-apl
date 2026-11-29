@@ -1754,9 +1754,8 @@ What governs it:
 - **Nested arrays are a new value model,** not an extension of the
   flat one. Per "expand, don't squeeze", (E) gets its own crates
   (`components/e85/`) for the nested value, its primitives and its
-  operators, reached only through (E)'s profile; the shared core is
-  changed only where an interface must widen, and every such change
-  is proved neutral for the flat modes by reg-rs.
+  operators. (Amended 2026-11-28, below: (E) is a separate
+  implementation and the shared core is not edited for it.)
 
 What the first search found (2026-11-27; listings and catalog pages
 only, nothing downloaded):
@@ -1805,6 +1804,79 @@ strands); `e85-operators` (each, the APL2 operator rules,
 derived functions); `e85-selective` (selective assignment, the
 remaining primitives the manual lists); `e85-system` (the release's
 system functions, variables and commands).
+
+Owner, 2026-11-28: "you can make a separate implementation for APL2,
+possibly reusing some shared code, but copying it okay for a first
+pass. Do not risk changes to a-d and u." So (E) is its own
+interpreter, not a fifth profile on the shared core:
+
+- **A separate component,** `components/e85/`, with its own nested
+  value, lexer, parser, evaluator, display and session. Code from the
+  shared core is copied in where it serves and changed there freely;
+  depending on a shared crate unchanged is allowed, editing one for
+  (E) is not.
+- **The shared core and the A-D and U crates are not edited** by any
+  (E) step. Where (E) must be reached from the outside -- the CLI's
+  mode switch, the pages' timeline -- the change is a dispatch to the
+  (E) component and nothing more, and reg-rs, run unrebased, proves
+  every other mode unmoved. A step that needs anything more in shared
+  code stops and asks.
+- **Folding back later is optional.** Duplicated code is accepted for
+  the first pass; whether any of it is shared again afterwards is a
+  later decision, made only if it puts no flat mode at risk.
+
+Owner, 2026-11-29, on graphics: "we want to create a demo that was
+actually possible with APL2 on a 3279G", and then "We want to create
+our own equivalent to the GRAPHPAK workspace (a demonstratable
+subset)". So (E) gets a plotting workspace of our own, written in
+APL2 as defined functions, modeled on what IBM's GRAPHPAK manual
+describes and copying none of its code: line graphs (PLOT, VS, AND),
+titles and axis labels, bar and pie charts, colors, the scaling
+viewport and window as global variables, VIEW between the session and
+the graph. It reaches the screen the way GRAPHPAK did, through shared
+variables with auxiliary processor 126, which (E) provides as a
+processor drawing on the page's 3279 graphics field (32 by 80, Model
+3, eight colors). The GDDM call codes not given in IBM's manuals are
+ours, and labeled so in `docs/mode-e.md`. The owner also noted
+having used APL2 in the mid-1990s and asked whether (E) should be
+'95; settled below.
+
+## Owner direction (2026-11-29): (E) '95, GRAPHS, and the timeline
+
+The owner: "1. E'95 -- update the timeline: (1st add 1962 APL paper;
+change the 1985 (or 84?) to mention public availability of APL2, and
+then move E'95 to 1995 on the timeline); 2. GRAPHS".
+
+- **(E) is E '95:** APL2 Version 2 as the owner used it in the
+  mid-1990s, on a 3279 Model 3 under VM/CMS. This supersedes the '85
+  naming above; the letter stays E. The 1994 manuals become the source
+  of record -- the Language Reference (SH21-1061-01), the System
+  Services Reference (SH21-1054-01), Using the Supplied Routines
+  (SH21-1056-01), the Migration Guide -- with GRAPHPAK's guide for
+  the plotting workspace and the 1985 Introduction as background.
+  What Version 2 has, the diamond among it, is in scope; anything
+  taken from a manual later than 1995 is labeled so.
+- **The timeline:** Iverson's *A Programming Language* (1962) is
+  added; 1984's APL2 note says it went on sale, as an IBM Program
+  Product; and the 3279 picture moves from 1985 to 1995, as APL2
+  Version 2.
+- **GRAPHS** is the name of (E)'s plotting workspace, our own
+  equivalent of a demonstrable subset of GRAPHPAK, in library 2:
+  `)LOAD 2 GRAPHS`.
+
+Steps, renamed from `e85-` to `e95-`, with the graphics after the
+first page: `e95-sources` (the step under way); `e95-mode` (the
+separate component, `components/e95/`, with flat APL2 copied in and
+the CLI's dispatch); `e95-nested-values`; `e95-demo` (the first live
+page and the timeline's link); `e95-ap126` (auxiliary processor 126
+drawing on the page's 3279 graphics field); `e95-graphs` (GRAPHS:
+PLOT, VS, AND, TITLE, axis labels, CHART, PIECHART, USE, the
+viewport and window variables, VIEW, RESTORE, ERASE);
+`e95-structural`; `e95-operators`; `e95-selective`; `e95-system`.
+
+So `e85-mode` becomes the skeleton of that component (its session,
+the CLI's dispatch, clear-workspace defaults and the command set),
+and `e85-nested-values` builds its value model and display inside it.
 
 ## Owner direction (2026-09-29): the documents, checked against the code
 

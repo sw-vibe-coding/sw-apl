@@ -1,6 +1,6 @@
 number = 41
-slug = "e85-sources"
-status = "pending"
+slug = "e95-sources"
+status = "in-progress"
 description = "Per docs/plan.md owner direction 2026-11-27, (E) 85, APL2 Release 2 on the 32..."
 role = "production"
 context_files = []

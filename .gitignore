@@ -58,5 +58,13 @@ tests/reg-rs/*.tdb.lock
 # fixture library our own binary wrote, and it is tracked.
 /work/
 
+# Downloaded sources -- manuals, papers, scans -- are read in a
+# session's scratchpad, outside the repository, and never kept here:
+# sw-apl does not redistribute others' work (docs/citations.md lists
+# them). This is the guard if one is ever saved into the tree.
+*.pdf
+*.PDF
+/sources/
+
 # playwright-core for just check-pages, installed with npm install --no-save
 node_modules/

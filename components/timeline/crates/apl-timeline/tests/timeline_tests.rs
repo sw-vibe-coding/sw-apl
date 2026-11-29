@@ -314,6 +314,40 @@ fn the_built_demos_link_to_their_modes() {
     assert!(!c80.text.contains("IBM"), "{}", c80.text);
 }
 
+/// Iverson's book of 1962 opens APL's own history; APL2 goes on sale
+/// in 1984; and the 3279 is placed where the owner used APL2, in the
+/// mid-1990s, as E'95 (owner, 2026-11-29).
+#[test]
+fn apl_begins_in_1962_and_apl2_is_sold_from_1984_and_used_in_1995() {
+    let list = events(DATA).expect("data/timeline.json is a list of events");
+    let find = |title: &str| {
+        list.iter()
+            .find(|e| e.title.starts_with(title))
+            .unwrap_or_else(|| panic!("no {title}"))
+    };
+    let book = find("A Programming Language");
+    assert_eq!(book.when, "1962");
+    assert!(book.text.contains("Iverson"), "{}", book.text);
+    assert!(book.href.is_some(), "the book links to its text");
+    let apl2 = find("APL2 goes on sale");
+    assert_eq!(apl2.when, "1984");
+    assert!(apl2.text.contains("Program Product"), "{}", apl2.text);
+    let screen = list
+        .iter()
+        .find(|e| e.image.as_deref() == Some("machines/3279g.webp"))
+        .expect("the 3279 picture");
+    assert_eq!(screen.when, "1995");
+    assert!(
+        screen.title.starts_with("APL2 Version 2"),
+        "{}",
+        screen.title
+    );
+    assert!(
+        !list.iter().any(|e| e.when == "1985"),
+        "nothing left at 1985"
+    );
+}
+
 #[test]
 fn sw_cor24_apl_links_to_its_live_demo_and_says_so() {
     let list = events(DATA).expect("data/timeline.json is a list of events");

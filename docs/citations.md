@@ -107,6 +107,50 @@ of its decisions rests on.
   measured them from the IBM 029 manual A24-3332-1 (Columbia
   University's copy), Figure 8; `pages/keys029.json`, unchanged.
 
+## APL2 on the 3279G -- the (E) '95 mode
+
+Read in the session scratchpad, outside the repository, with the
+owner's leave; paraphrased in `mode-e.md`, never kept here.
+
+- **An Introduction to APL2**, SH20-9229-1, IBM, December 1985 (second
+  edition, Release 2 of program product 5668-899). Background: the
+  language as taught, the system commands,
+  the system functions and variables, and the appendix listing what
+  APL2 extended, added, changed and withdrew (pages 246-253), with
+  the Release 2 summary of amendments (page vii).
+  <https://bitsavers.org/pdf/ibm/apl/APL2/SH20-9229-1_An_Introduction_to_APL_2_Dec85.pdf>
+- **APL2 Programming: Language Reference**, SH21-1061-01, IBM,
+  February 1994 (Version 2). The source of record for (E) '95: the
+  language as APL2 Version 2 had it.
+  <https://bitsavers.org/pdf/ibm/apl/APL2/SH21-1061-01_APL2_Programming_-_Language_Reference_199402.pdf>
+- **APL2 Migration Guide**, SH21-1069-01, IBM, March 1994: APL2
+  compared with VS APL, feature by feature (chapter 3), and what
+  Version 2 changed from Version 1 -- which is how what came after
+  Release 2 (the diamond, in Version 2 Release 2) is told apart.
+  <https://bitsavers.org/pdf/ibm/apl/APL2/SH21-1069-01_APL2_Migration_Guide_V2R2_199403.pdf>
+- **IBM 3270 Information Display System: Color and Programmed
+  Symbols**, GA33-3056-0, IBM, September 1979: the 3279's models,
+  screen sizes, seven extended colors, highlighting and character
+  cell.
+  <https://bitsavers.org/pdf/ibm/3278/GA33-3056-0_3270_Information_Display_System_Color_and_Programmed_Symbols_3278_3279_3287_Sep1979.pdf>
+- **APL2 Programming: System Services Reference**, SH21-1054-01,
+  IBM, March 1994 (Version 2 Release 2). Auxiliary processor 126, the
+  GDDM processor: its control and data variables, request codes and
+  return code vector, and the workspaces built on it.
+  <http://bitsavers.trailing-edge.com/pdf/ibm/apl/APL2/SH21-1054-01_APL2_Programming_-_System_Services_Reference_V2R2_199403.pdf>
+- **APL2 Programming: Using the Supplied Routines**, SH21-1056-01,
+  IBM, March 1994. GDMX, the cover function for AP 126, with its
+  examples, and the other GDDM workspaces.
+  <http://bitsavers.trailing-edge.com/pdf/ibm/apl/APL2/SH21-1056-01_APL2_Programming_-_Using_the_Supplied_Routines_V2R2_199403.pdf>
+- **APL2 GRAPHPAK: User's Guide and Reference**, SH21-1074-02, IBM,
+  2017 (copyright 1980-2017). What GRAPHPAK's functions do, which
+  GRAPHS follows in a subset of its own; its examples were made on a
+  3279 Model 3, a 32 by 80 screen with an overlapping graphics field.
+  <http://bitsavers.trailing-edge.com/pdf/ibm/apl/APL2/SH21-1074-02_APL2_GRAPHPAK_-_Users_Guide_and_Reference_2017.pdf>
+- **APL2 at a Glance**, James A. Brown, Sandra Pakin and Raymond P.
+  Polivka, Prentice Hall, 1988. A textbook of APL2 through Release 3;
+  a copy the owner holds, read for examples.
+
 ## APL generally
 
 - **APL\360**, APL Wiki. <https://aplwiki.com/wiki/APL%5C360>

@@ -1,5 +1,5 @@
-number = 47
-slug = "e85-selective"
+number = 49
+slug = "e95-selective"
 status = "pending"
 description = "Per docs/mode-e.md: selective assignment and the remaining APL2 primitives th..."
 role = "production"
