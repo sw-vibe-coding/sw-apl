@@ -12,8 +12,14 @@ counts, deferred follow-ups), see
 narratives, see [`docs/saga.md`](docs/saga.md).
 
 
+## 2026-11-30
+
+- saga: complete e95-mode
+- feat(e95): sw-apl2, APL2's own interpreter and binary, the flat language (e95-mode)
+
 ## 2026-11-29
 
+- docs(changes): refresh CHANGES.md to HEAD
 - pages: publish 0c749b5 (the timeline: 1962, APL2 on sale in 1984, the 3279 at 1995)
 - saga: complete e95-sources
 - docs(e95): the APL2 sources read, mode-e.md, E '95 and GRAPHS (e95-sources)
