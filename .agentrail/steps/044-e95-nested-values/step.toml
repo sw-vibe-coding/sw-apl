@@ -1,8 +1,9 @@
 number = 44
 slug = "e95-nested-values"
-status = "in-progress"
+status = "completed"
 description = "Per docs/plan.md and docs/mode-e.md: the nested array value for E in its own ..."
 role = "production"
 context_files = []
 created_at = "2026-11-28T08:47:29"
-commits = []
+completed_at = "2026-12-01T09:04:09"
+commits = ["6b2890ca45101faeb88caf21d3dbfaf7b715215a"]
