@@ -14,6 +14,9 @@ narratives, see [`docs/saga.md`](docs/saga.md).
 
 ## 2026-11-30
 
+- saga: complete e95-apl2-differences
+- docs: apl2-differences.md, how APL2 differs from APL (e95-apl2-differences)
+- docs(changes): refresh CHANGES.md to HEAD
 - saga: complete e95-mode
 - feat(e95): sw-apl2, APL2's own interpreter and binary, the flat language (e95-mode)
 
