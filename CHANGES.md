@@ -12,8 +12,14 @@ counts, deferred follow-ups), see
 narratives, see [`docs/saga.md`](docs/saga.md).
 
 
+## 2026-12-01
+
+- saga: complete e95-nested-values
+- feat(e95): nested arrays and their display (e95-nested-values)
+
 ## 2026-11-30
 
+- docs(changes): refresh CHANGES.md to HEAD
 - saga: complete e95-apl2-differences
 - docs: apl2-differences.md, how APL2 differs from APL (e95-apl2-differences)
 - docs(changes): refresh CHANGES.md to HEAD
