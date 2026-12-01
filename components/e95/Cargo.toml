@@ -6,8 +6,12 @@
 members = [
     "crates/apl-e95-value",
     "crates/apl-e95-lex",
+    "crates/apl-e95-grid",
     "crates/apl-e95-display",
     "crates/apl-e95-state",
+    "crates/apl-e95-nest",
+    "crates/apl-e95-items",
+    "crates/apl-e95-native",
     "crates/apl-e95-apply",
     "crates/apl-e95-cell",
     "crates/apl-e95-bind",

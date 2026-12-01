@@ -1,0 +1,14 @@
+[package]
+name = "apl-e95-items"
+description = "sw-apl2 (E) '95: shape, reshape, ravel, catenate and indexing on any array, nested or mixed"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+apl-e95-value = { path = "../apl-e95-value" }
+
+[lints]
+workspace = true

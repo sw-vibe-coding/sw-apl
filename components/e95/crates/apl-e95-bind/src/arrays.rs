@@ -64,17 +64,12 @@ fn grouped(cells: &[&Cell], dop_next: bool) -> Option<(usize, Cell)> {
     })
 }
 
-/// `name←a`: a variable, a system variable, or `⎕←`, shown. Its value
-/// stays, shy.
+/// `name←a`, or `(A B)←a`, by the state. Its value stays, shy.
 fn assigned(cells: &[&Cell], st: &mut State) -> AplResult<Option<(usize, Cell)>> {
     let [Cell::Target(name, at), Cell::Asgn(_), Cell::Noun { a, .. }] = cells else {
         return Ok(None);
     };
-    match name.strip_prefix('⎕') {
-        Some("") => st.shown.push(a.clone()),
-        Some(sys) => st.set_sys(sys, a).map_err(|e| e.at(*at))?,
-        None => drop(st.vars.insert(name.clone(), a.clone())),
-    }
+    st.assign(name, a).map_err(|e| e.at(*at))?;
     Ok(Some((
         3,
         Cell::Noun {

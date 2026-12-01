@@ -2,7 +2,7 @@
 
 use std::collections::BTreeMap;
 
-use apl_e95_value::Array;
+use apl_e95_value::{AplError, AplResult, Array, ErrorKind};
 
 /// What a statement reads and changes.
 #[derive(Debug, Clone, PartialEq)]
@@ -47,5 +47,39 @@ impl State {
             pw: self.pw,
             ..State::default()
         }
+    }
+
+    /// `names←a`. One name: a variable, a system variable, or `⎕`,
+    /// whose value is shown. Several, separated by blanks, are a
+    /// vector assignment: each takes its item of `a`, or a scalar `a`.
+    ///
+    /// # Errors
+    /// LENGTH or RANK ERROR when `a` does not give each name one item;
+    /// what a system variable refuses.
+    pub fn assign(&mut self, names: &str, a: &Array) -> AplResult<()> {
+        let names: Vec<&str> = names.split(' ').collect();
+        if let [name] = names.as_slice() {
+            return self.set(name, a.clone());
+        }
+        if a.shape.len() > 1 {
+            return Err(AplError::new(ErrorKind::Rank));
+        }
+        if a.items.len() != 1 && a.items.len() != names.len() {
+            return Err(AplError::new(ErrorKind::Length));
+        }
+        for (k, name) in names.iter().enumerate() {
+            self.set(name, a.items[k.min(a.items.len() - 1)].array())?;
+        }
+        Ok(())
+    }
+
+    /// `name←a` for one name.
+    fn set(&mut self, name: &str, a: Array) -> AplResult<()> {
+        match name.strip_prefix('⎕') {
+            Some("") => self.shown.push(a),
+            Some(sys) => self.set_sys(sys, &a)?,
+            None => drop(self.vars.insert(name.to_string(), a)),
+        }
+        Ok(())
     }
 }

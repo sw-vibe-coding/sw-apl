@@ -31,12 +31,13 @@ fn numeric(cells: &[(String, bool)]) -> Vec<String> {
 }
 
 /// The widest of `texts`, in characters.
-fn widest<'a>(texts: impl Iterator<Item = &'a str>) -> usize {
+pub fn widest<'a>(texts: impl Iterator<Item = &'a str>) -> usize {
     texts.map(|t| t.chars().count()).max().unwrap_or(0)
 }
 
 /// How many blank lines come before row `r` of an array of `shape`:
 /// one for each axis above the rows whose plane it begins.
+#[must_use]
 pub fn gaps(shape: &[usize], r: usize) -> usize {
     if r == 0 {
         return 0;

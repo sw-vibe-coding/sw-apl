@@ -2,14 +2,15 @@
 
 use apl_e95_value::{Array, Item};
 
-use crate::cell::{cell, line};
-use crate::column::{align, gaps};
+use apl_e95_grid::{align, cell, gaps, line};
+
+use crate::nested::nested;
 
 /// The lines `a` displays as, at print precision `pp`.
 #[must_use]
 pub fn display(a: &Array, pp: usize) -> Vec<String> {
     if a.items.iter().any(|i| !i.simple()) {
-        return vec![nested(a, pp)];
+        return nested(a, pp);
     }
     if a.shape.len() < 2 {
         return vec![line(&a.items, pp)];
@@ -52,15 +53,4 @@ fn row(columns: &[Vec<String>], numeric: &[bool], r: usize) -> String {
         text.push_str(&column[r]);
     }
     text
-}
-
-/// A nested array, shown simply until (E) has APL2's nested display:
-/// each item on one line, set off by blanks.
-fn nested(a: &Array, pp: usize) -> String {
-    let texts: Vec<String> = a
-        .items
-        .iter()
-        .map(|i| display(&i.array(), pp).join(" "))
-        .collect();
-    format!(" {} ", texts.join("  "))
 }

@@ -6,8 +6,8 @@
 //! a number in it set off by a blank. Planes are separated by a blank
 //! line, and by one more for each axis above three.
 
-mod cell;
-mod column;
+mod block;
 mod layout;
+mod nested;
 
 pub use layout::display;

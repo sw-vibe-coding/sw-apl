@@ -1,0 +1,15 @@
+[package]
+name = "apl-e95-grid"
+description = "sw-apl2 (E) '95: the cells and columns a display is laid out in"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+apl-e95-value = { path = "../apl-e95-value" }
+apl-display = { path = "../../../display/crates/apl-display" }
+
+[lints]
+workspace = true

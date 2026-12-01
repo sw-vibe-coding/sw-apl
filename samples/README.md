@@ -226,3 +226,8 @@ diamonds.
 `99-life-95.apl` is Conway's life in (E) '95, a glider on a board that
 wraps: the flat form APL\360 could write, with two temporaries, and
 the one-expression APL2 form over the nine shifted boards at once.
+
+`99-nested-95.apl` shows (E) '95's nested arrays: the Language
+Reference's own display examples, enclose, disclose, first, depth,
+match, the scalar functions reaching into nested items, and vector
+assignment.

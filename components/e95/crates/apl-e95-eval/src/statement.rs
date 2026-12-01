@@ -5,7 +5,7 @@ use apl_e95_lex::{Kind, Tok, lex};
 use apl_e95_state::State;
 use apl_e95_value::{AplError, AplResult, Array, ErrorKind};
 
-use crate::bracket::brackets;
+use crate::bracket::{brackets, targets};
 use crate::push::cell;
 
 /// The statements of `line`, split at its diamonds, left to right.
@@ -31,21 +31,34 @@ pub fn evaluate(toks: &[Tok], st: &mut State) -> AplResult<Option<(Array, bool)>
     let mut stack = Vec::new();
     let mut i = toks.len();
     while i > 0 {
-        i -= 1;
-        if toks[i].kind == Kind::RBrack {
-            let (list, open) = brackets(toks, i, st)?;
-            stack.push(Cell::Idx(list, toks[open].at));
-            i = open;
-        } else {
-            let c = cell(&toks[i], stack.last(), st)?;
-            stack.push(c);
-        }
+        i = push(toks, i - 1, &mut stack, st)?;
         let dop_next = i > 0 && toks[i - 1].kind == Kind::Glyph('.');
         settle(&mut stack, st, dop_next)?;
     }
     stack.push(Cell::Edge);
     settle(&mut stack, st, false)?;
     finish(&stack)
+}
+
+/// Push the token at `i`, or the bracket or vector-assignment names
+/// that end there, and give back where the next token to push ends.
+fn push(toks: &[Tok], i: usize, stack: &mut Vec<Cell>, st: &mut State) -> AplResult<usize> {
+    let assigning = matches!(stack.last(), Some(Cell::Asgn(_)));
+    if toks[i].kind == Kind::RBrack {
+        let (list, open) = brackets(toks, i, st)?;
+        stack.push(Cell::Idx(list, toks[open].at));
+        return Ok(open);
+    }
+    if toks[i].kind == Kind::RParen
+        && assigning
+        && let Some((names, open)) = targets(toks, i)
+    {
+        stack.push(Cell::Target(names, toks[open].at));
+        return Ok(open);
+    }
+    let c = cell(&toks[i], stack.last(), st)?;
+    stack.push(c);
+    Ok(i)
 }
 
 /// What is left when the statement is bound: nothing, or one array.

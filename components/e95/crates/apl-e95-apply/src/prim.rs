@@ -21,6 +21,11 @@ pub(crate) fn monad_prim(
     r: &Array,
     st: &mut State,
 ) -> AplResult<Array> {
+    if axis.is_none()
+        && let Some(z) = apl_e95_native::monad(g, r, st)
+    {
+        return z;
+    }
     let axis = axis.map(simple).transpose()?;
     let mut env = Env {
         io: st.io,
@@ -40,6 +45,11 @@ pub(crate) fn dyad_prim(
     r: &Array,
     st: &mut State,
 ) -> AplResult<Array> {
+    if axis.is_none()
+        && let Some(z) = apl_e95_native::dyad(g, l, r, st)
+    {
+        return z;
+    }
     let axis = axis.map(simple).transpose()?;
     let mut env = Env {
         io: st.io,
@@ -56,6 +66,9 @@ pub(crate) fn dyad_prim(
 /// # Errors
 /// RANK, INDEX or DOMAIN ERROR from the indexing.
 pub fn index(a: &Array, indexes: &[Option<Array>], io: i64) -> AplResult<Array> {
+    if flat(a).is_none() || indexes.iter().flatten().any(|i| flat(i).is_none()) {
+        return apl_e95_items::index(a, indexes, io);
+    }
     let flat_indexes: Vec<Option<Flat>> = indexes
         .iter()
         .map(|i| i.as_ref().map(simple).transpose())

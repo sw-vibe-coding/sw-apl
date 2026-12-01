@@ -329,7 +329,9 @@ primitives serve its simple arrays unchanged.
 | The display: a simple vector's numbers set off by a blank, characters run together; each matrix column formatted on its own, points aligned; planes set apart | done | display tests |
 | Errors: the name, the line, a caret under the function | done | session tests |
 | `)CLEAR`, `)WSID`, `)VARS`, `)ERASE`, `)OFF` | done | session tests |
-| Nested arrays, depth, enclose, disclose, first, match, and their display | not done | |
+| Nested and mixed arrays: strands of any arrays; enclose, disclose and first; depth and match; shape, reshape, ravel, catenate and indexing on any array; the scalar functions reaching into nested items | done | nested tests, sample 99-nested-95 |
+| The display of nested arrays, as the Language Reference's chapter 2 examples show it | done | nested tests, sample 99-nested-95 |
+| Vector assignment, `(A B)←10 20` | done | nested tests, sample 99-nested-95 |
 | Each, defined functions and operators, the APL2 system functions, two carets | not done | |
 
 ## Restrictions

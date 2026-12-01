@@ -209,9 +209,20 @@ here as it goes.
 - **Monadic `⍕`** gives a simple character array that looks like the
   display, apart from wrapping at `⎕PW`.
 
-[LR]'s text layer garbles glyphs, so `e95-nested-values` reads these
-rules from the rendered pages and takes its tests from the examples
-there.
+[LR]'s text layer garbles glyphs, so these rules were read from the
+rendered pages, and its three examples are (E)'s tests. One of them
+has a row a blank wider than the others, which is taken as a slip of
+the typesetting.
+
+How many blanks set two columns of a nested array apart is not
+stated as a number in [LR]; it says only that they follow the items'
+structure, one fewer for character items. **Ours**, fitted to every
+example in [LR] and to [Intro]'s: each item has a weight -- none for
+a character scalar, one for a number or a character vector, two for
+any other vector or an enclosed item, three for a matrix (one less
+for a simple character array, one more per further axis) -- and two
+columns are set apart by the larger of their heaviest items'
+weights.
 
 ### Errors
 

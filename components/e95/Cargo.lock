@@ -87,6 +87,8 @@ dependencies = [
 name = "apl-e95-apply"
 version = "0.1.0"
 dependencies = [
+ "apl-e95-items",
+ "apl-e95-native",
  "apl-e95-state",
  "apl-e95-value",
  "apl-prims",
@@ -115,7 +117,7 @@ dependencies = [
 name = "apl-e95-display"
 version = "0.1.0"
 dependencies = [
- "apl-display",
+ "apl-e95-grid",
  "apl-e95-value",
 ]
 
@@ -131,7 +133,42 @@ dependencies = [
 ]
 
 [[package]]
+name = "apl-e95-grid"
+version = "0.1.0"
+dependencies = [
+ "apl-display",
+ "apl-e95-value",
+]
+
+[[package]]
+name = "apl-e95-items"
+version = "0.1.0"
+dependencies = [
+ "apl-e95-value",
+]
+
+[[package]]
 name = "apl-e95-lex"
+version = "0.1.0"
+dependencies = [
+ "apl-e95-value",
+]
+
+[[package]]
+name = "apl-e95-native"
+version = "0.1.0"
+dependencies = [
+ "apl-e95-items",
+ "apl-e95-nest",
+ "apl-e95-state",
+ "apl-e95-value",
+ "apl-prims",
+ "apl-prims-scalar",
+ "apl-value",
+]
+
+[[package]]
+name = "apl-e95-nest"
 version = "0.1.0"
 dependencies = [
  "apl-e95-value",

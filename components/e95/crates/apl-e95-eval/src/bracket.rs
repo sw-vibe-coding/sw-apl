@@ -60,3 +60,19 @@ fn list(toks: &[Tok], st: &mut State, at: usize) -> AplResult<Option<Array>> {
         None => Err(AplError::new(ErrorKind::Syntax).at(at)),
     }
 }
+
+/// The names of a vector assignment whose parenthesis closes at
+/// `close`, joined by blanks, and where it opens: only names may stand
+/// between the parentheses, two or more of them.
+#[must_use]
+pub fn targets(toks: &[Tok], close: usize) -> Option<(String, usize)> {
+    let open = (0..close).rev().find(|&k| toks[k].kind == Kind::LParen)?;
+    let names: Option<Vec<String>> = toks[open + 1..close]
+        .iter()
+        .map(|t| match &t.kind {
+            Kind::Name(n) => Some(n.clone()),
+            _ => None,
+        })
+        .collect();
+    names.filter(|n| n.len() > 1).map(|n| (n.join(" "), open))
+}

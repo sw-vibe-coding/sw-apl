@@ -1,0 +1,20 @@
+[package]
+name = "apl-e95-native"
+description = "sw-apl2 (E) '95: the functions (E) does itself, not the shared primitives"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+apl-e95-value = { path = "../apl-e95-value" }
+apl-e95-state = { path = "../apl-e95-state" }
+apl-e95-nest = { path = "../apl-e95-nest" }
+apl-e95-items = { path = "../apl-e95-items" }
+apl-value = { path = "../../../value/crates/apl-value" }
+apl-prims = { path = "../../../prims/crates/apl-prims" }
+apl-prims-scalar = { path = "../../../prims/crates/apl-prims-scalar" }
+
+[lints]
+workspace = true
