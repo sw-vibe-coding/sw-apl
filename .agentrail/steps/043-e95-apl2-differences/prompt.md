@@ -1,0 +1,1 @@
+Owner request 2026-11-30: capture the list of differences between APL (APL360, APLSV, VS APL) and APL2 in docs/apl2-differences.md, from the 1985 Introduction appendix, the 1994 Migration Guide and Language Reference, paraphrased, with what is Version 2 marked.
