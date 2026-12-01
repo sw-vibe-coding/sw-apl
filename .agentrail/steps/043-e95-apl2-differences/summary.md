@@ -1,0 +1,1 @@
+docs/apl2-differences.md: the differences between APL (APL360, APLSV, VS APL) and APL2 by area, paraphrased from the 1985 Introduction, 1994 Migration Guide and Language Reference, Version 2 items marked, and what is not APL2 (trains, dfns, tally, rank)
