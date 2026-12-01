@@ -1,0 +1,14 @@
+[package]
+name = "apl-e95-value"
+description = "sw-apl2 (E) '95: APL2's array, whose items may be arrays, and its bridge to the shared flat array"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+apl-value = { path = "../../../value/crates/apl-value" }
+
+[lints]
+workspace = true

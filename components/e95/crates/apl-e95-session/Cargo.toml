@@ -1,0 +1,17 @@
+[package]
+name = "apl-e95-session"
+description = "sw-apl2 (E) '95: the session, a line in and what APL2 shows back"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+apl-e95-value = { path = "../apl-e95-value" }
+apl-e95-state = { path = "../apl-e95-state" }
+apl-e95-eval = { path = "../apl-e95-eval" }
+apl-e95-display = { path = "../apl-e95-display" }
+
+[lints]
+workspace = true

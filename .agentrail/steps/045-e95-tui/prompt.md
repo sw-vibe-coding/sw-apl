@@ -1,0 +1,1 @@
+Per docs/plan.md owner direction 2026-11-30: sw-apl2 --tui, the E session full screen in the terminal as the 3279 Model 3 showed it (32 rows of 80, its colors, the input line at the bottom), over the same session as the line-by-line CLI. In components/e95 only. TDD for what is testable without a terminal.

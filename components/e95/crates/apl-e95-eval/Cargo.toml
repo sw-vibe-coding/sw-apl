@@ -1,0 +1,18 @@
+[package]
+name = "apl-e95-eval"
+description = "sw-apl2 (E) '95: a statement evaluated as APL2 binds it"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+apl-e95-value = { path = "../apl-e95-value" }
+apl-e95-lex = { path = "../apl-e95-lex" }
+apl-e95-state = { path = "../apl-e95-state" }
+apl-e95-apply = { path = "../apl-e95-apply" }
+apl-e95-bind = { path = "../apl-e95-bind" }
+
+[lints]
+workspace = true

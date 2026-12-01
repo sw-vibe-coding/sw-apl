@@ -1,0 +1,30 @@
+MODES:
+  sw-apl2                Interactive session when stdin is a terminal.
+                         Input is typed at a six-space indent and
+                         output starts in column one, as APL2 shows a
+                         session. )OFF or end of input ends it.
+  sw-apl2 -f FILE        Batch: run FILE line by line, echoing each
+                         input line at the indent so the transcript
+                         reads like a session. Stops at )OFF.
+  sw-apl2 < FILE         Batch from stdin (same as -f).
+
+THE LANGUAGE:
+  IBM APL2, Version 2, as on a 3279 under VM/CMS: the (E) '95 mode of
+  sw-apl, a clean-room interpreter following IBM's manuals, not
+  another APL's behavior. Statements bind as APL2 binds them: a
+  bracket indexes the array just on its left, so 4 5 6[3] is a RANK
+  ERROR; arrays side by side form a vector; diamonds separate
+  statements on a line. Each column of a matrix is formatted on its
+  own. docs/mode-e.md says what is IBM's and what is ours. sw-apl,
+  the other binary, has the modes (A) to (D) and (U).
+
+AI CODING AGENT INSTRUCTIONS:
+  1. Run `sw-apl2 -f samples/NAME-95.apl` to see a transcript; every
+     (E) sample begins with ⍝!MODES (E) and ends with )OFF.
+  2. Pipe statements on stdin for one-off checks:
+       printf '2+2\n)OFF\n' | sw-apl2
+  3. Use --no-echo when comparing raw output against another APL.
+  4. Regression baselines live in tests/reg-rs; run
+     scripts/reg.sh run -q before claiming behavior is unchanged.
+  5. The (E) crates are components/e95; nothing shared is edited for
+     (E) (docs/plan.md).

@@ -1,0 +1,17 @@
+[package]
+name = "apl-e95-bind"
+description = "sw-apl2 (E) '95: the cells of a statement and how APL2 binds them"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+apl-e95-value = { path = "../apl-e95-value" }
+apl-e95-state = { path = "../apl-e95-state" }
+apl-e95-cell = { path = "../apl-e95-cell" }
+apl-e95-apply = { path = "../apl-e95-apply" }
+
+[lints]
+workspace = true

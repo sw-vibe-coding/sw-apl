@@ -1,0 +1,28 @@
+# The (E) '95 mode: IBM APL2, Version 2, on a 3279 Model 3, as its own
+# interpreter and its own binary, sw-apl2 (docs/mode-e.md, docs/plan.md).
+# The shared crates are used unchanged where they serve; nothing here
+# is reached from sw-apl.
+[workspace]
+members = [
+    "crates/apl-e95-value",
+    "crates/apl-e95-lex",
+    "crates/apl-e95-display",
+    "crates/apl-e95-state",
+    "crates/apl-e95-apply",
+    "crates/apl-e95-cell",
+    "crates/apl-e95-bind",
+    "crates/apl-e95-eval",
+    "crates/apl-e95-session",
+    "crates/sw-apl2",
+]
+resolver = "2"
+
+[workspace.package]
+edition = "2024"
+license = "MIT"
+version = "0.1.0"
+authors = ["Michael A Wright"]
+repository = "https://github.com/sw-vibe-coding/sw-apl"
+
+[workspace.lints.clippy]
+pedantic = "warn"

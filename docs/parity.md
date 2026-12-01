@@ -312,6 +312,26 @@ the tables above pin; these rows are the run around it.
 | The demo decks: domino, a program, typos, life, a sine plot, primes, statistics, sorting, each running to its end | done | web tests, samples 99-*-74 |
 | A deck from nothing: New deck with its control cards; buttons for `@RUN`, `@APL,I`, `@FIN`; idioms punched a card at a time; a `$` spelling chosen, punched | done | check-punch, check-pages |
 
+## (E) '95
+
+(E) is modeled on IBM APL2, Version 2, on a 3279 (`mode-e.md`). It is
+its own interpreter and its own binary, `sw-apl2`; the shared
+primitives serve its simple arrays unchanged.
+
+| Feature | (E) '95 | Pinned by |
+| --- | --- | --- |
+| `sw-apl2`: a session at the six-space indent, `-f FILE` or stdin in batch, `-V` with the build | done | sample 99-flat-95 |
+| Names with lower-case letters, digits, `¯` and `_`; a comment after a statement; `⋄` between statements | done | lex tests, session tests |
+| Binding as APL2 binds: a bracket indexes the array just on its left, so `4 5 6[3]` is a RANK ERROR; arrays side by side, names among them, make a vector; a dyadic operator's right operand before a strand | done | session tests, sample 99-flat-95 |
+| The scalar functions, `⍴ ⍳ , ↑ ↓ ⌽ ⊖ ⍉ ∊ ⍋ ⍒ ? ⊥ ⊤ ⌹` and indexing on simple arrays, through the shared primitives | done | session tests |
+| Reduce, scan, replicate, expand, the outer and inner products, with an axis | done | session tests |
+| `⎕IO`, `⎕CT`, `⎕PP`, `⎕PW`, `⎕RL` with a clear workspace's values; `⎕←` | done | state tests, session tests |
+| The display: a simple vector's numbers set off by a blank, characters run together; each matrix column formatted on its own, points aligned; planes set apart | done | display tests |
+| Errors: the name, the line, a caret under the function | done | session tests |
+| `)CLEAR`, `)WSID`, `)VARS`, `)ERASE`, `)OFF` | done | session tests |
+| Nested arrays, depth, enclose, disclose, first, match, and their display | not done | |
+| Each, defined functions and operators, the APL2 system functions, two carets | not done | |
+
 ## Restrictions
 
 What sw-apl does not do, and will not. Each follows from a decision

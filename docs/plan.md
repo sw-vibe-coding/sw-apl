@@ -1874,6 +1874,29 @@ PLOT, VS, AND, TITLE, axis labels, CHART, PIECHART, USE, the
 viewport and window variables, VIEW, RESTORE, ERASE);
 `e95-structural`; `e95-operators`; `e95-selective`; `e95-system`.
 
+## Owner direction (2026-11-30): sw-apl2, a CLI of its own for (E)
+
+The owner: "goal: to be able to have an sw-apl2 CLI that runs in a
+terminal, with optional TUI, so sw-apl CLI has modes A-D, and
+sw-apl2 has one mode, E."
+
+- **Two binaries.** `sw-apl` keeps the modes it has, (A) to (D) and
+  the punched-card (U), and gains no (E): its code is not touched for
+  (E), not even to dispatch. `sw-apl2` is (E)'s own binary, built in
+  `components/e95/`, with one mode and no `--mode`: a terminal
+  session, line by line like `sw-apl`'s, and batch with `-f FILE`.
+- **An optional TUI.** `sw-apl2 --tui` shows the session full screen
+  in the terminal, as the 3279 Model 3 showed it: 32 rows of 80, its
+  colors, the input line at the bottom. It is a step of its own,
+  `e95-tui`, after the first live page.
+- **reg-rs** runs (E)'s samples with `sw-apl2 -f`: a sample whose
+  first line is `⍝!MODES (E)` is (E)'s.
+- **The shared crates are used unchanged where they serve.** (E)
+  calls the core's primitives (`apl-prims`), number formatting and
+  scalar functions through a bridge on its simple arrays, and does
+  in its own crates what APL2 does differently -- its parser, its
+  nested value, its display. Nothing shared is edited.
+
 So `e85-mode` becomes the skeleton of that component (its session,
 the CLI's dispatch, clear-workspace defaults and the command set),
 and `e85-nested-values` builds its value model and display inside it.

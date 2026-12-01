@@ -1,0 +1,17 @@
+[package]
+name = "apl-e95-apply"
+description = "sw-apl2 (E) '95: a function applied to its arguments"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+apl-e95-value = { path = "../apl-e95-value" }
+apl-e95-state = { path = "../apl-e95-state" }
+apl-value = { path = "../../../value/crates/apl-value" }
+apl-prims = { path = "../../../prims/crates/apl-prims" }
+
+[lints]
+workspace = true

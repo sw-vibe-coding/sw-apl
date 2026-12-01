@@ -215,3 +215,14 @@ printer; `99-primes-74.deck`, the primes to 100, their gaps and the
 twin primes; `99-stats-74.deck`, a class's scores, mean, median,
 standard deviation and a bar chart; and `99-sort-74.deck`, numbers
 sorted up and down and names put in alphabetical order.
+
+`99-flat-95.apl` is (E) '95's: IBM APL2, Version 2, run by its own
+binary with `sw-apl2 -f samples/99-flat-95.apl` (docs/mode-e.md). It
+shows the flat language read the way APL2 reads it: each column of a
+matrix formatted on its own, brackets binding before a strand, so
+`4 5 6[3]` is a RANK ERROR, and statements sharing a line between
+diamonds.
+
+`99-life-95.apl` is Conway's life in (E) '95, a glider on a board that
+wraps: the flat form APL\360 could write, with two temporaries, and
+the one-expression APL2 form over the nine shifted boards at once.

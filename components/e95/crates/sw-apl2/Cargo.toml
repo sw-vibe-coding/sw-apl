@@ -1,0 +1,24 @@
+[package]
+name = "sw-apl2"
+description = "sw-apl2: (E) '95, IBM APL2 Version 2 as on a 3279 -- terminal session and batch runner"
+edition.workspace = true
+rust-version = "1.89"
+license.workspace = true
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "sw-apl2"
+path = "src/main.rs"
+
+[dependencies]
+apl-e95-session = { path = "../apl-e95-session" }
+clap = { version = "4", features = ["derive"] }
+
+[lints]
+workspace = true
+
+[build-dependencies]
+hostname = "0.4"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }

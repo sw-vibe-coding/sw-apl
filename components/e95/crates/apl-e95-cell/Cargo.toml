@@ -1,0 +1,15 @@
+[package]
+name = "apl-e95-cell"
+description = "sw-apl2 (E) '95: the cells of a statement being bound, and their stack"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+apl-e95-value = { path = "../apl-e95-value" }
+apl-e95-apply = { path = "../apl-e95-apply" }
+
+[lints]
+workspace = true

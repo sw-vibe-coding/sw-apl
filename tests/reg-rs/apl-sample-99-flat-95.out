@@ -1,0 +1,64 @@
+      ⍝!MODES (E)
+      ⍝ (E) '95, APL2 Version 2: the flat language, read the way APL2 reads
+      ⍝ it. Each column of a matrix is formatted on its own; brackets bind
+      ⍝ before a strand; statements may share a line, set apart by diamonds.
+      2+3
+5
+      10-2×3
+4
+      ÷3
+0.3333333333
+      3 4⍴⍳12
+1  2  3  4
+5  6  7  8
+9 10 11 12
+      2 2⍴1 100 2.5 3
+1   100
+2.5   3
+      'CAN''T'
+CAN'T
+      A←2 3 ⋄ B←10 ⋄ A+B
+12 13
+      +/⍳10
+55
+      +\⍳5
+1 3 6 10 15
+      1 2 3∘.×1 2 3
+1 2 3
+2 4 6
+3 6 9
+      1 2 3+.×4 5 6
+32
+      1 0 1/'ABC'
+AC
+      (4 5 6)[3]
+6
+      'ABCDEFGH'[8 5 1 4]
+HEAD
+      4 5 6[3]
+RANK ERROR
+      4 5 6[3]
+          ^
+      M←3 4⍴⍳12
+      M[2 3;1 4]
+5  8
+9 12
+      +⌿M
+15 18 21 24
+      ⎕IO←0 ⋄ ⍳3
+0 1 2
+      ⎕IO←1
+      X←⎕←'SHOWN'
+SHOWN
+      1 2 3+4 5
+LENGTH ERROR
+      1 2 3+4 5
+           ^
+      )WSID
+CLEAR WS
+      )VARS
+A  B  M  X
+      )CLEAR
+CLEAR WS
+      )VARS
+      )OFF

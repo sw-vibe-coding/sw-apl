@@ -1,0 +1,15 @@
+[package]
+name = "apl-e95-display"
+description = "sw-apl2 (E) '95: APL2's default display of an array"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+apl-e95-value = { path = "../apl-e95-value" }
+apl-display = { path = "../../../display/crates/apl-display" }
+
+[lints]
+workspace = true

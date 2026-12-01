@@ -86,9 +86,10 @@ literate: release
 check-literate: release
     ./scripts/check-literate.sh
 
-# Build the release binaries: sw-apl, sw-apl-server, aplterm.
+# Build the release binaries: sw-apl, sw-apl2, sw-apl-server, aplterm.
 release:
     cd components/cli && cargo build --release -p sw-apl
+    cd components/e95 && cargo build --release -p sw-apl2
     cd components/web && cargo build --release -p sw-apl-server
     cd components/term && cargo build --release -p aplterm
 
