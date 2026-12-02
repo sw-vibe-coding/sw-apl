@@ -1,6 +1,6 @@
 number = 45
 slug = "e95-demo"
-status = "pending"
+status = "in-progress"
 description = "Per docs/plan.md owner direction 2026-11-28 (E sooner): demo.html?mode=E on a..."
 role = "production"
 context_files = []

@@ -199,6 +199,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "apl-e95-web"
+version = "0.1.0"
+dependencies = [
+ "apl-e95-session",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "apl-glyphs"
 version = "0.1.0"
 dependencies = [

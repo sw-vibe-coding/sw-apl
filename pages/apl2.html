@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<!-- Ask every cache for this page afresh: it fetches version.txt
+     uncached and stamps everything it loads. -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>sw-apl: E '95</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="IBM APL2, Version 2, on a 3279 color display: a clean-room interpreter running in this tab.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  /* APL385 Unicode, public domain, by Adrian Smith: the screen's
+     glyphs. */
+  @font-face {
+    font-family: "APL385 Unicode";
+    src: local("APL385 Unicode"), url("redistributed/apl385-font/APL385.woff2") format("woff2");
+    font-display: swap;
+  }
+  :root { color-scheme: light dark; --paper: #fbf7ef; --ink: #2b2118; --rule: #d8cdb8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #17130e; --ink: #e8dfd0; --rule: #3a3229; }
+  }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.45 system-ui, sans-serif; }
+  header {
+    padding: .4rem 1rem; border-bottom: 1px solid var(--rule);
+    font-size: 13px; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap;
+  }
+  header .name { opacity: .8; color: inherit; text-decoration: none; }
+  header .name:hover { text-decoration: underline; }
+  header .mode { font-weight: 600; }
+  main { max-width: 64rem; margin: 0 auto; padding: 1rem; display: grid; gap: 1rem; }
+  .bar { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+  button, select {
+    font: inherit; padding: .3rem .7rem; border-radius: .3rem;
+    border: 1px solid var(--rule); background: var(--paper); color: var(--ink);
+  }
+  /* The 3279 Model 3's screen: 32 rows of 80 characters, green on
+     black; the last row is where the input is typed. */
+  #screen {
+    --cell: min(1.2vw, 15px);
+    background: #050805; color: #3fdc5a; border-radius: .6rem;
+    padding: 1rem; overflow: hidden; box-shadow: inset 0 0 2rem #000;
+    font: var(--cell)/1.25 "APL385 Unicode", ui-monospace, monospace;
+    width: 80ch; max-width: calc(100% - 2rem);
+  }
+  #lines { margin: 0; white-space: pre; height: calc(31 * 1.25em); overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
+  #lines .in { color: #46e8e0; }
+  #lines .err { color: #ff5050; }
+  #input {
+    width: 100%; box-sizing: border-box; margin: 0; padding: 0; border: 0; outline: 0;
+    background: transparent; color: #46e8e0; caret-color: #fff;
+    font: inherit; white-space: pre;
+  }
+  #glyphs { display: flex; flex-wrap: wrap; gap: .2rem; }
+  #glyphs button { font: 18px "APL385 Unicode", ui-monospace, monospace; padding: .1rem .45rem; min-width: 2rem; }
+  .about { font-size: 13px; opacity: .85; max-width: 46rem; }
+  .about code { font-family: "APL385 Unicode", ui-monospace, monospace; }
+  figure { margin: 0; }
+  figure img { max-width: 18rem; border-radius: .4rem; }
+</style>
+<header>
+  <a class="name" href="index.html" title="The timeline, where the other modes are">sw-apl</a>
+  <span class="mode">E '95</span>
+  <span>IBM APL2, Version 2, on a 3279 color display</span>
+</header>
+<main>
+  <div id="screen" aria-label="The 3279's screen">
+    <pre id="lines" aria-live="polite"></pre>
+    <input id="input" aria-label="Input" autocomplete="off" autocapitalize="off" spellcheck="false" value="      ">
+  </div>
+  <div class="bar">
+    <label>Try <select id="try"><option value="">an APL2 expression…</option></select></label>
+  </div>
+  <div id="glyphs" aria-label="APL characters: choose one to type it"></div>
+  <p class="about">
+    Type at the six-space indent and press Enter. Hold Alt (Option) and
+    press a key for the APL character on it, as the APL keyboard has
+    them: Alt R for <code>⍴</code>, Alt I for <code>⍳</code>, Alt Z for
+    <code>⊂</code>; or choose a character above. Up and down bring back
+    earlier lines.
+  </p>
+  <p class="about">
+    This is APL2's language with nested arrays: <code>(1 2 3) (4 5) 6</code>
+    is a vector of three items; <code>⊂</code> encloses, <code>⊃</code>
+    discloses, <code>↑</code> takes the first item, <code>≡</code> is
+    depth and match, and the scalar functions reach into nested items.
+    <code>)CLEAR</code>, <code>)WSID</code>, <code>)VARS</code>,
+    <code>)ERASE</code> and <code>)OFF</code> are the commands. The same
+    interpreter runs in a terminal as <code>sw-apl2</code>.
+  </p>
+  <figure>
+    <img src="machines/3279g.webp" alt="An IBM 3279 color display">
+  </figure>
+</main>
+<script type="module">
+  // Everything is fetched at the build version.txt names, as the
+  // other pages do, so the page and its WebAssembly cannot drift.
+  const version = await fetch("version.txt", { cache: "no-store" })
+    .then((r) => (r.ok ? r.text() : ""))
+    .catch(() => "");
+  const query = new URLSearchParams({ ts: String(Date.now()) });
+  if (version.trim()) query.set("v", version.trim());
+  await import(`./apl2.js?${query}`);
+</script>

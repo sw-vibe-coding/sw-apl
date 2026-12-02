@@ -1,0 +1,10 @@
+//! (E) '95 in a browser: the page sends a line and gets back what the
+//! session shows, as text. What it asks of the WebAssembly is here,
+//! plain Rust and tested natively; only the exports are wasm's.
+
+mod screen;
+
+pub use screen::{OFF, reply};
+
+#[cfg(target_arch = "wasm32")]
+mod wasm;

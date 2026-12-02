@@ -214,14 +214,14 @@ fn the_strip_is_no_taller_than_its_tallest_box_a_side() {
 }
 
 #[test]
-fn the_five_demos_are_named_link_their_modes_and_say_so() {
+fn the_six_demos_are_named_link_their_modes_and_say_so() {
     let list = events(DATA).expect("data/timeline.json is a list of events");
     let demos: Vec<&Event> = list.iter().filter(|e| e.demo.is_some()).collect();
     let names: Vec<&str> = demos
         .iter()
         .map(|e| &e.demo.as_deref().unwrap_or("")[..4])
         .collect();
-    assert_eq!(names, ["A'70", "U'74", "B'75", "C'80", "D'83"]);
+    assert_eq!(names, ["A'70", "U'74", "B'75", "C'80", "D'83", "E'95"]);
     for demo in demos {
         let tip = demo.tip.as_deref().unwrap_or("");
         assert!(tip.starts_with("My live demo of "), "{tip}");
@@ -292,7 +292,7 @@ fn the_free_apls_and_the_coprocessor_are_there() {
     assert!(pc.text.contains("8087"), "{}", pc.text);
 }
 
-/// The four built modes are live: each links to its demo by its mode
+/// The built modes are live: each links to its demo by its mode
 /// letter and says nothing of coming soon.
 #[test]
 fn the_built_demos_link_to_their_modes() {
@@ -302,7 +302,13 @@ fn the_built_demos_link_to_their_modes() {
             .find(|e| e.demo.as_deref().is_some_and(|d| d.starts_with(name)))
             .unwrap_or_else(|| panic!("no {name}"))
     };
-    for (name, mode) in [("A'70", 'A'), ("B'75", 'B'), ("C'80", 'C'), ("D'83", 'D')] {
+    for (name, mode) in [
+        ("A'70", 'A'),
+        ("B'75", 'B'),
+        ("C'80", 'C'),
+        ("D'83", 'D'),
+        ("E'95", 'E'),
+    ] {
         let e = demo(name);
         let href = format!("demo.html?mode={mode}");
         assert_eq!(e.href.as_deref(), Some(href.as_str()), "{name}");

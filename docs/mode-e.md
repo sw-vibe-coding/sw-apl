@@ -69,8 +69,9 @@ kept in the repository.
   - ATTENTION is the 3270's PA2 key; on the page it is a button and a
     key. **Ours.**
 - **The session manager's colors** are not given in any manual we
-  have. Input, output and messages each get one of the 3279's colors,
-  chosen when the page is built. **Ours.**
+  have. Input, output and messages each get one of the 3279's colors:
+  on the page, input is turquoise, output green and an error's message
+  red, on black. **Ours.**
 
 ## The language
 

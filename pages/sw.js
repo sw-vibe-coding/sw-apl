@@ -29,6 +29,7 @@ const CACHE = `sw-apl-${VERSION || "unstamped"}`;
 const SHELL = [
   "./", "demo.html", "coming-soon.html", "deck.html", "deck.js", "card029.js", "punch029.js", "keyboard029.js", "job74.js", "helpers74.js", "idioms74.js", "keys029.json",
   "u74/apl_u74_web.js", "u74/apl_u74_web_bg.wasm",
+  "apl2.html", "apl2.js", "e95/apl_e95_web.js", "e95/apl_e95_web_bg.wasm",
   "timeline/apl_timeline_web.js", "timeline/apl_timeline_web_bg.wasm",
   "machines/70.webp", "machines/5100.webp", "machines/80.webp", "machines/83.webp",
   "machines/1053.webp", "machines/029.webp", "machines/3279g.webp", "machines/cor24.webp",

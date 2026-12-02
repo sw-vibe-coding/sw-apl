@@ -17,6 +17,7 @@ members = [
     "crates/apl-e95-bind",
     "crates/apl-e95-eval",
     "crates/apl-e95-session",
+    "crates/apl-e95-web",
     "crates/sw-apl2",
 ]
 resolver = "2"

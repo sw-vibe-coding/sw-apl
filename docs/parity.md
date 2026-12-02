@@ -332,6 +332,7 @@ primitives serve its simple arrays unchanged.
 | Nested and mixed arrays: strands of any arrays; enclose, disclose and first; depth and match; shape, reshape, ravel, catenate and indexing on any array; the scalar functions reaching into nested items | done | nested tests, sample 99-nested-95 |
 | The display of nested arrays, as the Language Reference's chapter 2 examples show it | done | nested tests, sample 99-nested-95 |
 | Vector assignment, `(A B)←10 20` | done | nested tests, sample 99-nested-95 |
+| The live page, `apl2.html`: the 3279's screen, 31 lines and the input line at the six-space indent; Alt with a key or the palette for the APL characters; the history on the arrow keys; Try examples | done | check-pages |
 | Each, defined functions and operators, the APL2 system functions, two carets | not done | |
 
 ## Restrictions

@@ -154,6 +154,12 @@ pages:
       wasm-pack build --release --target web --no-pack \
         --out-dir ../../../../pages/u74
     rm -f pages/u74/.gitignore pages/u74/*.d.ts
+    # (E) '95's page, apl2.html: sw-apl2's session, in its own
+    # WebAssembly.
+    cd components/e95/crates/apl-e95-web && \
+      wasm-pack build --release --target web --no-pack \
+        --out-dir ../../../../pages/e95
+    rm -f pages/e95/.gitignore pages/e95/*.d.ts
     # The version every file below demo.html is fetched at. It is a
     # digest of what a visitor actually runs, so a rebuild that
     # changed nothing does not invalidate a cache, and one that

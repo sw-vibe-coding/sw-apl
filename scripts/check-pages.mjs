@@ -1388,7 +1388,7 @@ self.onmessage = async (event) => { self.onmessage = null; await init(); start(e
     const a70 = demo("A'70")?.getBoundingClientRect();
     return {
       callouts: boxes.length,
-      links: ["A'70", "U'74", "B'75", "C'80", "D'83"].map((n) => demo(n)?.querySelector('a')?.getAttribute('href')),
+      links: ["A'70", "U'74", "B'75", "C'80", "D'83", "E'95"].map((n) => demo(n)?.querySelector('a')?.getAttribute('href')),
       future: boxes.filter((b) => b.querySelector('.shot')?.dataset.tip === 'Future demo').length,
       a70: Boolean(a70) && a70.left >= 0 && a70.right <= innerWidth,
       broken: [...document.images].filter((i) => !i.naturalWidth).length,
@@ -1402,11 +1402,11 @@ self.onmessage = async (event) => { self.onmessage = null; await init(); start(e
   check('the root is the timeline, every callout drawn and every picture loaded',
     seen.callouts > 30 && seen.broken === 0, JSON.stringify(seen));
   check("it opens with the A'70 demo whole in view", seen.a70, JSON.stringify(seen));
-  check('its five live demos link to the demo, a mode each',
-    seen.links.join() === 'demo.html?mode=A,demo.html?mode=U,demo.html?mode=B,demo.html?mode=C,demo.html?mode=D',
+  check('its six live demos link to the demo, a mode each',
+    seen.links.join() === 'demo.html?mode=A,demo.html?mode=U,demo.html?mode=B,demo.html?mode=C,demo.html?mode=D,demo.html?mode=E',
     JSON.stringify(seen.links));
-  // APL\1130 and APL2; Maryland APL's and sw-cor24-apl's demos are live.
-  check('two pictures say Future demo', seen.future === 2, JSON.stringify(seen));
+  // APL\1130; the others' demos are live.
+  check('one picture says Future demo', seen.future === 1, JSON.stringify(seen));
   check('the legend has the owner\'s years', seen.legend, JSON.stringify(seen));
   // Text size comes first (owner, 2026-11-10): the strip is drawn smaller
   // to fit no further than 90 per cent, and the page scrolls past that;
@@ -1565,6 +1565,50 @@ self.onmessage = async (event) => { self.onmessage = null; await init(); start(e
   check('every idiom punched into a new deck runs without an error',
     !ran.includes('ERROR') && ran.includes('HELLO, WORLD') && ran.includes('END OF RUN'), ran.slice(-600));
   check('nothing on the deck page is missing', missed.length === 0, missed.join());
+  await context.close();
+}
+
+// (E) '95, IBM APL2 on a 3279: the timeline's link reaches apl2.html,
+// where a line typed is answered, the palette types its character, and
+// every Try example runs, the one labeled as an error the only error.
+{
+  const context = await fastContext({ viewport: { width: 1280, height: 900 } });
+  const page = await context.newPage();
+  const missed = [];
+  page.on('response', (r) => { if (r.status() >= 400) missed.push(r.url()); });
+  await page.goto(`${url}?mode=E`, { waitUntil: 'load' });
+  await page.waitForURL(/apl2\.html$/, { timeout: 10000 }).catch(() => {});
+  check('mode E is the APL2 page', page.url().endsWith('apl2.html'), page.url());
+  const screen = () => page.evaluate(() => document.getElementById('lines').textContent);
+  const enter = async (text) => {
+    const before = (await screen()).length;
+    await page.fill('#input', `      ${text}`);
+    await page.press('#input', 'Enter');
+    await page.waitForFunction((n) => document.getElementById('lines').textContent.length > n, before,
+      { timeout: 20000 }).catch(() => {});
+    return (await screen()).slice(before);
+  };
+  const shown = await enter("(1 2 3) (4 5) 6 (7 8 9 10)");
+  check('a nested vector is answered as APL2 displays it',
+    shown.includes(' 1 2 3  4 5  6  7 8 9 10 '), JSON.stringify(shown));
+  check('and the prompt waits six spaces in',
+    await page.inputValue('#input') === '      ', JSON.stringify(await page.inputValue('#input')));
+  await page.click('#glyphs button >> text=⍴');
+  check('the palette types its character',
+    await page.inputValue('#input') === '      ⍴', JSON.stringify(await page.inputValue('#input')));
+  const names = await page.evaluate(() => [...document.getElementById('try').options].slice(1)
+    .map((o) => [o.value, o.textContent]));
+  const wrong = [];
+  for (const [value, name] of names) {
+    await page.selectOption('#try', value);
+    const line = await page.inputValue('#input');
+    const out = await enter(line.trim());
+    const erred = /ERROR/.test(out);
+    if (erred !== /is an error/.test(name)) wrong.push(`${name}: ${out.slice(-200)}`);
+  }
+  check('every Try example runs, and only the one labeled as an error errs',
+    names.length >= 8 && wrong.length === 0, JSON.stringify(wrong));
+  check('nothing on the APL2 page is missing', missed.length === 0, missed.join());
   await context.close();
 }
 

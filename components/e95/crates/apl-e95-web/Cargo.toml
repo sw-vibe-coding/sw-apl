@@ -1,0 +1,20 @@
+[package]
+name = "apl-e95-web"
+description = "sw-apl2 (E) '95 in a browser: the session on a 3279's screen"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+apl-e95-session = { path = "../apl-e95-session" }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "0.2"
+
+[lints]
+workspace = true
