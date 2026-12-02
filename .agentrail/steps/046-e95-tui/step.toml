@@ -1,6 +1,6 @@
 number = 46
 slug = "e95-tui"
-status = "pending"
+status = "in-progress"
 description = "Per docs/plan.md owner direction 2026-11-30: sw-apl2 --tui, the E session ful..."
 role = "production"
 context_files = []

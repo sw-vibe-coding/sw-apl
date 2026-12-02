@@ -37,8 +37,32 @@ differs from (A). It is not System/370 APLSV.
 data, functions, operators, system values, commands, defining
 functions, workspaces, and typing and display.
 
-Neither mode is APL2 or Dyalog: arrays are flat, with no nesting and
-no each. sw-apl is not a port; the C interpreter `sw-cor24-apl` and
+None of these modes is APL2 or Dyalog: arrays are flat, with no
+nesting and no each.
+
+## (E) '95: APL2, a binary of its own
+
+`sw-apl2` is IBM APL2, Version 2, as it ran on a 3279 color display
+under VM/CMS in the mid-1990s: arrays whose items may be arrays,
+strands, vector assignment, and each matrix column formatted on its
+own. It is a separate interpreter with one mode, (E) '95; it uses
+sw-apl's primitives for simple arrays and changes none of them.
+[docs/mode-e.md](docs/mode-e.md) says what follows IBM's manuals and
+what is sw-apl's own, and
+[docs/apl2-differences.md](docs/apl2-differences.md) lists how APL2
+differs from APL.
+
+```bash
+target/release/sw-apl2                        # a session at the terminal
+target/release/sw-apl2 --tui                  # full screen, as on the 3279
+target/release/sw-apl2 -f samples/99-nested-95.apl
+target/release/sw-apl2 --help
+```
+
+`--tui` shows 32 rows of 80 with the input line at the bottom, input
+in turquoise, output in green and an error's message in red. Alt with
+a key types its APL character (on macOS, set the Option key to send
+Meta), and Up and Down recall earlier lines. sw-apl is not a port; the C interpreter `sw-cor24-apl` and
 GNU APL served only as references for expected behavior and for the
 conformance corpus in `samples/`.
 
@@ -135,7 +159,7 @@ rustup installs them automatically on the first build. Rust 1.89
 or later is required by the CLI's line editor (file locking).
 
 ```bash
-just release                                  # builds the three binaries
+just release                                  # builds the four binaries
 target/release/sw-apl                         # (A) '70 at the terminal
 target/release/sw-apl --mode 75               # (B) '75
 target/release/sw-apl --mode 80               # (C) '80
@@ -301,8 +325,9 @@ the published demo is the committed folder.
 
 ```
 components/   one cargo workspace per component: the interpreter,
-              the CLI, the service (web), the 2741 (term), and the
-              parts only one mode has (a70, b75)
+              the CLI, the service (web), the 2741 (term), the
+              parts only one mode has (a70, b75), and e95, the
+              APL2 interpreter and sw-apl2
 data/         the glyph tables and the )HELP pages
 docs/         reference, plan, requirements, architecture;
               literate/, the literate documents; emacs/, the Emacs

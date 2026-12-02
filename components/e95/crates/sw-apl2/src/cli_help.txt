@@ -7,6 +7,13 @@ MODES:
                          input line at the indent so the transcript
                          reads like a session. Stops at )OFF.
   sw-apl2 < FILE         Batch from stdin (same as -f).
+  sw-apl2 --tui          Full screen, as the 3279 Model 3 showed it:
+                         32 rows of 80, the input line at the bottom,
+                         input in turquoise, output in green and an
+                         error's message in red. Alt with a key types
+                         its APL character (on macOS, set the Option
+                         key to send Meta/Esc+); Up and Down recall
+                         earlier lines. )OFF, Ctrl-C or Ctrl-D ends it.
 
 THE LANGUAGE:
   IBM APL2, Version 2, as on a 3279 under VM/CMS: the (E) '95 mode of

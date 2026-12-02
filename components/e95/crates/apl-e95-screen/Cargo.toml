@@ -1,0 +1,15 @@
+[package]
+name = "apl-e95-screen"
+description = "sw-apl2 (E) '95: the 3279's screen as a model -- the lines, their kinds, the input line and its keys -- for the full-screen session"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+apl-e95-session = { path = "../apl-e95-session" }
+apl-e95-keys = { path = "../apl-e95-keys" }
+
+[lints]
+workspace = true

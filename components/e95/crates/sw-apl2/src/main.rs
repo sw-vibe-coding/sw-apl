@@ -1,9 +1,12 @@
 //! sw-apl2: (E) '95, IBM APL2 Version 2 as the owner used it on a 3279
 //! (docs/mode-e.md). One mode. Typed at the terminal a line at a time,
 //! the session indents six spaces for input as APL2 does; with
-//! `-f FILE` it runs the file, echoing each line at the indent.
+//! `-f FILE` it runs the file, echoing each line at the indent; with
+//! `--tui` the session is full screen, as on the 3279.
 
 mod run;
+mod term;
+mod tui;
 
 use std::io::IsTerminal;
 use std::path::PathBuf;
@@ -46,6 +49,11 @@ struct Args {
     /// Do not echo input lines (with their indent) in batch mode.
     #[arg(long = "no-echo")]
     no_echo: bool,
+
+    /// Show the session full screen, as the 3279 did: 32 rows of 80,
+    /// the input line at the bottom, in the 3279's colors.
+    #[arg(long = "tui", conflicts_with = "file")]
+    tui: bool,
 }
 
 fn main() -> ExitCode {
@@ -54,6 +62,7 @@ fn main() -> ExitCode {
         Some(path) => {
             std::fs::read_to_string(path).and_then(|text| run::batch(&text, !args.no_echo))
         }
+        None if args.tui => tui::run(),
         None if std::io::stdin().is_terminal() => run::interactive(),
         None => std::io::read_to_string(std::io::stdin())
             .and_then(|text| run::batch(&text, !args.no_echo)),

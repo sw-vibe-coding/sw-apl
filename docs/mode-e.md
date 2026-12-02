@@ -56,7 +56,12 @@ kept in the repository.
   - the graphics field is rows 1 to 32 by columns 1 to 80;
   - the two overlap, and one function switches between them.
 
-  (E)'s page shows that same screen.
+  (E)'s page shows that same screen, and so does `sw-apl2 --tui` in
+  a terminal: 32 rows of 80, the input line at the bottom, in the
+  page's colors. A terminal smaller than that shows the last rows that
+  fit. **Ours:** the session manager's own scrolling and its PF keys
+  are not modeled; Alt with a key types APL characters, as on the
+  page.
 - **The system:** VM/CMS, as the owner used it. CMS file names (name,
   type, mode) appear only where a command takes a file, in `)IN` and
   `)OUT`.

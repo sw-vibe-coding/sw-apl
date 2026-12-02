@@ -1,0 +1,14 @@
+[package]
+name = "apl-e95-keys"
+description = "sw-apl2 (E) '95: the keys of the full-screen session, and the APL character Alt with a key types"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+serde_json = "1"
+
+[lints]
+workspace = true

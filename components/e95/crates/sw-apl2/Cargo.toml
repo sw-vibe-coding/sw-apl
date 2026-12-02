@@ -14,7 +14,10 @@ path = "src/main.rs"
 
 [dependencies]
 apl-e95-session = { path = "../apl-e95-session" }
+apl-e95-keys = { path = "../apl-e95-keys" }
+apl-e95-screen = { path = "../apl-e95-screen" }
 clap = { version = "4", features = ["derive"] }
+crossterm = "0.29"
 
 [lints]
 workspace = true
