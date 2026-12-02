@@ -14,6 +14,10 @@ narratives, see [`docs/saga.md`](docs/saga.md).
 
 ## 2026-12-01
 
+- pages: publish the E'95 page and its wasm (e95-demo)
+- saga: complete e95-demo
+- feat(e95): the live E'95 page, apl2.html (e95-demo)
+- docs(changes): refresh CHANGES.md to HEAD
 - saga: complete e95-nested-values
 - feat(e95): nested arrays and their display (e95-nested-values)
 
