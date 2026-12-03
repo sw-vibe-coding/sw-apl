@@ -12,8 +12,15 @@ counts, deferred follow-ups), see
 narratives, see [`docs/saga.md`](docs/saga.md).
 
 
+## 2026-12-03
+
+- pages: publish AP 126 graphics on the E'95 page (e95-ap126)
+- saga: complete e95-ap126
+- feat(e95): shared variables and auxiliary processor 126 (e95-ap126)
+
 ## 2026-12-01
 
+- docs(changes): refresh CHANGES.md to HEAD
 - saga: complete e95-tui
 - feat(e95): sw-apl2 --tui, the session full screen as on the 3279 (e95-tui)
 - docs(changes): refresh CHANGES.md to HEAD
