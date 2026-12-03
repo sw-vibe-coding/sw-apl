@@ -1901,6 +1901,25 @@ So `e85-mode` becomes the skeleton of that component (its session,
 the CLI's dispatch, clear-workspace defaults and the command set),
 and `e85-nested-values` builds its value model and display inside it.
 
+## Owner direction (2026-12-03): the legend's APL2 year, and what GRAPHS needs first
+
+"the timeline header mentions 1990 APL2 -- should it say 1995?"
+
+- **The legend** of the owner's APL years says 1995 APL2, as the E'95
+  entry does: the owner used APL2 Version 2 in the mid-1990s.
+- **GRAPHS needs defined functions and workspaces,** which (E) has not
+  got: `e95-graphs` is "written as APL2 defined functions" and is
+  loaded with `)LOAD 2 GRAPHS`. Two steps go before it:
+  - `e95-defined`: defined functions as APL2 has them -- the header
+    with its result, arguments and locals, every function ambivalent,
+    labels (the last of duplicates counts), branching, `∇` definition
+    in the line editor, `⎕FX` and `⎕CR`, `⎕NC`, `)FNS`, and errors in
+    a function reported with its name and line.
+  - `e95-workspaces`: `)SAVE`, `)LOAD`, `)COPY`, `)LIB`, `)DROP` and
+    `)WSID` with libraries 1 and 2, library 2 holding the supplied
+    workspaces; the time stamps as [Intro] prints them; on the page,
+    library 2 shipped with it and library 1 kept in the browser.
+
 ## Owner direction (2026-09-29): the documents, checked against the code
 
 "Is the README up-to-date? Scan documents for stale info or

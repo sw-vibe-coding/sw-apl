@@ -1392,7 +1392,7 @@ self.onmessage = async (event) => { self.onmessage = null; await init(); start(e
       future: boxes.filter((b) => b.querySelector('.shot')?.dataset.tip === 'Future demo').length,
       a70: Boolean(a70) && a70.left >= 0 && a70.right <= innerWidth,
       broken: [...document.images].filter((i) => !i.naturalWidth).length,
-      legend: document.querySelector('.legend')?.textContent.includes('1990 APL2'),
+      legend: document.querySelector('.legend')?.textContent.includes('1995 APL2'),
       zoom: parseFloat(document.querySelector('.track').style.zoom || '1'),
       axis: document.querySelector('.line').getBoundingClientRect().top < innerHeight,
       built: document.getElementById('built')?.textContent,

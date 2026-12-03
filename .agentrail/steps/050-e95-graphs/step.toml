@@ -1,6 +1,6 @@
-number = 48
+number = 50
 slug = "e95-graphs"
-status = "pending"
+status = "in-progress"
 description = "Per docs/plan.md owner direction 2026-11-29: GRAPHS, our own plotting workspa..."
 role = "production"
 context_files = []
