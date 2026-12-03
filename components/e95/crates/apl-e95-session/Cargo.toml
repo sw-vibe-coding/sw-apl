@@ -10,6 +10,7 @@ repository.workspace = true
 [dependencies]
 apl-e95-value = { path = "../apl-e95-value" }
 apl-e95-state = { path = "../apl-e95-state" }
+apl-e95-svar = { path = "../apl-e95-svar" }
 apl-e95-eval = { path = "../apl-e95-eval" }
 apl-e95-display = { path = "../apl-e95-display" }
 

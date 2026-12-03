@@ -11,6 +11,7 @@ repository.workspace = true
 apl-e95-value = { path = "../apl-e95-value" }
 apl-e95-lex = { path = "../apl-e95-lex" }
 apl-e95-state = { path = "../apl-e95-state" }
+apl-e95-svar = { path = "../apl-e95-svar" }
 apl-e95-apply = { path = "../apl-e95-apply" }
 apl-e95-bind = { path = "../apl-e95-bind" }
 

@@ -10,5 +10,5 @@ mod item;
 
 pub use apl_value::{AplError, AplResult, ErrorKind, Number};
 pub use array::Array;
-pub use bridge::{flat, from_flat};
+pub use bridge::{chars, flat, from_flat, numbers};
 pub use item::Item;

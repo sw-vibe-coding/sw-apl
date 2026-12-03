@@ -1576,8 +1576,12 @@ self.onmessage = async (event) => { self.onmessage = null; await init(); start(e
   const page = await context.newPage();
   const missed = [];
   page.on('response', (r) => { if (r.status() >= 400) missed.push(r.url()); });
+  const thrown = [];
+  page.on('pageerror', (e) => thrown.push(e.message));
   await page.goto(`${url}?mode=E`, { waitUntil: 'load' });
   await page.waitForURL(/apl2\.html$/, { timeout: 10000 }).catch(() => {});
+  await page.waitForSelector('#glyphs button', { timeout: 20000 }).catch(() => {});
+  check('the APL2 page starts without a script error', thrown.length === 0, thrown.join(' | '));
   check('mode E is the APL2 page', page.url().endsWith('apl2.html'), page.url());
   const screen = () => page.evaluate(() => document.getElementById('lines').textContent);
   const enter = async (text) => {
@@ -1599,15 +1603,32 @@ self.onmessage = async (event) => { self.onmessage = null; await init(); start(e
   const names = await page.evaluate(() => [...document.getElementById('try').options].slice(1)
     .map((o) => [o.value, o.textContent]));
   const wrong = [];
+  let drawn = null;
   for (const [value, name] of names) {
     await page.selectOption('#try', value);
     const line = await page.inputValue('#input');
     const out = await enter(line.trim());
     const erred = /ERROR/.test(out);
     if (erred !== /is an error/.test(name)) wrong.push(`${name}: ${out.slice(-200)}`);
+    // AP 126's example shows the graphics field over the screen; a key
+    // brings the session back.
+    if (await page.isVisible('#graphics')) {
+      drawn = await page.evaluate(() => {
+        const c = document.getElementById('graphics');
+        const px = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+        let lit = 0;
+        for (let k = 0; k < px.length; k += 4) if (px[k] + px[k + 1] + px[k + 2] > 120) lit++;
+        return { name: document.getElementById('try').options[0].text, lit, text: document.getElementById('lines').textContent.slice(-40) };
+      });
+      drawn.name = name;
+      await page.keyboard.press('Enter');
+      drawn.back = await page.isHidden('#graphics') && await page.evaluate(() => document.activeElement?.id === 'input');
+    }
   }
   check('every Try example runs, and only the one labeled as an error errs',
     names.length >= 8 && wrong.length === 0, JSON.stringify(wrong));
+  check('AP 126 draws its picture on the graphics field, and a key brings the session back',
+    drawn !== null && /AP 126/.test(drawn.name) && drawn.lit > 200 && drawn.back, JSON.stringify(drawn));
   check('nothing on the APL2 page is missing', missed.length === 0, missed.join());
   await context.close();
 }

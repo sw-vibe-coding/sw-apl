@@ -39,6 +39,7 @@
   /* The 3279 Model 3's screen: 32 rows of 80 characters, green on
      black; the last row is where the input is typed. */
   #screen {
+    position: relative;
     --cell: min(1.2vw, 15px);
     background: #050805; color: #3fdc5a; border-radius: .6rem;
     padding: 1rem; overflow: hidden; box-shadow: inset 0 0 2rem #000;
@@ -53,6 +54,10 @@
     background: transparent; color: #46e8e0; caret-color: #fff;
     font: inherit; white-space: pre;
   }
+  /* The graphics field: what AP 126 shows replaces the session's
+     screen until a key or a click brings it back. */
+  #graphics { position: absolute; inset: 1rem; width: calc(100% - 2rem); height: calc(100% - 2rem); background: #000; }
+  #screen.graphics #lines, #screen.graphics #input { visibility: hidden; }
   #glyphs { display: flex; flex-wrap: wrap; gap: .2rem; }
   #glyphs button { font: 18px "APL385 Unicode", ui-monospace, monospace; padding: .1rem .45rem; min-width: 2rem; }
   .about { font-size: 13px; opacity: .85; max-width: 46rem; }
@@ -69,6 +74,7 @@
   <div id="screen" aria-label="The 3279's screen">
     <pre id="lines" aria-live="polite"></pre>
     <input id="input" aria-label="Input" autocomplete="off" autocapitalize="off" spellcheck="false" value="      ">
+    <canvas id="graphics" hidden tabindex="0" aria-label="The graphics field: press a key or click to return to the session"></canvas>
   </div>
   <div class="bar">
     <label>Try <select id="try"><option value="">an APL2 expression…</option></select></label>

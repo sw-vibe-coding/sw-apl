@@ -3,15 +3,18 @@
 use apl_e95_display::display;
 use apl_e95_eval::{evaluate, statements};
 use apl_e95_state::State;
+use apl_e95_svar::Picture;
 
 use crate::command::command;
 use crate::report::report;
 
-/// What the session shows for a line, and whether it ended the session.
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
+/// What the session shows for a line, whether it ended the session,
+/// and the graphics a request asked the screen to show.
+#[derive(Debug, Clone, Default, PartialEq)]
 pub struct Reply {
     pub lines: Vec<String>,
     pub off: bool,
+    pub picture: Option<Picture>,
 }
 
 /// A session: the active workspace and its name.
@@ -36,9 +39,11 @@ impl Session {
         if let Some(words) = line.trim_start().strip_prefix(')') {
             return command(self, words);
         }
+        let lines = self.run(line);
         Reply {
-            lines: self.run(line),
+            lines,
             off: false,
+            picture: self.st.shared.shown(),
         }
     }
 

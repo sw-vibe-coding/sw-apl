@@ -7,6 +7,7 @@ pub fn command(s: &mut Session, words: &str) -> Reply {
     let mut parts = words.split_whitespace();
     let name = parts.next().unwrap_or("").to_uppercase();
     let rest: Vec<&str> = parts.collect();
+    let off = name == "OFF" && rest.is_empty();
     let lines = match (name.as_str(), rest.as_slice()) {
         ("CLEAR", []) => clear(s),
         ("WSID", []) => vec![s.wsid.clone()],
@@ -16,15 +17,14 @@ pub fn command(s: &mut Session, words: &str) -> Reply {
         )],
         ("VARS", []) => vars(s),
         ("ERASE", names) if !names.is_empty() => erase(s, names),
-        ("OFF", []) => {
-            return Reply {
-                lines: Vec::new(),
-                off: true,
-            };
-        }
+        ("OFF", []) => Vec::new(),
         _ => vec!["INCORRECT COMMAND".to_string()],
     };
-    Reply { lines, off: false }
+    Reply {
+        lines,
+        off,
+        picture: None,
+    }
 }
 
 /// The variables' names, in order.

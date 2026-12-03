@@ -231,3 +231,9 @@ the one-expression APL2 form over the nine shifted boards at once.
 Reference's own display examples, enclose, disclose, first, depth,
 match, the scalar functions reaching into nested items, and vector
 assignment.
+
+`99-ap126-95.apl` shows (E) '95's shared variables and auxiliary
+processor 126: a control and a data variable shared and coupled,
+requests and the return code vectors of the System Services
+Reference's examples, characters through the data variable, the
+reasons a request is refused, the list of calls, and retraction.

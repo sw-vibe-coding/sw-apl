@@ -354,37 +354,100 @@ earlier steps need.
 
 ## Shared variables and auxiliary processor 126
 
-[SSR] chapter 21.
+[SSR] chapter 21, and [LR] for `⎕SVO`, `⎕SVR` and `⎕SVC`.
 
 - **The shared variables:** AP 126 passes requests to GDDM, IBM's
   graphics manager.
   - A program shares a control variable, `CTL` plus a suffix, and a
     data variable, `DAT` plus the same suffix: up to seven pairs,
-    names up to 11 characters.
+    names up to 11 characters. AP 126 couples each at once, so
+    `126 ⎕SVO` gives 2; any other processor, or a name AP 126 does not
+    take, is only offered, and gives 1.
   - The control variable takes a request code and its numeric
     parameters. The data variable takes any character parameters and
     is set first.
   - Several requests may be joined in one assignment.
+  - A control variable that has a value when it is shared sends it as
+    a request.
+  - `⎕SVC` gives AP 126's access control: 1 1 1 1 for a control
+    variable, 0 0 0 0 for a data variable.
+  - Retracting the control variable retracts AP 126's side of the data
+    variable, so `⎕SVR` of the pair gives 2 1, as [SSR] Figure 68 shows.
+  - `⎕SVO`, `⎕SVR` and `⎕SVC` take one name as a vector or several as
+    the rows of a matrix.
 - **The answer:** reading the control variable gives `hrc rc rs nnp
   lcd np`:
-  - `hrc`, the highest return code;
-  - `rc` and `rs`, the request's return and reason codes;
-  - `nnp`, the number of numeric results;
-  - `lcd`, the length of character data returned;
-  - `np`, the numeric results.
-- **The codes:**
-  - Request codes above 0 are GDDM calls, codes below 0 are AP 126's
-    own commands, and 0 does nothing.
-  - IBM's manuals give three GDDM codes: ASREAD 101, ASCPUT 424 and
-    GSCOL 514.
-  - The rest are in GDDM's own reference, which is not online, so
-    (E)'s other codes are **ours**, listed here when `e95-ap126`
-    assigns them.
-  - AP 126 command 1, which looks up a call's code by its name, is
-    how programs (and GRAPHS) find them.
+  - `hrc`, the highest return code, or 20 when AP 126 refused a
+    request;
+  - then, for each request, `rc` and `rs`, its return and reason
+    codes; `nnp`, the number of numeric results; `lcd`, the length of
+    character data returned in the data variable; and `np`, the
+    numeric results.
+  - An AP 126 error stops the requests after it; so does a GDDM error
+    at or above the error threshold, 8 unless set.
+  - The reason codes are [SSR] Figure 76's: 7 the data variable too
+    short, 11 a control variable that is not a vector, 12 a request
+    whose numbers run out, 13 a control variable that is not simple
+    numbers, 14 a code AP 126 has not got, 21 and 23 a data variable
+    that is not a vector or not characters, 41 no data variable, 61 an
+    invalid parameter, 62 an invalid count or length, 66 no hard-copy
+    destination.
+- **The commands,** [SSR] Figure 71, are the codes below 0:
+  - ¯1 lists the calls: their codes after the return code vector,
+    their names in the data variable, eight characters each.
+  - ¯2 to ¯6 set the error threshold, protection key, translation and
+    buffer size, one at a time or together; ¯7 queries them. They
+    start as [SSR] Figure 69 shows them, 8 0 1 512. Only the threshold
+    changes what happens.
+  - ¯8 queries fields for changes: none ever changed. **Ours:** (E)
+    has no alphanumeric fields.
+  - ¯9 queries the hard-copy destination: there is none, 1 66, as
+    Figure 69 shows.
+  - ¯10, the CHART call, needs GDDM's presentation graphics feature.
+    **Ours:** (E) has not got it, and answers 1 14.
+- **The GDDM calls** are the codes above 0, and 0 does nothing.
+  [SSR] and the Supplied Routines give ASREAD 101 and GSCOL 514. GDDM's
+  own reference, which gives the rest, is not online, so (E)'s other
+  codes are **ours**:
+
+  | Call | Code | Parameters | Does |
+  | --- | --- | --- | --- |
+  | ASREAD | 101 | | shows the screen; answers 0 0 0, Enter |
+  | GSAREA | 501 | flag | starts an area |
+  | GSCHAR | 502 | x y length, the characters | characters, their lower left at x y |
+  | GSCLR | 503 | | clears the picture |
+  | GSENDA | 504 | | fills the area in the color |
+  | GSFLD | 505 | row column depth width | the graphics field |
+  | GSLINE | 506 | x y | a line from the pen |
+  | GSLT | 507 | style | the line style, 0 to 8 |
+  | GSLW | 508 | width | the line width, 1 or 2 |
+  | GSMOVE | 509 | x y | moves the pen |
+  | GSPLNE | 510 | count, the x's, the y's | lines through the points |
+  | GSSCLS | 511 | | closes a segment |
+  | GSSEG | 512 | id | opens a segment |
+  | GSWIN | 513 | left right bottom top | the window, 0 100 0 100 at first |
+  | GSCOL | 514 | color | the color, ¯2 to 8 |
+  | FSFRCE | 601 | | shows the screen without waiting |
+
+  [SSR]'s examples also give ASTYPE 111, ASDFMT 402, ASCGET 422,
+  ASCPUT 424, ASFCUR 430, FSOPEN 604 and CHFINE 799; (E) has not got
+  alphanumeric fields, hard copy or the presentation graphics feature,
+  and answers them 1 14. A value a call cannot take is GDDM severity
+  8, return code 0. **Ours.**
 - **What it draws on:** the page's graphics field, the 3279's eight
   colors (black among them, as the background), seven line styles
   and two widths ([GP]).
+  - GDDM's colors are 1 blue, 2 red, 3 pink, 4 green, 5 turquoise,
+    6 yellow, 7 neutral and 8 the background. **Ours:** 0, the default,
+    is green, and the dash of each line style.
+  - ASREAD and FSFRCE show the picture over the session's screen; a
+    key or a click brings the session back. **Ours:** ASREAD answers
+    Enter at once rather than waiting for it.
+  - One GDDM serves every pair. **Ours.**
+  - `sw-apl2` and its `--tui` show the return codes but do not draw
+    the picture. **Ours.**
+- **Not yet:** `⎕SVQ`, `⎕SVS` and the dyadic `⎕SVC`; each (`¨`), with
+  which [SSR]'s own examples share a pair, comes with the operators.
 
 ## GRAPHS
 

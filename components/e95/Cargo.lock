@@ -84,12 +84,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "apl-e95-ap126"
+version = "0.1.0"
+dependencies = [
+ "apl-e95-gddm",
+ "apl-e95-value",
+]
+
+[[package]]
 name = "apl-e95-apply"
 version = "0.1.0"
 dependencies = [
  "apl-e95-items",
  "apl-e95-native",
  "apl-e95-state",
+ "apl-e95-svar",
  "apl-e95-value",
  "apl-prims",
  "apl-value",
@@ -129,6 +138,14 @@ dependencies = [
  "apl-e95-bind",
  "apl-e95-lex",
  "apl-e95-state",
+ "apl-e95-svar",
+ "apl-e95-value",
+]
+
+[[package]]
+name = "apl-e95-gddm"
+version = "0.1.0"
+dependencies = [
  "apl-e95-value",
 ]
 
@@ -196,6 +213,7 @@ dependencies = [
  "apl-e95-display",
  "apl-e95-eval",
  "apl-e95-state",
+ "apl-e95-svar",
  "apl-e95-value",
 ]
 
@@ -203,6 +221,16 @@ dependencies = [
 name = "apl-e95-state"
 version = "0.1.0"
 dependencies = [
+ "apl-e95-svar",
+ "apl-e95-value",
+]
+
+[[package]]
+name = "apl-e95-svar"
+version = "0.1.0"
+dependencies = [
+ "apl-e95-ap126",
+ "apl-e95-gddm",
  "apl-e95-value",
 ]
 
@@ -218,6 +246,7 @@ name = "apl-e95-web"
 version = "0.1.0"
 dependencies = [
  "apl-e95-session",
+ "apl-e95-svar",
  "wasm-bindgen",
 ]
 

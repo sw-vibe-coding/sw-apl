@@ -1,0 +1,15 @@
+[package]
+name = "apl-e95-ap126"
+description = "sw-apl2 (E) '95: auxiliary processor 126, the GDDM processor -- requests in the control and data variables, and the return code vector"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+apl-e95-gddm = { path = "../apl-e95-gddm" }
+apl-e95-value = { path = "../apl-e95-value" }
+
+[lints]
+workspace = true

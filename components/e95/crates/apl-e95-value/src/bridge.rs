@@ -38,7 +38,8 @@ pub fn from_flat(f: Flat) -> Array {
 }
 
 /// The items, if every one is a number.
-fn numbers(a: &Array) -> Option<Vec<Number>> {
+#[must_use]
+pub fn numbers(a: &Array) -> Option<Vec<Number>> {
     a.items
         .iter()
         .map(|i| match i {
@@ -49,7 +50,8 @@ fn numbers(a: &Array) -> Option<Vec<Number>> {
 }
 
 /// The items, if every one is a character.
-fn chars(a: &Array) -> Option<Vec<char>> {
+#[must_use]
+pub fn chars(a: &Array) -> Option<Vec<char>> {
     a.items
         .iter()
         .map(|i| match i {

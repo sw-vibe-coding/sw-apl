@@ -1,0 +1,16 @@
+[package]
+name = "apl-e95-svar"
+description = "sw-apl2 (E) '95: shared variables -- offers, coupling and retraction with auxiliary processor 126, and the system functions that make them"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+apl-e95-ap126 = { path = "../apl-e95-ap126" }
+apl-e95-gddm = { path = "../apl-e95-gddm" }
+apl-e95-value = { path = "../apl-e95-value" }
+
+[lints]
+workspace = true

@@ -12,6 +12,7 @@ crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 apl-e95-session = { path = "../apl-e95-session" }
+apl-e95-svar = { path = "../apl-e95-svar" }
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 wasm-bindgen = "0.2"

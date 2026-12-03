@@ -4,6 +4,7 @@ use apl_e95_apply::Func;
 use apl_e95_bind::Cell;
 use apl_e95_lex::{Kind, Tok};
 use apl_e95_state::State;
+use apl_e95_svar::QUADS;
 use apl_e95_value::{AplError, AplResult, Array, ErrorKind, Item};
 
 /// The cell `token` pushes onto a stack whose top is `top`: a name on
@@ -26,6 +27,9 @@ pub fn cell(token: &Tok, top: Option<&Cell>, st: &State) -> AplResult<Cell> {
         Kind::Name(name) if target => Ok(Cell::Target(name.clone(), at)),
         Kind::Name(name) => value(st.vars.get(name).cloned()),
         Kind::Quad(name) if target => Ok(Cell::Target(format!("⎕{name}"), at)),
+        Kind::Quad(name) if QUADS.contains(&name.as_str()) => {
+            Ok(Cell::Fun(Func::Sys(name.clone()), at))
+        }
         Kind::Quad(name) if !name.is_empty() => value(st.sys(name)),
         Kind::Glyph(c) => Ok(glyph(*c, at)),
         Kind::LParen => Ok(Cell::LParen(at)),

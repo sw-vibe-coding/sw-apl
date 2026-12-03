@@ -9,6 +9,7 @@ repository.workspace = true
 
 [dependencies]
 apl-e95-value = { path = "../apl-e95-value" }
+apl-e95-svar = { path = "../apl-e95-svar" }
 
 [lints]
 workspace = true

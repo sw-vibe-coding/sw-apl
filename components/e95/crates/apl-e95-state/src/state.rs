@@ -2,6 +2,7 @@
 
 use std::collections::BTreeMap;
 
+use apl_e95_svar::Shared;
 use apl_e95_value::{AplError, AplResult, Array, ErrorKind};
 
 /// What a statement reads and changes.
@@ -22,6 +23,8 @@ pub struct State {
     /// What `⎕←` showed during the statement, in order, for the
     /// session to display.
     pub shown: Vec<Array>,
+    /// The shared variables, and auxiliary processor 126.
+    pub shared: Shared,
 }
 
 impl Default for State {
@@ -35,6 +38,7 @@ impl Default for State {
             pw: 80,
             link: 16807,
             shown: Vec::new(),
+            shared: Shared::default(),
         }
     }
 }
@@ -78,6 +82,7 @@ impl State {
         match name.strip_prefix('⎕') {
             Some("") => self.shown.push(a),
             Some(sys) => self.set_sys(sys, &a)?,
+            None if self.shared.assign(name, &a, &mut self.vars) => {}
             None => drop(self.vars.insert(name.to_string(), a)),
         }
         Ok(())

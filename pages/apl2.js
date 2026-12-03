@@ -13,6 +13,12 @@ const $ = (id) => document.getElementById(id);
 const INDENT = "      ";
 const ROWS = 31;
 const OFF = "\u0001OFF";
+const PICTURE = "\u0001PICTURE ";
+// GDDM's colors on the 3279: 0 the default (ours: green), 1 blue,
+// 2 red, 3 pink, 4 green, 5 turquoise, 6 yellow, 7 neutral, 8 the
+// background; and its line styles as dashes (ours, in pixels).
+const COLORS = ["#3fdc5a", "#5b7cff", "#ff5050", "#ff7ad9", "#3fdc5a", "#46e8e0", "#ffe14a", "#f0f0f0", "#000"];
+const DASHES = [[], [2, 4], [6, 4], [10, 4, 2, 4], [2, 3, 2, 6], [14, 6], [10, 3, 2, 3, 2, 3], [], null];
 const GLYPHS = "←→+-×÷⌈⌊|*⍟○!?~∧∨⍲⍱<≤=≥>≠⍴⍳,↑↓⌽⊖⍉∊⍷⍋⍒⊥⊤⌹⍎⍕⊂⊃≡¨/\\⌿⍀∘.⎕⍞⍝⋄¯∆⍙";
 const TRY = [
   ["A nested vector", "(1 2 3) (4 5) 6 (7 8 9 10)"],
@@ -24,6 +30,7 @@ const TRY = [
   ["Each column its own width", "2 2⍴1 100 2.5 3"],
   ["Brackets bind first: 4 5 6[3] is an error", "(4 5 6)[3] ⋄ 4 5 6[3]"],
   ["Life: a glider", "M←6 6↑3 3⍴0 1 0 0 0 1 1 1 1 ⋄ M"],
+  ["Graphics through AP 126: a sine wave", "126 ⎕SVO 2 6⍴'CTL126DAT126' ⋄ X←⍳100 ⋄ DAT126←'A SINE WAVE' ⋄ CTL126←514 6,502 5 92 11,514 4,509 0 50,510 100,X,(50+40×1○X÷8),101 ⋄ CTL126"],
   ["Life: the next generation (enter it again and again)", "M←(3=S)∨M∧4=S←(1⊖T)+(¯1⊖T)+T←M+(1⌽M)+¯1⌽M ⋄ M"],
 ];
 // The keys a non-letter key's APL character is found under: its
@@ -58,12 +65,64 @@ function enter(typed) {
   const shown = wasm.respond(line);
   const out = shown === "" ? [] : shown.split("\n");
   out.forEach((text, k) => {
-    if (text === OFF) lines.push("CLEAR WS");
+    if (text.startsWith(PICTURE)) show(JSON.parse(text.slice(PICTURE.length)));
+    else if (text === OFF) lines.push("CLEAR WS");
     else if (k === 0 && /ERROR$|^SYSTEM LIMIT|^INCORRECT COMMAND$/.test(text)) lines.push({ kind: "err", text });
     else lines.push(text);
   });
   $("input").value = INDENT;
   draw();
+}
+
+// The graphics field over the screen, as GDDM's ASREAD shows it: the
+// picture's marks in the field's rows and columns of the 32 by 80.
+function show(picture) {
+  const canvas = $("graphics");
+  canvas.hidden = false;
+  canvas.focus();
+  $("screen").classList.add("graphics");
+  const ratio = devicePixelRatio || 1;
+  canvas.width = canvas.clientWidth * ratio;
+  canvas.height = canvas.clientHeight * ratio;
+  const g = canvas.getContext("2d");
+  const [cw, ch] = [canvas.width / 80, canvas.height / 32];
+  const [row, col, depth, width] = picture.field;
+  const [x0, y0, fw, fh] = [(col - 1) * cw, (row - 1) * ch, width * cw, depth * ch];
+  const at = ([x, y]) => [x0 + x * fw, y0 + (1 - y) * fh];
+  g.save();
+  g.beginPath();
+  g.rect(x0, y0, fw, fh);
+  g.clip();
+  for (const m of picture.marks) mark(g, m, at, ch, ratio);
+  g.restore();
+}
+
+// One mark: a line in its color, style and width, an area filled, or
+// characters with their lower left at the point.
+function mark(g, m, at, ch, ratio) {
+  const color = COLORS[m.color] ?? (m.color === -2 ? "#fff" : "#000");
+  g.strokeStyle = g.fillStyle = color;
+  if (m.text !== undefined) {
+    g.font = `${ch}px "APL385 Unicode", monospace`;
+    g.fillText(m.text, ...at(m.at));
+    return;
+  }
+  const points = (m.line ?? m.area).map(at);
+  g.beginPath();
+  points.forEach(([x, y], k) => (k ? g.lineTo(x, y) : g.moveTo(x, y)));
+  if (m.area) { g.closePath(); g.fill(); return; }
+  const dash = DASHES[m.style];
+  if (!dash) return;
+  g.setLineDash(dash.map((d) => d * ratio));
+  g.lineWidth = (m.width === 2 ? 3 : 1.5) * ratio;
+  g.stroke();
+}
+
+// A key or a click on the graphics brings the session's screen back.
+function resume() {
+  $("graphics").hidden = true;
+  $("screen").classList.remove("graphics");
+  $("input").focus();
 }
 
 // Type `text` where the cursor is.
@@ -77,6 +136,7 @@ function type(text) {
 // Enter, the history, and Alt with a key for its APL character.
 function keys(e) {
   const input = $("input");
+  if (!$("graphics").hidden) { e.preventDefault(); resume(); return; }
   if (e.key === "Enter") { e.preventDefault(); enter(input.value); return; }
   if (e.key === "ArrowUp" || e.key === "ArrowDown") {
     e.preventDefault();
@@ -106,7 +166,8 @@ function controls() {
     $("try").value = "";
   });
   $("input").addEventListener("keydown", keys);
-  $("screen").addEventListener("click", () => $("input").focus());
+  $("screen").addEventListener("click", () => ($("graphics").hidden ? $("input").focus() : resume()));
+  $("graphics").addEventListener("keydown", (e) => { e.preventDefault(); resume(); });
 }
 
 controls();
