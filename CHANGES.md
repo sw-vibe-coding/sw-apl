@@ -14,6 +14,9 @@ narratives, see [`docs/saga.md`](docs/saga.md).
 
 ## 2026-12-03
 
+- pages: publish the legend's 1995 APL2
+- plan: legend says 1995 APL2; defined functions and workspaces before GRAPHS
+- docs(changes): refresh CHANGES.md to HEAD
 - pages: publish AP 126 graphics on the E'95 page (e95-ap126)
 - saga: complete e95-ap126
 - feat(e95): shared variables and auxiliary processor 126 (e95-ap126)
