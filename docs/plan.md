@@ -1901,6 +1901,28 @@ So `e85-mode` becomes the skeleton of that component (its session,
 the CLI's dispatch, clear-workspace defaults and the command set),
 and `e85-nested-values` builds its value model and display inside it.
 
+## Owner direction (2026-12-04): the 3279 in 3D, after defined functions
+
+"look at ../../softwarewrighter/console-3D for today's work on 3279G",
+then "record it and insert the step after 048".
+
+- **The model** is the owner's (console-3D, MIT), as the 2741's is: a
+  Blender build of `build_3279` through `make-ibm3279.xtl` to
+  `ibm3279.glb` (about 350 KB, 6,902 triangles, 20 meshes) -- the
+  display with its rounded cabinet, pedestal and convex color CRT,
+  and the sculpted keyboard. It is copied into `pages/machines/` as
+  `3279.glb`, as `2741.glb` was.
+- **The screen is live.** The CRT's material ("3279 graphics screen")
+  is UV mapped and emissive; the page draws the session's 32 rows of
+  80, in the 3279's colors, and AP 126's picture when one is shown,
+  into a canvas that is the CRT's texture, as the 2741's paper is.
+- **2D and 3D views** on `apl2.html`: the flat screen as it is, and
+  the 3279 in three.js (r170, as console-3D vendors it), typing at
+  either. The keys have no legends in the model and stay plain.
+- **The step** `e95-console-3d` goes right after `e95-defined`, before
+  workspaces and GRAPHS: it is independent of both and gives the live
+  demo its 3D console sooner.
+
 ## Owner direction (2026-12-03): the legend's APL2 year, and what GRAPHS needs first
 
 "the timeline header mentions 1990 APL2 -- should it say 1995?"
