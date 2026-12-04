@@ -12,8 +12,14 @@ counts, deferred follow-ups), see
 narratives, see [`docs/saga.md`](docs/saga.md).
 
 
+## 2026-12-04
+
+- plan: the 3279 in 3D, inserted as step 049 after defined functions
+
 ## 2026-12-03
 
+- pages: the rebuilt timeline wasm the published version covers
+- docs(changes): refresh CHANGES.md to HEAD
 - pages: publish the legend's 1995 APL2
 - plan: legend says 1995 APL2; defined functions and workspaces before GRAPHS
 - docs(changes): refresh CHANGES.md to HEAD
