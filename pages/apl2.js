@@ -90,6 +90,7 @@ function enter(typed) {
 function show(picture) {
   const canvas = $("graphics");
   canvas.hidden = false;
+  $("hint").hidden = false;
   canvas.focus();
   $("screen").classList.add("graphics");
   const ratio = devicePixelRatio || 1;
@@ -133,13 +134,15 @@ function mark(g, m, at, ch, ratio) {
 // A key or a click on the graphics brings the session's screen back.
 function resume() {
   $("graphics").hidden = true;
+  $("hint").hidden = true;
   $("screen").classList.remove("graphics");
   $("input").focus();
   mirror();
 }
 
-// Type `text` where the cursor is.
+// Type `text` where the cursor is, back on the session's screen.
 function type(text) {
+  if (!$("graphics").hidden) resume();
   const input = $("input");
   const [from, to] = [input.selectionStart ?? input.value.length, input.selectionEnd ?? input.value.length];
   input.setRangeText(text, from, to, "end");
@@ -176,6 +179,7 @@ function controls() {
   TRY.forEach(([name, line], i) => $("try").append(new Option(name, String(i))));
   $("try").addEventListener("change", () => {
     const pick = TRY[Number($("try").value)];
+    if (pick && !$("graphics").hidden) resume();
     if (pick) { $("input").value = wasm.prompt() + pick[1]; $("input").focus(); }
     $("try").value = "";
   });

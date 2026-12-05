@@ -1622,8 +1622,14 @@ self.onmessage = async (event) => { self.onmessage = null; await init(); start(e
         return { name: document.getElementById('try').options[0].text, lit, text: document.getElementById('lines').textContent.slice(-40) };
       });
       drawn.name = name;
-      await page.keyboard.press('Enter');
-      drawn.back = await page.isHidden('#graphics') && await page.evaluate(() => document.activeElement?.id === 'input');
+      drawn.hint = await page.isVisible('#hint');
+      // A Try example chosen while the picture is up returns from it
+      // first, so the line chosen is there to enter (the owner found it
+      // swallowed).
+      await page.selectOption('#try', names[0][0]);
+      drawn.back = await page.isHidden('#graphics') && await page.isHidden('#hint')
+        && await page.evaluate(() => document.activeElement?.id === 'input');
+      drawn.next = await enter((await page.inputValue('#input')).trim());
     }
   }
   check('every Try example runs, and only the one labeled as an error errs',
@@ -1641,8 +1647,9 @@ self.onmessage = async (event) => { self.onmessage = null; await init(); start(e
   const tail = (await screen()).slice(-60);
   check('a function defined with the del runs',
     tail.includes('[1]   Z←(+/X)÷⍴X∇      MEAN 1 2 3 4') && tail.endsWith('2.5'), JSON.stringify(tail));
-  check('AP 126 draws its picture on the graphics field, and a key brings the session back',
-    drawn !== null && /AP 126/.test(drawn.name) && drawn.lit > 200 && drawn.back, JSON.stringify(drawn));
+  check('AP 126 draws its picture on the graphics field with a hint, and a Try example chosen next returns and runs',
+    drawn !== null && /AP 126/.test(drawn.name) && drawn.lit > 200 && drawn.hint && drawn.back
+      && drawn.next.includes('1 2 3'), JSON.stringify(drawn));
   // The 3279 in 3D: the model loads, and its screen is the session's,
   // drawn again when a line is entered.
   await page.click('#view');

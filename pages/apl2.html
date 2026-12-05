@@ -70,6 +70,7 @@
   #model .zoom button { background: #0008; color: #fff; border-color: #fff8; }
   #model .zoom button[aria-pressed="true"] { background: #000; border-color: #fff; }
   body.model3d #screen { position: fixed; left: -200vw; top: 0; }
+  #hint { margin: 0; font-size: 13px; padding: .3rem .6rem; border: 1px solid var(--rule); border-radius: .3rem; justify-self: start; }
   #glyphs { display: flex; flex-wrap: wrap; gap: .2rem; }
   #glyphs button { font: 18px "APL385 Unicode", ui-monospace, monospace; padding: .1rem .45rem; min-width: 2rem; }
   .about { font-size: 13px; opacity: .85; max-width: 46rem; }
@@ -88,6 +89,8 @@
     <input id="input" aria-label="Input" autocomplete="off" autocapitalize="off" spellcheck="false" value="      ">
     <canvas id="graphics" hidden tabindex="0" aria-label="The graphics field: press a key or click to return to the session"></canvas>
   </div>
+  <p id="hint" hidden>The graphics field, as AP 126 shows it: press any key, click it,
+    or choose a Try example to return to the session.</p>
   <div id="model" hidden aria-label="The 3279 in 3D: drag to turn it"></div>
   <div class="bar">
     <button type="button" id="view" title="The screen in the 3279, in 3D">3D</button>
@@ -99,7 +102,8 @@
     press a key for the APL character on it, as the APL keyboard has
     them: Alt R for <code>⍴</code>, Alt I for <code>⍳</code>, Alt Z for
     <code>⊂</code>; or choose a character above. Up and down bring back
-    earlier lines. <b>3D</b> shows the screen in the 3279 itself: drag to
+    earlier lines. <code>)CLEAR</code> starts over in a clear workspace.
+    <b>3D</b> shows the screen in the 3279 itself: drag to
     turn it, <b>Screen</b> and <b>Whole</b> to face the screen or see the
     keyboard too, + and − to move nearer and farther; typing goes on as
     before, and <b>2D</b> shows the screen alone.

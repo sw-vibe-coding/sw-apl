@@ -1901,6 +1901,24 @@ So `e85-mode` becomes the skeleton of that component (its session,
 the CLI's dispatch, clear-workspace defaults and the command set),
 and `e85-nested-values` builds its value model and display inside it.
 
+## Owner direction (2026-12-05): returning from the graphics, and E's commands
+
+"some issues: )WSID works )LIBS and )LIB fail. After running sine wave
+demo (which shows a graphic as expected) other drop down selections
+have no visible effect. I cannot run life in 2D or 3D (after graphics
+demo). How to exit, reset? Why doesn't this demo have )LIBS and other
+commands like the APL\360 or APLSV demos do?"
+
+- **Returning from the graphics** (`e95-graphics-return`, inserted
+  before workspaces): a Try example or a palette character chosen
+  while AP 126's picture is up returns to the session first, so the
+  line is there to enter; a hint under the screen says a key, a click
+  or a Try example returns. The help says `)CLEAR` starts over.
+- **E's commands:** `e95-workspaces` brings `)SAVE`, `)LOAD`, `)COPY`,
+  `)LIB`, `)DROP` with libraries 1 and 2, and with them `)LIBS` and
+  `)HELP`, sw-apl's own commands, as (A) to (D) have them, answered in
+  APL2's terms.
+
 ## Owner direction (2026-12-04): the 3279 in 3D, after defined functions
 
 "look at ../../softwarewrighter/console-3D for today's work on 3279G",
