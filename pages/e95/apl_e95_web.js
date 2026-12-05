@@ -1,6 +1,24 @@
 /* @ts-self-types="./apl_e95_web.d.ts" */
 
 /**
+ * What the next line is typed after: the indent, or the line
+ * editor's line number in brackets.
+ * @returns {string}
+ */
+export function prompt() {
+    let deferred1_0;
+    let deferred1_1;
+    try {
+        const ret = wasm.prompt();
+        deferred1_0 = ret[0];
+        deferred1_1 = ret[1];
+        return getStringFromWasm0(ret[0], ret[1]);
+    } finally {
+        wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+    }
+}
+
+/**
  * What the session shows for `line`, a line to a line.
  * @param {string} line
  * @returns {string}

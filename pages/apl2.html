@@ -92,9 +92,14 @@
     is a vector of three items; <code>⊂</code> encloses, <code>⊃</code>
     discloses, <code>↑</code> takes the first item, <code>≡</code> is
     depth and match, and the scalar functions reach into nested items.
-    <code>)CLEAR</code>, <code>)WSID</code>, <code>)VARS</code>,
-    <code>)ERASE</code> and <code>)OFF</code> are the commands. The same
-    interpreter runs in a terminal as <code>sw-apl2</code>.
+    A line that begins with <code>∇</code> and a header, such as
+    <code>∇Z←MEAN X</code>, opens a definition: each line is typed after
+    its number in brackets, and a <code>∇</code> closes it;
+    <code>⎕FX</code> fixes one from its lines, and <code>⎕CR</code> gives
+    them back. <code>)CLEAR</code>, <code>)WSID</code>, <code>)VARS</code>,
+    <code>)FNS</code>, <code>)ERASE</code> and <code>)OFF</code> are the
+    commands. The same interpreter runs in a terminal as
+    <code>sw-apl2</code>.
   </p>
   <figure>
     <img src="machines/3279g.webp" alt="An IBM 3279 color display">

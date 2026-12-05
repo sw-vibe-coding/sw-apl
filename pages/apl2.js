@@ -10,7 +10,6 @@ await wasm.default({ module_or_path: here("./e95/apl_e95_web_bg.wasm") });
 const keymap = await fetch(here("./keymap.json")).then((r) => r.json()).catch(() => ({}));
 
 const $ = (id) => document.getElementById(id);
-const INDENT = "      ";
 const ROWS = 31;
 const OFF = "\u0001OFF";
 const PICTURE = "\u0001PICTURE ";
@@ -32,6 +31,8 @@ const TRY = [
   ["Life: a glider", "M←6 6↑3 3⍴0 1 0 0 0 1 1 1 1 ⋄ M"],
   ["Graphics through AP 126: a sine wave", "126 ⎕SVO 2 6⍴'CTL126DAT126' ⋄ X←⍳100 ⋄ DAT126←'A SINE WAVE' ⋄ CTL126←514 6,502 5 92 11,514 4,509 0 50,510 100,X,(50+40×1○X÷8),101 ⋄ CTL126"],
   ["Life: the next generation (enter it again and again)", "M←(3=S)∨M∧4=S←(1⊖T)+(¯1⊖T)+T←M+(1⌽M)+¯1⌽M ⋄ M"],
+  ["A defined function, fixed from its lines", "⎕FX 'Z←Y ROUND X' '→(0≠⎕NC ''Y'')/RN' 'Y←2' 'RN:Z←(10*-Y)×⌊0.5+X×10*Y' ⋄ ROUND ○1 ⋄ 4 ROUND ○1"],
+  ["Define a function with the del (then type its lines)", "∇Z←MEAN X"],
 ];
 // The keys a non-letter key's APL character is found under: its
 // shifted character, as the APL keyboard pairs them.
@@ -56,10 +57,12 @@ function draw() {
   }));
 }
 
-// A line entered: echoed at the indent, and what the session shows.
+// A line entered: echoed after its prompt -- the indent, or the line
+// editor's line number -- and what the session shows.
 function enter(typed) {
-  const line = typed.startsWith(INDENT) ? typed.slice(INDENT.length) : typed.trimStart();
-  lines.push({ kind: "in", text: INDENT + line });
+  const prompt = wasm.prompt();
+  const line = typed.startsWith(prompt) ? typed.slice(prompt.length) : typed.trimStart();
+  lines.push({ kind: "in", text: prompt + line });
   if (line.trim()) history.push(line);
   back = 0;
   const shown = wasm.respond(line);
@@ -70,7 +73,7 @@ function enter(typed) {
     else if (k === 0 && /ERROR$|^SYSTEM LIMIT|^INCORRECT COMMAND$/.test(text)) lines.push({ kind: "err", text });
     else lines.push(text);
   });
-  $("input").value = INDENT;
+  $("input").value = wasm.prompt();
   draw();
 }
 
@@ -141,7 +144,7 @@ function keys(e) {
   if (e.key === "ArrowUp" || e.key === "ArrowDown") {
     e.preventDefault();
     back = Math.max(0, Math.min(history.length, back + (e.key === "ArrowUp" ? 1 : -1)));
-    input.value = INDENT + (back ? history[history.length - back] : "");
+    input.value = wasm.prompt() + (back ? history[history.length - back] : "");
     return;
   }
   if (!e.altKey || e.ctrlKey || e.metaKey) return;
@@ -162,7 +165,7 @@ function controls() {
   TRY.forEach(([name, line], i) => $("try").append(new Option(name, String(i))));
   $("try").addEventListener("change", () => {
     const pick = TRY[Number($("try").value)];
-    if (pick) { $("input").value = INDENT + pick[1]; $("input").focus(); }
+    if (pick) { $("input").value = wasm.prompt() + pick[1]; $("input").focus(); }
     $("try").value = "";
   });
   $("input").addEventListener("keydown", keys);
