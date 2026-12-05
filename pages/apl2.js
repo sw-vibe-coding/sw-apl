@@ -10,6 +10,11 @@ await wasm.default({ module_or_path: here("./e95/apl_e95_web_bg.wasm") });
 const keymap = await fetch(here("./keymap.json")).then((r) => r.json()).catch(() => ({}));
 
 const $ = (id) => document.getElementById(id);
+const VIEW = "e95-view";
+const store = {
+  get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } },
+};
 const ROWS = 31;
 const OFF = "\u0001OFF";
 const PICTURE = "\u0001PICTURE ";
@@ -45,6 +50,8 @@ const SHIFTED = {
 const lines = ["CLEAR WS"];
 const history = [];
 let back = 0;
+// The 3279 in 3D (model3279.js), once it is chosen.
+let model = null;
 
 // The screen: the last rows of the session, the input typed under them.
 function draw() {
@@ -55,6 +62,7 @@ function draw() {
     if (text.kind) div.className = text.kind;
     return div;
   }));
+  mirror();
 }
 
 // A line entered: echoed after its prompt -- the indent, or the line
@@ -98,6 +106,7 @@ function show(picture) {
   g.clip();
   for (const m of picture.marks) mark(g, m, at, ch, ratio);
   g.restore();
+  mirror();
 }
 
 // One mark: a line in its color, style and width, an area filled, or
@@ -126,6 +135,7 @@ function resume() {
   $("graphics").hidden = true;
   $("screen").classList.remove("graphics");
   $("input").focus();
+  mirror();
 }
 
 // Type `text` where the cursor is.
@@ -134,6 +144,7 @@ function type(text) {
   const [from, to] = [input.selectionStart ?? input.value.length, input.selectionEnd ?? input.value.length];
   input.setRangeText(text, from, to, "end");
   input.focus();
+  mirror();
 }
 
 // Enter, the history, and Alt with a key for its APL character.
@@ -169,10 +180,49 @@ function controls() {
     $("try").value = "";
   });
   $("input").addEventListener("keydown", keys);
+  for (const e of ["input", "keyup", "click"]) $("input").addEventListener(e, mirror);
+  $("model").addEventListener("click", () => $($("graphics").hidden ? "input" : "graphics").focus());
   $("screen").addEventListener("click", () => ($("graphics").hidden ? $("input").focus() : resume()));
   $("graphics").addEventListener("keydown", (e) => { e.preventDefault(); resume(); });
 }
 
+// The 3D view's screen, when it is shown: the page's screen as it
+// stands, the graphics field over the rows when a picture is up.
+function mirror() {
+  if (!model || $("model").hidden) return;
+  const input = $("input");
+  model.show({
+    rows: lines.slice(-ROWS).map((text) => (text.kind ? text : { text })),
+    input: input.value,
+    caret: input.selectionStart ?? input.value.length,
+    graphics: $("graphics").hidden ? null : $("graphics"),
+  });
+}
+
+// The screen on the page or in the 3279 in 3D, remembered.
+function views() {
+  const button = $("view");
+  let loading = null;
+  const set = async (three) => {
+    document.body.classList.toggle("model3d", three);
+    $("model").hidden = !three;
+    button.textContent = three ? "2D" : "3D";
+    button.title = three ? "The screen alone" : "The screen in the 3279, in 3D";
+    store.set(VIEW, three ? "3d" : "2d");
+    $($("graphics").hidden ? "input" : "graphics").focus();
+    if (!three) return;
+    loading ??= import(here("./model3279.js")).then((m) => m.model3279($("model")));
+    model = await loading;
+    // The glass's texture, for scripts/check-pages.mjs to read.
+    $("model").screen = model.canvas;
+    model.resize();
+    mirror();
+  };
+  button.addEventListener("click", () => set(!document.body.classList.contains("model3d")));
+  set(store.get(VIEW) === "3d");
+}
+
 controls();
 draw();
+views();
 $("input").focus();

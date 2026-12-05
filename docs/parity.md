@@ -334,6 +334,7 @@ primitives serve its simple arrays unchanged.
 | Vector assignment, `(A B)←10 20` | done | nested tests, sample 99-nested-95 |
 | `sw-apl2 --tui`: the session full screen, 32 rows of 80, the input line at the bottom in the 3279's colors; Alt with a key for the APL characters; the history on the arrow keys | done | screen tests |
 | The live page, `apl2.html`: the 3279's screen, 31 lines and the input line at the six-space indent; Alt with a key or the palette for the APL characters; the history on the arrow keys; Try examples | done | check-pages |
+| The 3279 in 3D on the page: the owner's model, the session and AP 126's graphics drawn on its screen, typing as in 2D; Screen and Whole views | done | check-pages |
 | Shared variables with auxiliary processor 126: `⎕SVO`, `⎕SVR`, `⎕SVC`; up to seven pairs; requests and the return code vector; the commands ¯1 to ¯10; the GDDM calls of the graphics field, drawn on the page | done | ap126 tests, gddm tests, shared tests, sample 99-ap126-95, check-pages |
 | Defined functions: the header's result, arguments and locals; every function ambivalent; local names with dynamic scope; labels; branching; a niladic function; the result | done | defined tests, call tests, sample 99-defined-95 |
 | The line editor: `∇` with a header or a name, the `[n]` prompt, lines replaced and inserted by number, `[⎕]` displays, `[∆]`, `[→]`, the closing `∇` | done | editor tests, defined tests, sample 99-defined-95, check-pages |

@@ -70,7 +70,14 @@ line's number in brackets, and a del closes it; quad FX fixes a
 function from its lines. Headers give a result, arguments and local
 names, labels and branches make loops, and an error in a function is
 reported with the function's name and line.
-[samples/99-defined-95.apl](samples/99-defined-95.apl) shows them. sw-apl is not a port; the C interpreter `sw-cor24-apl` and
+[samples/99-defined-95.apl](samples/99-defined-95.apl) shows them.
+
+In the browser, the (E) page's 3D button shows the screen in the
+3279 itself, a 3D model of the display and its keyboard: the session,
+and the pictures auxiliary processor 126 draws, appear on its glass,
+and typing goes on as before.
+
+sw-apl is not a port; the C interpreter `sw-cor24-apl` and
 GNU APL served only as references for expected behavior and for the
 conformance corpus in `samples/`.
 

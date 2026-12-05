@@ -1643,6 +1643,30 @@ self.onmessage = async (event) => { self.onmessage = null; await init(); start(e
     tail.includes('[1]   Z←(+/X)÷⍴X∇      MEAN 1 2 3 4') && tail.endsWith('2.5'), JSON.stringify(tail));
   check('AP 126 draws its picture on the graphics field, and a key brings the session back',
     drawn !== null && /AP 126/.test(drawn.name) && drawn.lit > 200 && drawn.back, JSON.stringify(drawn));
+  // The 3279 in 3D: the model loads, and its screen is the session's,
+  // drawn again when a line is entered.
+  await page.click('#view');
+  await page.waitForFunction(() => document.getElementById('model').screen, null, { timeout: 30000 }).catch(() => {});
+  const glass = () => page.evaluate(() => {
+    const c = document.getElementById('model').screen;
+    if (!c) return null;
+    const px = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+    let lit = 0;
+    let sum = 0;
+    for (let k = 0; k < px.length; k += 4) {
+      if (px[k] + px[k + 1] + px[k + 2] > 120) { lit++; sum = (sum * 31 + k) % 1000000007; }
+    }
+    return { lit, sum, gl: !!document.querySelector('#model canvas:not([hidden])') };
+  });
+  const first = await glass();
+  await enter('⍳12');
+  await page.waitForTimeout(500);
+  const then = await glass();
+  check('the 3D view shows the 3279, its screen the session drawn again after a line',
+    first !== null && first.gl && first.lit > 500 && then.sum !== first.sum && thrown.length === 0,
+    JSON.stringify({ first, then, thrown }));
+  await page.click('#view');
+  check('and 2D brings back the screen alone', await page.isHidden('#model'), '');
   check('nothing on the APL2 page is missing', missed.length === 0, missed.join());
   await context.close();
 }

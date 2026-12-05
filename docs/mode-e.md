@@ -62,6 +62,15 @@ kept in the repository.
   fit. **Ours:** the session manager's own scrolling and its PF keys
   are not modeled; Alt with a key types APL characters, as on the
   page.
+- **The 3279 in 3D.** On the page, **3D** shows the screen in the
+  3279 itself: the owner's model of the display, its pedestal and its
+  keyboard (console-3D), drawn by three.js. The session's 32 rows of
+  80, the input line with its cursor, and the graphics field while
+  AP 126 shows a picture, are drawn onto the convex glass, as the 2D
+  screen shows them; typing goes on as in 2D. **Screen** faces it,
+  **Whole** shows the keyboard too, and a drag turns it. **Ours:** the
+  model's proportions are taken from photographs and its keys carry no
+  legends.
 - **The system:** VM/CMS, as the owner used it. CMS file names (name,
   type, mode) appear only where a command takes a file, in `)IN` and
   `)OUT`.

@@ -322,3 +322,14 @@ The owner's own projects, MIT, each © Michael A Wright:
   view. three.js, which draws it, is carried under its own license in
   `images/redistributed/three/`.
   <https://github.com/softwarewrighter/console-3D>
+
+## The 3279 in (E)'s 3D view
+
+- **console-3D**, softwarewrighter, the owner's, MIT, © Michael A
+  Wright: the IBM 3279 graphics workstation, `pages/machines/3279.glb`,
+  built by its `make-ibm3279.xtl` (`build_3279`; Blender 5.3, X_eTaL)
+  at console-3D commit a312163 and X_eTaL-extensions commit 0f93e06.
+  Its proportions are taken from photographs. (E) replaces the screen
+  picture its glass carries with the session. three.js draws it, as
+  for the 2741.
+  <https://github.com/softwarewrighter/console-3D>

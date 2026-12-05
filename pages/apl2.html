@@ -6,6 +6,9 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>sw-apl: E '95</title>
+<!-- The 3D view loads three.js (images/redistributed/three/), whose
+     loader imports it by name. Only that view loads it. -->
+<script type="importmap">{"imports": {"three": "./redistributed/three/three.module.js"}}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="IBM APL2, Version 2, on a 3279 color display: a clean-room interpreter running in this tab.">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -58,6 +61,15 @@
      screen until a key or a click brings it back. */
   #graphics { position: absolute; inset: 1rem; width: calc(100% - 2rem); height: calc(100% - 2rem); background: #000; }
   #screen.graphics #lines, #screen.graphics #input { visibility: hidden; }
+  /* The 3279 in 3D (model3279.js), its screen drawn from the page's.
+     The page's screen stays laid out, off to the side, so that its
+     input takes the keys and its graphics field keeps its size. */
+  #model { position: relative; height: min(70vh, 36rem); background: #23262a; border-radius: .6rem; overflow: hidden; }
+  #model canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  #model .zoom { position: absolute; right: .5rem; top: .5rem; display: flex; gap: .3rem; }
+  #model .zoom button { background: #0008; color: #fff; border-color: #fff8; }
+  #model .zoom button[aria-pressed="true"] { background: #000; border-color: #fff; }
+  body.model3d #screen { position: fixed; left: -200vw; top: 0; }
   #glyphs { display: flex; flex-wrap: wrap; gap: .2rem; }
   #glyphs button { font: 18px "APL385 Unicode", ui-monospace, monospace; padding: .1rem .45rem; min-width: 2rem; }
   .about { font-size: 13px; opacity: .85; max-width: 46rem; }
@@ -76,7 +88,9 @@
     <input id="input" aria-label="Input" autocomplete="off" autocapitalize="off" spellcheck="false" value="      ">
     <canvas id="graphics" hidden tabindex="0" aria-label="The graphics field: press a key or click to return to the session"></canvas>
   </div>
+  <div id="model" hidden aria-label="The 3279 in 3D: drag to turn it"></div>
   <div class="bar">
+    <button type="button" id="view" title="The screen in the 3279, in 3D">3D</button>
     <label>Try <select id="try"><option value="">an APL2 expression…</option></select></label>
   </div>
   <div id="glyphs" aria-label="APL characters: choose one to type it"></div>
@@ -85,7 +99,10 @@
     press a key for the APL character on it, as the APL keyboard has
     them: Alt R for <code>⍴</code>, Alt I for <code>⍳</code>, Alt Z for
     <code>⊂</code>; or choose a character above. Up and down bring back
-    earlier lines.
+    earlier lines. <b>3D</b> shows the screen in the 3279 itself: drag to
+    turn it, <b>Screen</b> and <b>Whole</b> to face the screen or see the
+    keyboard too, + and − to move nearer and farther; typing goes on as
+    before, and <b>2D</b> shows the screen alone.
   </p>
   <p class="about">
     This is APL2's language with nested arrays: <code>(1 2 3) (4 5) 6</code>
