@@ -1,0 +1,9 @@
+number = 50
+slug = "e95-graphics-return"
+status = "completed"
+description = "Owner report 2026-12-05: after the AP 126 sine wave on the E page, choosing a..."
+role = "production"
+context_files = []
+created_at = "2026-12-05T09:28:39"
+completed_at = "2026-12-05T09:41:51"
+commits = ["a72e0b45644f391f7a66cb1cd364a6fafb153345"]

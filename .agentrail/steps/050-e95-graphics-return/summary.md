@@ -1,0 +1,1 @@
+A Try example or palette character chosen while AP 126's picture is up returns to the session first; a hint shows how to return; help mentions )CLEAR; check-pages covers it; plan records that e95-workspaces adds )LIBS and )HELP. Published.
