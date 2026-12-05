@@ -12,8 +12,15 @@ counts, deferred follow-ups), see
 narratives, see [`docs/saga.md`](docs/saga.md).
 
 
+## 2026-12-05
+
+- saga: complete 048-e95-defined
+- pages: publish (E) '95's defined functions and line editor
+- e95: defined functions and the line editor (step 048)
+
 ## 2026-12-04
 
+- docs(changes): refresh CHANGES.md to HEAD
 - plan: the 3279 in 3D, inserted as step 049 after defined functions
 
 ## 2026-12-03
