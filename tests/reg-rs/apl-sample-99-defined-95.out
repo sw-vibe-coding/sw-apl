@@ -1,0 +1,79 @@
+      ⍝!MODES (E)
+      ⍝ Defined functions, as the APL2 Language Reference (1994) chapters
+      ⍝ 7 and 9 describe them. The del opens a definition in the line
+      ⍝ editor, which prompts with each line's number; a del closes it.
+      ∇Z←MEAN X
+[1]   Z←(+/X)÷⍴X
+[2]   ∇
+      MEAN 3 4 5 8
+5
+      ⍝ Every function is ambivalent: called monadically, its left
+      ⍝ argument has no value, and quad NC says so. RN is a label.
+      ∇Z←Y ROUND X
+[1]   →(0≠⎕NC 'Y')/RN ⍝ round to 2 places unless told
+[2]   Y←2
+[3]   RN:Z←(10*-Y)×⌊0.5+X×10*Y
+[4]   ∇
+      ROUND ○1
+3.14
+      4 ROUND ○1
+3.1416
+      ⍝ The header's names are local: a function it calls sees them.
+      A←5
+      ∇Z←F;A
+[1]   A←1
+[2]   Z←G
+[3]   ∇
+      ∇Z←G
+[1]   Z←A+10
+[2]   ∇
+      F
+11
+      A
+5
+      ⍝ A loop, by branching to a label; 0 leaves the function.
+      ∇Z←FACT N
+[1]   Z←1
+[2]   L:→(N≤1)/0
+[3]   Z←Z×N ⋄ N←N-1 ⋄ →L
+[4]   ∇
+      FACT 10
+3628800
+      ⍝ Lines displayed, replaced and inserted in the line editor.
+      ∇FACT[⎕1-2]
+[1]   Z←1
+[2]   L:→(N≤1)/0
+[2.1] [1.5] ⍝ N! BY A LOOP
+[1.6] [⎕]
+    ∇
+[0]   Z←FACT N
+[1]   Z←1
+[1.5] ⍝ N! BY A LOOP
+[2]   L:→(N≤1)/0
+[3]   Z←Z×N ⋄ N←N-1 ⋄ →L
+    ∇ 2026-12-05 2.27.50 (GMT)
+[4]   ∇
+      ⍝ Quad FX fixes a function from its lines; quad CR gives them back.
+      ⎕FX 'Z←DOUBLE X' 'Z←2×X'
+DOUBLE
+      DOUBLE 21
+42
+      ⎕CR 'DOUBLE'
+Z←DOUBLE X
+Z←2×X     
+      ⎕NC 4 6⍴'DOUBLEFACT  A     ⎕IO   '
+3 3 2 2
+      ⍝ An error in a function is reported with its name and line.
+      AVERAGE←'NOT A FUNCTION' ⋄ ⎕EX 'AVERAGE'
+1
+      ∇Z←AVERAGE X
+[1]   Z←(+/X)÷⍴X
+[2]   ∇
+      AVERAGE 4 9 'B'
+DOMAIN ERROR
+AVERAGE[1] Z←(+/X)÷⍴X
+              ^
+      )FNS
+AVERAGE  DOUBLE  F  FACT  G  MEAN  ROUND
+      )VARS
+A

@@ -15,3 +15,11 @@ thread_local! {
 pub fn respond(line: &str) -> String {
     SESSION.with(|s| crate::reply(&mut s.borrow_mut(), line))
 }
+
+/// What the next line is typed after: the indent, or the line
+/// editor's line number in brackets.
+#[wasm_bindgen]
+#[must_use]
+pub fn prompt() -> String {
+    SESSION.with(|s| s.borrow().prompt())
+}

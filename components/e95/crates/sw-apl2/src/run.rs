@@ -4,11 +4,9 @@ use std::io::{self, BufRead, Write};
 
 use apl_e95_session::Session;
 
-/// The six-space indent APL2 types input at.
-const INDENT: &str = "      ";
-
-/// Run every line of `text`, stopping at `)OFF`, echoing each at the
-/// indent when `echo` is set.
+/// Run every line of `text`, stopping at `)OFF`, echoing each after
+/// its prompt -- the indent, or the line editor's line number -- when
+/// `echo` is set.
 ///
 /// # Errors
 /// I/O errors writing the transcript.
@@ -17,7 +15,7 @@ pub fn batch(text: &str, echo: bool) -> io::Result<()> {
     let mut out = io::stdout().lock();
     for line in text.lines() {
         if echo {
-            writeln!(out, "{INDENT}{line}")?;
+            writeln!(out, "{}{line}", session.prompt())?;
         }
         let reply = session.respond(line);
         for shown in &reply.lines {
@@ -30,7 +28,7 @@ pub fn batch(text: &str, echo: bool) -> io::Result<()> {
     out.flush()
 }
 
-/// The session at the terminal: the indent, a line, the reply, until
+/// The session at the terminal: the prompt, a line, the reply, until
 /// `)OFF` or the end of input.
 ///
 /// # Errors
@@ -40,7 +38,7 @@ pub fn interactive() -> io::Result<()> {
     let stdin = io::stdin();
     println!("CLEAR WS");
     loop {
-        print!("{INDENT}");
+        print!("{}", session.prompt());
         io::stdout().flush()?;
         let mut line = String::new();
         if stdin.lock().read_line(&mut line)? == 0 {

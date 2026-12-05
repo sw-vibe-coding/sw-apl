@@ -2,6 +2,7 @@
 
 use apl_e95_apply::Func;
 use apl_e95_bind::Cell;
+use apl_e95_fns::FNQUADS;
 use apl_e95_lex::{Kind, Tok};
 use apl_e95_state::State;
 use apl_e95_svar::QUADS;
@@ -9,34 +10,52 @@ use apl_e95_value::{AplError, AplResult, Array, ErrorKind, Item};
 
 /// The cell `token` pushes onto a stack whose top is `top`: a name on
 /// the left of an assignment arrow is its target, anything else named
-/// is its value now.
+/// is its value now; `None` for a niladic function that gave no
+/// result.
 ///
 /// # Errors
 /// VALUE ERROR for a name with no value; SYNTAX ERROR for what (E)
 /// cannot yet take here.
-pub fn cell(token: &Tok, top: Option<&Cell>, st: &State) -> AplResult<Cell> {
+pub fn cell(token: &Tok, top: Option<&Cell>, st: &mut State) -> AplResult<Option<Cell>> {
     let at = token.at;
     let target = matches!(top, Some(Cell::Asgn(_)));
     let value = |v: Option<Array>| {
         v.map(|a| Cell::noun(a, at))
             .ok_or_else(|| AplError::new(ErrorKind::Value).at(at))
     };
-    match &token.kind {
-        Kind::Num(n) => Ok(Cell::noun(Array::number(*n), at)),
-        Kind::Str(text) => Ok(Cell::noun(literal(text), at)),
-        Kind::Name(name) if target => Ok(Cell::Target(name.clone(), at)),
-        Kind::Name(name) => value(st.vars.get(name).cloned()),
-        Kind::Quad(name) if target => Ok(Cell::Target(format!("⎕{name}"), at)),
-        Kind::Quad(name) if QUADS.contains(&name.as_str()) => {
-            Ok(Cell::Fun(Func::Sys(name.clone()), at))
+    let cell = match &token.kind {
+        Kind::Num(n) => Cell::noun(Array::number(*n), at),
+        Kind::Str(text) => Cell::noun(literal(text), at),
+        Kind::Name(name) if target => Cell::Target(name.clone(), at),
+        Kind::Name(name) => return named(name, at, st),
+        Kind::Quad(name) if target => Cell::Target(format!("⎕{name}"), at),
+        Kind::Quad(name) if QUADS.contains(&name.as_str()) || FNQUADS.contains(&name.as_str()) => {
+            Cell::Fun(Func::Sys(name.clone()), at)
         }
-        Kind::Quad(name) if !name.is_empty() => value(st.sys(name)),
-        Kind::Glyph(c) => Ok(glyph(*c, at)),
-        Kind::LParen => Ok(Cell::LParen(at)),
-        Kind::RParen => Ok(Cell::RParen(at)),
-        Kind::Assign => Ok(Cell::Asgn(at)),
-        _ => Err(AplError::new(ErrorKind::Syntax).at(at)),
+        Kind::Quad(name) if !name.is_empty() => value(st.sys(name))?,
+        Kind::Glyph(c) => glyph(*c, at),
+        Kind::LParen => Cell::LParen(at),
+        Kind::RParen => Cell::RParen(at),
+        Kind::Assign => Cell::Asgn(at),
+        _ => return Err(AplError::new(ErrorKind::Syntax).at(at)),
+    };
+    Ok(Some(cell))
+}
+
+/// A name's cell: a variable's value; a defined function, or, for a
+/// niladic one, what calling it now gives.
+fn named(name: &str, at: usize, st: &mut State) -> AplResult<Option<Cell>> {
+    if let Some(a) = st.vars.get(name) {
+        return Ok(Some(Cell::noun(a.clone(), at)));
     }
+    let Some(defn) = st.fns.get(name) else {
+        return Err(AplError::new(ErrorKind::Value).at(at));
+    };
+    if defn.header.right.is_some() {
+        return Ok(Some(Cell::Fun(Func::Defined(name.to_string()), at)));
+    }
+    let z = (st.hooks.call)(name, None, None, st).map_err(|e| e.at(at))?;
+    Ok(z.map(|a| Cell::noun(a, at)))
 }
 
 /// A quoted literal: a character scalar when it holds one character.

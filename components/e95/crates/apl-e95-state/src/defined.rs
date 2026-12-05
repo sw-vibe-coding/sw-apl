@@ -1,0 +1,44 @@
+//! The defined functions a state holds, and how one is called: the
+//! caller is a hook, set by the crate that evaluates lines, which this
+//! crate cannot depend on.
+
+use std::fmt;
+
+use apl_e95_value::{AplError, AplResult, Array, ErrorKind};
+
+use crate::State;
+
+/// Call the function named with its arguments, if it takes them: its
+/// result, if it gave one.
+pub type Caller = fn(&str, Option<&Array>, Option<&Array>, &mut State) -> AplResult<Option<Array>>;
+
+/// The hooks a state is given: the caller, and the clock that stamps a
+/// definition when it is fixed.
+#[derive(Clone, Copy)]
+pub struct Hooks {
+    pub call: Caller,
+    pub clock: fn() -> String,
+}
+
+impl Default for Hooks {
+    /// No caller (every call a VALUE ERROR) and no clock.
+    fn default() -> Self {
+        Hooks {
+            call: |_, _, _, _| Err(AplError::new(ErrorKind::Value)),
+            clock: String::new,
+        }
+    }
+}
+
+impl fmt::Debug for Hooks {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("Hooks")
+    }
+}
+
+/// Two states are compared by what they hold, not by their hooks.
+impl PartialEq for Hooks {
+    fn eq(&self, _: &Hooks) -> bool {
+        true
+    }
+}

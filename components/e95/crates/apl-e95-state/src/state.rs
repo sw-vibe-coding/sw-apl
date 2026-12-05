@@ -2,8 +2,11 @@
 
 use std::collections::BTreeMap;
 
+use apl_e95_defn::Defn;
 use apl_e95_svar::Shared;
 use apl_e95_value::{AplError, AplResult, Array, ErrorKind};
+
+use crate::Hooks;
 
 /// What a statement reads and changes.
 #[derive(Debug, Clone, PartialEq)]
@@ -25,6 +28,17 @@ pub struct State {
     pub shown: Vec<Array>,
     /// The shared variables, and auxiliary processor 126.
     pub shared: Shared,
+    /// The defined functions, by name.
+    pub fns: BTreeMap<String, Defn>,
+    /// The labels of the functions running, which name class 1.
+    pub labels: Vec<String>,
+    /// How deep the calls of defined functions are.
+    pub depth: usize,
+    /// Where the error being reported was, in a defined function: the
+    /// line as it is shown, `F[2] ...`, and the column of its caret.
+    pub site: Option<(String, usize)>,
+    /// The caller and the clock.
+    pub hooks: Hooks,
 }
 
 impl Default for State {
@@ -39,6 +53,11 @@ impl Default for State {
             link: 16807,
             shown: Vec::new(),
             shared: Shared::default(),
+            fns: BTreeMap::new(),
+            labels: Vec::new(),
+            depth: 0,
+            site: None,
+            hooks: Hooks::default(),
         }
     }
 }
@@ -49,6 +68,7 @@ impl State {
     pub fn cleared(&self) -> State {
         State {
             pw: self.pw,
+            hooks: self.hooks,
             ..State::default()
         }
     }
@@ -77,11 +97,15 @@ impl State {
         Ok(())
     }
 
-    /// `name←a` for one name.
+    /// `name←a` for one name; a function's name or a label is not a
+    /// variable's.
     fn set(&mut self, name: &str, a: Array) -> AplResult<()> {
         match name.strip_prefix('⎕') {
             Some("") => self.shown.push(a),
             Some(sys) => self.set_sys(sys, &a)?,
+            None if self.fns.contains_key(name) || self.labels.iter().any(|l| l == name) => {
+                return Err(AplError::new(ErrorKind::Syntax));
+            }
             None if self.shared.assign(name, &a, &mut self.vars) => {}
             None => drop(self.vars.insert(name.to_string(), a)),
         }

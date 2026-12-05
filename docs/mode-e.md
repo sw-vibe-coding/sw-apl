@@ -253,6 +253,58 @@ weights.
     reassigned before resuming.
   - `)RESET n` cuts the state indicator back by `n` entries.
 
+### Defined functions
+
+[LR] chapter 7, with chapter 9 for the line editor.
+
+- **The header** gives the name and, each optional, the result name,
+  the left and right argument names, and the local names after
+  semicolons (`Z←Y ROUND X;⎕IO;I`). Blanks may separate the locals
+  after the first semicolon; the header is shown with semicolons.
+  Defined operators are left to `e95-operators`.
+- **Every dyadic function is ambivalent.** Called monadically, its
+  left argument name has no value: `⎕NC 'Y'` is 0, and using it is a
+  VALUE ERROR. A left argument given to a function whose header has
+  none is a SYNTAX ERROR (**ours**: APL2 has VALENCE ERROR, which
+  `e95-system` brings).
+- **Local names**, the arguments and the labels included, put aside
+  what they meant for the call -- a variable or a function -- and give
+  it back after, so a function it calls sees them (dynamic scope). A
+  localized system variable keeps its value until it is assigned.
+- **Labels** are `NAME:` at the start of a line; their value is the
+  line number, and of two with one name the last counts. They are
+  constants: assigning one is a SYNTAX ERROR, and `⎕NC` gives 1.
+- **Branching:** `→N` goes to line N of the function; a number that
+  is not a line, 0 among them, ends it; an empty vector goes on to the
+  next statement, on the same line after a `⋄`; a vector goes to its
+  first item. A bare `→` ends the function (**ours**, until there is a
+  state indicator to clear). In immediate execution a branch ends the
+  line.
+- **The result** is the last value given to the result name. A
+  function that gave it none may still be called alone on a line; where
+  its value is used it is a VALUE ERROR.
+- **A value not assigned** on a function's line is displayed, as in
+  immediate execution.
+- **A niladic function** is called where its name stands.
+- **An error in a function** is reported with the function's name and
+  line, `AVERAGE[1] Z←(+/X)÷⍴X`, the caret counted from that line. With
+  no state indicator yet (**ours**, until `e95-system`), the function
+  does not stay suspended: its local names are given back and the
+  session returns to immediate execution.
+- **Recursion** is limited to 100 calls deep; beyond that is WS FULL
+  (**ours**).
+- **Names in use:** defining a function whose name is a variable's is
+  a DEFN ERROR, and assigning a function's name is a SYNTAX ERROR.
+- **`⎕FX`** fixes a function from a character matrix or a vector of
+  character vectors, and gives its name; or, when it cannot, the row
+  at fault in the index origin -- the header's row, if the header is
+  not one or names a variable. **`⎕CR`** gives a function's lines as a
+  matrix, empty for a name that is not a function's. **`⎕NC`** gives
+  `¯1` to 3, and **`⎕EX`** expunges a variable or a function, giving 1
+  when the name is free afterward.
+- **`)FNS`** lists the functions; **`)ERASE`** erases functions as well
+  as variables.
+
 ## System functions and variables
 
 [LR] chapter 6. Built in `e95-system`, apart from the ones the
@@ -347,7 +399,17 @@ earlier steps need.
   - `[∆ ...]` deletes lines, and `[→]` quits without fixing.
   - Fractional line numbers are allowed.
   - `[n⎕m]` edits within a line.
-  - The closing `∇` line shows the fix time.
+  - The closing `∇` line shows the fix time. Ours is Greenwich time,
+    `2026-12-05 2.27.27 (GMT)`, where [LR] shows the local time and
+    its offset, `(GMT-5)`. In the browser it is left blank.
+  - The prompt is the next line's number in brackets, in six columns,
+    and the text is typed after it. A line number alone, `[3]`,
+    prompts for that line; text after it replaces or inserts it.
+  - A del on a line, after its text or alone, closes the definition.
+    If the function cannot be fixed, DEFN ERROR is shown and the
+    definition stays open (**ours**).
+  - `∇F` opens an existing function after its last line; a whole
+    header for a function that exists is a DEFN ERROR.
 - **`)EDITOR 2`**, the full-screen editor, fits the 3279 page. It
   follows `e95-system` if the owner wants it.
 - **Named editors** (`)EDITOR name`, a host editor) are left out.

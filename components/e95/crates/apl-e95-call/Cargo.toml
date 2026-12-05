@@ -1,0 +1,18 @@
+[package]
+name = "apl-e95-call"
+description = "sw-apl2 (E) '95: a defined function called -- its names made local, its lines run and branched among, its result"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+apl-e95-value = { path = "../apl-e95-value" }
+apl-e95-lex = { path = "../apl-e95-lex" }
+apl-e95-state = { path = "../apl-e95-state" }
+apl-e95-defn = { path = "../apl-e95-defn" }
+apl-e95-eval = { path = "../apl-e95-eval" }
+
+[lints]
+workspace = true

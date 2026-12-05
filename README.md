@@ -62,7 +62,15 @@ target/release/sw-apl2 --help
 `--tui` shows 32 rows of 80 with the input line at the bottom, input
 in turquoise, output in green and an error's message in red. Alt with
 a key types its APL character (on macOS, set the Option key to send
-Meta), and Up and Down recall earlier lines. sw-apl is not a port; the C interpreter `sw-cor24-apl` and
+Meta), and Up and Down recall earlier lines.
+
+Functions are defined as APL2 defines them: a line that begins with
+the del and a header opens the line editor, which prompts with each
+line's number in brackets, and a del closes it; quad FX fixes a
+function from its lines. Headers give a result, arguments and local
+names, labels and branches make loops, and an error in a function is
+reported with the function's name and line.
+[samples/99-defined-95.apl](samples/99-defined-95.apl) shows them. sw-apl is not a port; the C interpreter `sw-cor24-apl` and
 GNU APL served only as references for expected behavior and for the
 conformance corpus in `samples/`.
 

@@ -1,0 +1,19 @@
+[package]
+name = "apl-e95-run"
+description = "sw-apl2 (E) '95: a line run in immediate execution -- its statements' values shown, a branch, an error's report"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+apl-e95-value = { path = "../apl-e95-value" }
+apl-e95-state = { path = "../apl-e95-state" }
+apl-e95-eval = { path = "../apl-e95-eval" }
+apl-e95-lex = { path = "../apl-e95-lex" }
+apl-e95-call = { path = "../apl-e95-call" }
+apl-e95-display = { path = "../apl-e95-display" }
+
+[lints]
+workspace = true

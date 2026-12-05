@@ -1,9 +1,9 @@
 //! The functions' rules, and the loop that applies every rule.
 
-use apl_e95_apply::{dyad, monad};
+use apl_e95_apply::{Func, dyad, monad};
 use apl_e95_cell::{Cell, splice, top};
 use apl_e95_state::State;
-use apl_e95_value::AplResult;
+use apl_e95_value::{AplResult, Array};
 
 use crate::arrays::bound;
 use crate::operators::derived;
@@ -15,15 +15,26 @@ use crate::operators::derived;
 /// # Errors
 /// What a function reports, with its caret.
 pub fn settle(stack: &mut Vec<Cell>, st: &mut State, dop_next: bool) -> AplResult<()> {
-    while bound(stack, st, dop_next)? || derived(stack) || applied(stack, st)? {}
+    while bound(stack, st, dop_next)? || derived(stack) || dyadic(stack, st)? || monadic(stack, st)?
+    {
+    }
     Ok(())
 }
 
-/// A function applied, if one is ready: dyadically when an array is on
-/// its left, monadically when a function is, or the statement's left
-/// end, a parenthesis or an assignment arrow.
-fn applied(stack: &mut Vec<Cell>, st: &mut State) -> AplResult<bool> {
-    Ok(dyadic(stack, st)? || monadic(stack, st)?)
+/// `l f r`, or `f r` without `l`. At the statement's left end, where
+/// nothing uses the value, a defined function may give none.
+fn apply(
+    f: &Func,
+    l: Option<&Array>,
+    r: &Array,
+    st: &mut State,
+    edge: bool,
+) -> AplResult<Option<Array>> {
+    match (f, l) {
+        (Func::Defined(name), l) if edge => (st.hooks.call)(name, l, Some(r), st),
+        (f, Some(l)) => dyad(f, l, r, st).map(Some),
+        (f, None) => monad(f, r, st).map(Some),
+    }
 }
 
 /// `l f r`, when what is on the left of `l` does not continue it.
@@ -41,8 +52,10 @@ fn dyadic(stack: &mut Vec<Cell>, st: &mut State) -> AplResult<bool> {
             Cell::Edge | Cell::LParen(_) | Cell::Asgn(_) | Cell::Fun(..) | Cell::Mop(..)
         )
     {
-        let (z, at) = (dyad(f, l, r, st).map_err(|e| e.at(*fat))?, *at);
-        splice(stack, 1, 3, Cell::noun(z, at));
+        let edge = matches!(s0, Cell::Edge);
+        let (z, at) = (apply(f, Some(l), r, st, edge).map_err(|e| e.at(*fat))?, *at);
+        let t = stack.len() - 1;
+        stack.splice(t - 3..t, z.map(|z| Cell::noun(z, at)));
         return Ok(true);
     }
     Ok(false)
@@ -59,14 +72,16 @@ fn monadic(stack: &mut Vec<Cell>, st: &mut State) -> AplResult<bool> {
     }
     if let Some(
         [
-            Cell::Edge | Cell::LParen(_) | Cell::Asgn(_),
+            s0 @ (Cell::Edge | Cell::LParen(_) | Cell::Asgn(_)),
             Cell::Fun(f, at),
             Cell::Noun { a: r, .. },
         ],
     ) = top(stack, 3).as_deref()
     {
-        let (z, at) = (monad(f, r, st).map_err(|e| e.at(*at))?, *at);
-        splice(stack, 1, 2, Cell::noun(z, at));
+        let edge = matches!(s0, Cell::Edge);
+        let (z, at) = (apply(f, None, r, st, edge).map_err(|e| e.at(*at))?, *at);
+        let t = stack.len() - 1;
+        stack.splice(t - 2..t, z.map(|z| Cell::noun(z, at)));
         return Ok(true);
     }
     Ok(false)

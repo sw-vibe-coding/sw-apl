@@ -13,6 +13,7 @@ apl-e95-native = { path = "../apl-e95-native" }
 apl-e95-items = { path = "../apl-e95-items" }
 apl-e95-state = { path = "../apl-e95-state" }
 apl-e95-svar = { path = "../apl-e95-svar" }
+apl-e95-fns = { path = "../apl-e95-fns" }
 apl-value = { path = "../../../value/crates/apl-value" }
 apl-prims = { path = "../../../prims/crates/apl-prims" }
 

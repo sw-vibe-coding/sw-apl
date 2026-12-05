@@ -1,0 +1,11 @@
+[package]
+name = "apl-e95-editor"
+description = "sw-apl2 (E) '95: the line editor, )EDITOR 1 -- a definition opened with the del, its lines numbered, displayed, replaced, inserted and deleted"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true

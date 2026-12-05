@@ -1,0 +1,11 @@
+[package]
+name = "apl-e95-clock"
+description = "sw-apl2 (E) '95: the time a definition is stamped with, as the line editor shows it"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true

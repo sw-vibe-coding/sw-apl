@@ -11,8 +11,12 @@ repository.workspace = true
 apl-e95-value = { path = "../apl-e95-value" }
 apl-e95-state = { path = "../apl-e95-state" }
 apl-e95-svar = { path = "../apl-e95-svar" }
-apl-e95-eval = { path = "../apl-e95-eval" }
-apl-e95-display = { path = "../apl-e95-display" }
+apl-e95-run = { path = "../apl-e95-run" }
+apl-e95-call = { path = "../apl-e95-call" }
+apl-e95-clock = { path = "../apl-e95-clock" }
+apl-e95-defn = { path = "../apl-e95-defn" }
+apl-e95-editor = { path = "../apl-e95-editor" }
+apl-e95-fns = { path = "../apl-e95-fns" }
 
 [lints]
 workspace = true

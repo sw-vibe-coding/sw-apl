@@ -152,3 +152,22 @@ fn off_ends_the_session() {
     entered(&mut screen, ")OFF");
     assert!(screen.off());
 }
+
+#[test]
+fn a_definition_is_typed_after_the_line_editors_prompts() {
+    let mut screen = Screen::default();
+    entered(&mut screen, "∇Z←TWICE X");
+    assert_eq!((screen.input(), screen.cursor()), ("[1]   ".to_string(), 6));
+    entered(&mut screen, "Z←2×X∇");
+    assert_eq!(screen.input(), "      ");
+    entered(&mut screen, "TWICE 21");
+    let rows = texts(&screen);
+    assert_eq!(
+        rows[rows.len() - 3..],
+        [
+            (Kind::In, "[1]   Z←2×X∇".to_string()),
+            (Kind::In, "      TWICE 21".to_string()),
+            (Kind::Out, "42".to_string()),
+        ][..]
+    );
+}

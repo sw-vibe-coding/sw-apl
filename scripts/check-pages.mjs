@@ -1569,8 +1569,9 @@ self.onmessage = async (event) => { self.onmessage = null; await init(); start(e
 }
 
 // (E) '95, IBM APL2 on a 3279: the timeline's link reaches apl2.html,
-// where a line typed is answered, the palette types its character, and
-// every Try example runs, the one labeled as an error the only error.
+// where a line typed is answered, the palette types its character,
+// every Try example runs, the one labeled as an error the only error,
+// and a function is defined with the del and called.
 {
   const context = await fastContext({ viewport: { width: 1280, height: 900 } });
   const page = await context.newPage();
@@ -1627,6 +1628,19 @@ self.onmessage = async (event) => { self.onmessage = null; await init(); start(e
   }
   check('every Try example runs, and only the one labeled as an error errs',
     names.length >= 8 && wrong.length === 0, JSON.stringify(wrong));
+  // The last example opens a definition with the del: the line
+  // editor's prompt waits, the function is closed and then runs.
+  check('the del opens a definition, and the prompt is its first line number',
+    await page.inputValue('#input') === '[1]   ', JSON.stringify(await page.inputValue('#input')));
+  // The screen is full by now and scrolls, so what is new is read
+  // from its end rather than by its length.
+  await enter('Z←(+/X)÷⍴X∇');
+  await enter('MEAN 1 2 3 4');
+  await page.waitForFunction(() => document.getElementById('lines').textContent.endsWith('2.5'), null,
+    { timeout: 20000 }).catch(() => {});
+  const tail = (await screen()).slice(-60);
+  check('a function defined with the del runs',
+    tail.includes('[1]   Z←(+/X)÷⍴X∇      MEAN 1 2 3 4') && tail.endsWith('2.5'), JSON.stringify(tail));
   check('AP 126 draws its picture on the graphics field, and a key brings the session back',
     drawn !== null && /AP 126/.test(drawn.name) && drawn.lit > 200 && drawn.back, JSON.stringify(drawn));
   check('nothing on the APL2 page is missing', missed.length === 0, missed.join());

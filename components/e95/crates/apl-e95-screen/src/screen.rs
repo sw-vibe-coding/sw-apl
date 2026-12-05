@@ -2,7 +2,7 @@
 
 use apl_e95_session::Session;
 
-use crate::{COLUMNS, INDENT};
+use crate::COLUMNS;
 
 /// What a line on the screen is, for its color.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -49,13 +49,13 @@ impl Default for Screen {
 }
 
 impl Screen {
-    /// Enter the input line: echo it at the indent, answer it, and
+    /// Enter the input line: echo it after its prompt, answer it, and
     /// start a new one.
     pub(crate) fn enter(&mut self) {
         let line: String = self.input.drain(..).collect();
         self.cursor = 0;
         self.back = 0;
-        self.push(Kind::In, &format!("{INDENT}{line}"));
+        self.push(Kind::In, &format!("{}{line}", self.session.prompt()));
         if !line.trim().is_empty() {
             self.history.push(line.clone());
         }

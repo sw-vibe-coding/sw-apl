@@ -328,14 +328,18 @@ primitives serve its simple arrays unchanged.
 | `⎕IO`, `⎕CT`, `⎕PP`, `⎕PW`, `⎕RL` with a clear workspace's values; `⎕←` | done | state tests, session tests |
 | The display: a simple vector's numbers set off by a blank, characters run together; each matrix column formatted on its own, points aligned; planes set apart | done | display tests |
 | Errors: the name, the line, a caret under the function | done | session tests |
-| `)CLEAR`, `)WSID`, `)VARS`, `)ERASE`, `)OFF` | done | session tests |
+| `)CLEAR`, `)WSID`, `)VARS`, `)FNS`, `)ERASE`, `)OFF` | done | session tests, defined tests |
 | Nested and mixed arrays: strands of any arrays; enclose, disclose and first; depth and match; shape, reshape, ravel, catenate and indexing on any array; the scalar functions reaching into nested items | done | nested tests, sample 99-nested-95 |
 | The display of nested arrays, as the Language Reference's chapter 2 examples show it | done | nested tests, sample 99-nested-95 |
 | Vector assignment, `(A B)←10 20` | done | nested tests, sample 99-nested-95 |
 | `sw-apl2 --tui`: the session full screen, 32 rows of 80, the input line at the bottom in the 3279's colors; Alt with a key for the APL characters; the history on the arrow keys | done | screen tests |
 | The live page, `apl2.html`: the 3279's screen, 31 lines and the input line at the six-space indent; Alt with a key or the palette for the APL characters; the history on the arrow keys; Try examples | done | check-pages |
 | Shared variables with auxiliary processor 126: `⎕SVO`, `⎕SVR`, `⎕SVC`; up to seven pairs; requests and the return code vector; the commands ¯1 to ¯10; the GDDM calls of the graphics field, drawn on the page | done | ap126 tests, gddm tests, shared tests, sample 99-ap126-95, check-pages |
-| Each, defined functions and operators, the APL2 system functions, two carets | not done | |
+| Defined functions: the header's result, arguments and locals; every function ambivalent; local names with dynamic scope; labels; branching; a niladic function; the result | done | defined tests, call tests, sample 99-defined-95 |
+| The line editor: `∇` with a header or a name, the `[n]` prompt, lines replaced and inserted by number, `[⎕]` displays, `[∆]`, `[→]`, the closing `∇` | done | editor tests, defined tests, sample 99-defined-95, check-pages |
+| `⎕FX`, `⎕CR`, `⎕NC`, `⎕EX`; `)FNS`; `)ERASE` of functions | done | defined tests, sample 99-defined-95 |
+| An error in a function reported with the function's name and line | done | defined tests, sample 99-defined-95 |
+| Each, defined operators, the state indicator and suspension, the rest of the APL2 system functions, two carets | not done | |
 
 ## Restrictions
 

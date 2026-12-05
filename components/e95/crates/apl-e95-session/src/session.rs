@@ -1,12 +1,11 @@
 //! The session.
 
-use apl_e95_display::display;
-use apl_e95_eval::{evaluate, statements};
-use apl_e95_state::State;
+use apl_e95_editor::Editor;
+use apl_e95_run::run;
+use apl_e95_state::{Hooks, State};
 use apl_e95_svar::Picture;
 
 use crate::command::command;
-use crate::report::report;
 
 /// What the session shows for a line, whether it ended the session,
 /// and the graphics a request asked the screen to show.
@@ -17,18 +16,41 @@ pub struct Reply {
     pub picture: Option<Picture>,
 }
 
-/// A session: the active workspace and its name.
+impl Reply {
+    /// A reply of `lines` alone.
+    #[must_use]
+    pub fn text(lines: Vec<String>) -> Reply {
+        Reply {
+            lines,
+            ..Reply::default()
+        }
+    }
+}
+
+/// A session: the active workspace, its name, and the definition open
+/// in the line editor, if one is.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Session {
     pub st: State,
     pub wsid: String,
+    pub editor: Option<Editor>,
 }
 
 impl Default for Session {
+    /// A clear workspace, whose defined functions are called and
+    /// stamped by this interpreter's caller and clock.
     fn default() -> Self {
+        let st = State {
+            hooks: Hooks {
+                call: apl_e95_call::call,
+                clock: apl_e95_clock::stamp,
+            },
+            ..State::default()
+        };
         Session {
-            st: State::default(),
+            st,
             wsid: "CLEAR WS".to_string(),
+            editor: None,
         }
     }
 }
@@ -36,10 +58,16 @@ impl Default for Session {
 impl Session {
     /// Respond to one line typed at the keyboard.
     pub fn respond(&mut self, line: &str) -> Reply {
+        if self.editor.is_some() {
+            return self.edit(line);
+        }
+        if let Some(text) = line.trim_start().strip_prefix('∇') {
+            return self.open(text);
+        }
         if let Some(words) = line.trim_start().strip_prefix(')') {
             return command(self, words);
         }
-        let lines = self.run(line);
+        let lines = run(line, &mut self.st);
         Reply {
             lines,
             off: false,
@@ -47,30 +75,12 @@ impl Session {
         }
     }
 
-    /// Run the line's statements left to right: what each shows, up to
-    /// the first error's report.
-    fn run(&mut self, line: &str) -> Vec<String> {
-        let mut lines = Vec::new();
-        let list = match statements(line) {
-            Ok(list) => list,
-            Err(e) => return report(&e, line),
-        };
-        for toks in list {
-            let result = evaluate(&toks, &mut self.st);
-            self.show(&mut lines);
-            match result {
-                Ok(Some((a, false))) => lines.extend(display(&a, self.st.pp)),
-                Ok(_) => {}
-                Err(e) => return [lines, report(&e, line)].concat(),
-            }
-        }
-        lines
-    }
-
-    /// What `⎕←` showed, displayed.
-    fn show(&mut self, lines: &mut Vec<String>) {
-        for a in std::mem::take(&mut self.st.shown) {
-            lines.extend(display(&a, self.st.pp));
-        }
+    /// What the keyboard is prompted with: the six-space indent, or
+    /// the bracketed number of the line the editor asks for.
+    #[must_use]
+    pub fn prompt(&self) -> String {
+        self.editor
+            .as_ref()
+            .map_or_else(|| "      ".to_string(), Editor::prompt)
     }
 }

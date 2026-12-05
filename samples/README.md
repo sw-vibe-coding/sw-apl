@@ -237,3 +237,10 @@ processor 126: a control and a data variable shared and coupled,
 requests and the return code vectors of the System Services
 Reference's examples, characters through the data variable, the
 reasons a request is refused, the list of calls, and retraction.
+
+`99-defined-95.apl` shows (E) '95's defined functions: definitions
+opened with the del in the line editor and closed with it, a header's
+result, arguments and locals, a monadic call of a dyadic function, a
+label and a loop by branching, lines displayed and inserted in the
+editor, quad FX, quad CR and quad NC, and an error reported with the
+function's name and line.

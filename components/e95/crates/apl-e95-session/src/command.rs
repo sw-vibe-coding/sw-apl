@@ -15,7 +15,8 @@ pub fn command(s: &mut Session, words: &str) -> Reply {
             "WAS {}",
             std::mem::replace(&mut s.wsid, (*new).to_string())
         )],
-        ("VARS", []) => vars(s),
+        ("VARS", []) => list(s.st.vars.keys()),
+        ("FNS", []) => list(s.st.fns.keys()),
         ("ERASE", names) if !names.is_empty() => erase(s, names),
         ("OFF", []) => Vec::new(),
         _ => vec!["INCORRECT COMMAND".to_string()],
@@ -27,9 +28,9 @@ pub fn command(s: &mut Session, words: &str) -> Reply {
     }
 }
 
-/// The variables' names, in order.
-fn vars(s: &Session) -> Vec<String> {
-    let names: Vec<&str> = s.st.vars.keys().map(String::as_str).collect();
+/// The names of variables or of functions, in order.
+fn list<'a>(names: impl Iterator<Item = &'a String>) -> Vec<String> {
+    let names: Vec<&str> = names.map(String::as_str).collect();
     if names.is_empty() {
         Vec::new()
     } else {
@@ -42,7 +43,7 @@ fn erase(s: &mut Session, names: &[&str]) -> Vec<String> {
     let missing: Vec<&str> = names
         .iter()
         .copied()
-        .filter(|n| s.st.vars.remove(*n).is_none())
+        .filter(|n| s.st.vars.remove(*n).is_none() & s.st.fns.remove(*n).is_none())
         .collect();
     if missing.is_empty() {
         Vec::new()

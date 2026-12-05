@@ -1,0 +1,17 @@
+[package]
+name = "apl-e95-fns"
+description = "sw-apl2 (E) '95: the system functions on names and definitions -- quad FX, quad CR, quad NC and quad EX"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+apl-e95-value = { path = "../apl-e95-value" }
+apl-e95-state = { path = "../apl-e95-state" }
+apl-e95-defn = { path = "../apl-e95-defn" }
+apl-e95-svar = { path = "../apl-e95-svar" }
+
+[lints]
+workspace = true

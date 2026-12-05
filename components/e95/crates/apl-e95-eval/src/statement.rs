@@ -56,8 +56,11 @@ fn push(toks: &[Tok], i: usize, stack: &mut Vec<Cell>, st: &mut State) -> AplRes
         stack.push(Cell::Target(names, toks[open].at));
         return Ok(open);
     }
-    let c = cell(&toks[i], stack.last(), st)?;
-    stack.push(c);
+    match cell(&toks[i], stack.last(), st)? {
+        Some(c) => stack.push(c),
+        None if i == 0 && stack.is_empty() => {}
+        None => return Err(AplError::new(ErrorKind::Value).at(toks[i].at)),
+    }
     Ok(i)
 }
 

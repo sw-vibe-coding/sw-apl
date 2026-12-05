@@ -57,6 +57,12 @@
 #     Commit: 5364d78      ->   Commit: ...
 #     Timestamp: 2026-...  ->   Timestamp: ...
 #
+# (E) '95's line editor shows when a function was fixed on the closing
+# del of a whole definition's display, as APL2 does. That moment keeps
+# its shape too.
+#
+#     ∇ 2026-12-05 2.27.27 (GMT)  ->  ∇ YYYY-MM-DD H.MM.SS (GMT)
+#
 # The error text for a file that is not there comes from the operating
 # system and is worded differently on each, so it is masked too.
 
@@ -68,4 +74,5 @@ sed -E \
     -e 's/^SAVED [0-9]+\.[0-9]{2}\.[0-9]{2} [0-9]{2}\/[0-9]{2}\/[0-9]{2}$/SAVED H.MM.SS MM\/DD\/YY/' \
     -e 's/^(CONNECTED|CPU TIME) [0-9]+\.[0-9]{2}\.[0-9]{2}$/\1 H.MM.SS/' \
     -e 's/^(  (Host|Commit|Timestamp): ).*/\1.../' \
+    -e 's/^(    ∇ )[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]+\.[0-9]{2}\.[0-9]{2} (\(GMT[^)]*\))$/\1YYYY-MM-DD H.MM.SS \2/' \
     -e 's/^(sw-apl: ).*\(os error [0-9]+\)$/\1.../'

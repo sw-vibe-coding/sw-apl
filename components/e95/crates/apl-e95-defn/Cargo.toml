@@ -1,0 +1,11 @@
+[package]
+name = "apl-e95-defn"
+description = "sw-apl2 (E) '95: a defined function -- its header, its lines and labels, fixed from text and shown as text"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
