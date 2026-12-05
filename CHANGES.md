@@ -14,6 +14,10 @@ narratives, see [`docs/saga.md`](docs/saga.md).
 
 ## 2026-12-05
 
+- saga: insert and complete 050-e95-graphics-return
+- pages: publish the return from (E)'s graphics
+- e95: return from the graphics before a Try example or a character (step 050)
+- docs(changes): refresh CHANGES.md to HEAD
 - saga: complete 049-e95-console-3d
 - pages: publish (E) '95's 3279 in 3D
 - e95: the 3279 in 3D, the session on its screen (step 049)
