@@ -1,0 +1,1 @@
+The owner's 3279 model on the E page in 3D: the live session and AP 126 graphics drawn as a canvas texture on its CRT glass; a remembered 2D/3D switch; Screen and Whole views with orbit and zoom; typing as in 2D. check-pages covers the 3D view loading and its screen updating; docs, parity, citation, README; published.
