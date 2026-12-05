@@ -14,6 +14,10 @@ narratives, see [`docs/saga.md`](docs/saga.md).
 
 ## 2026-12-05
 
+- saga: complete 049-e95-console-3d
+- pages: publish (E) '95's 3279 in 3D
+- e95: the 3279 in 3D, the session on its screen (step 049)
+- docs(changes): refresh CHANGES.md to HEAD
 - saga: complete 048-e95-defined
 - pages: publish (E) '95's defined functions and line editor
 - e95: defined functions and the line editor (step 048)
