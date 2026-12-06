@@ -1,0 +1,8 @@
+number = 52
+slug = "e95-keys"
+status = "pending"
+description = "Per docs/plan.md owner direction 2026-12-05 (E's keys): give (E) '95 a keyboa..."
+role = "production"
+context_files = []
+created_at = "2026-12-05T19:03:35"
+commits = []
