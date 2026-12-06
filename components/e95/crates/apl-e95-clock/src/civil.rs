@@ -1,16 +1,9 @@
 //! Seconds since 1970 as a civil date and time.
 
-/// The stamp for now; empty where there is no clock to read (the
-/// browser's WebAssembly, whose page has its own).
+/// The stamp for now, by the system's clock or the browser's.
 #[must_use]
 pub fn stamp() -> String {
-    #[cfg(not(target_arch = "wasm32"))]
-    {
-        let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH);
-        now.map_or_else(|_| String::new(), |d| stamp_at(d.as_secs()))
-    }
-    #[cfg(target_arch = "wasm32")]
-    String::new()
+    stamp_at(crate::now::secs())
 }
 
 /// The stamp for `secs` seconds after 1970-01-01 00:00:00 GMT.

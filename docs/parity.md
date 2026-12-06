@@ -329,6 +329,8 @@ primitives serve its simple arrays unchanged.
 | The display: a simple vector's numbers set off by a blank, characters run together; each matrix column formatted on its own, points aligned; planes set apart | done | display tests |
 | Errors: the name, the line, a caret under the function | done | session tests |
 | `)CLEAR`, `)WSID`, `)VARS`, `)FNS`, `)ERASE`, `)OFF` | done | session tests, defined tests |
+| Workspaces: `)SAVE`, `)LOAD`, `)COPY` with names or all, `)DROP`, `)LIB`; library 1 the user's own (the directory `work` at the terminal, the browser's storage on the page), library 2 the supplied workspaces, LIFE among them; their messages and time stamps; a workspace that is (E)'s alone | done | workspace tests, ws tests, library tests, sample 99-workspaces-95, check-pages |
+| sw-apl's own `)LIBS`, `)HELP` and `)DIALECT` | done | workspace tests, sample 99-workspaces-95, check-pages |
 | Nested and mixed arrays: strands of any arrays; enclose, disclose and first; depth and match; shape, reshape, ravel, catenate and indexing on any array; the scalar functions reaching into nested items | done | nested tests, sample 99-nested-95 |
 | The display of nested arrays, as the Language Reference's chapter 2 examples show it | done | nested tests, sample 99-nested-95 |
 | Vector assignment, `(A B)←10 20` | done | nested tests, sample 99-nested-95 |
@@ -340,7 +342,7 @@ primitives serve its simple arrays unchanged.
 | The line editor: `∇` with a header or a name, the `[n]` prompt, lines replaced and inserted by number, `[⎕]` displays, `[∆]`, `[→]`, the closing `∇` | done | editor tests, defined tests, sample 99-defined-95, check-pages |
 | `⎕FX`, `⎕CR`, `⎕NC`, `⎕EX`; `)FNS`; `)ERASE` of functions | done | defined tests, sample 99-defined-95 |
 | An error in a function reported with the function's name and line | done | defined tests, sample 99-defined-95 |
-| Each, defined operators, the state indicator and suspension, the rest of the APL2 system functions, two carets | not done | |
+| Each, defined operators, the state indicator and suspension, the rest of the APL2 system functions, the rest of the system commands, two carets | not done | |
 
 ## Restrictions
 

@@ -23,7 +23,7 @@ const PICTURE = "\u0001PICTURE ";
 // background; and its line styles as dashes (ours, in pixels).
 const COLORS = ["#3fdc5a", "#5b7cff", "#ff5050", "#ff7ad9", "#3fdc5a", "#46e8e0", "#ffe14a", "#f0f0f0", "#000"];
 const DASHES = [[], [2, 4], [6, 4], [10, 4, 2, 4], [2, 3, 2, 6], [14, 6], [10, 3, 2, 3, 2, 3], [], null];
-const GLYPHS = "←→+-×÷⌈⌊|*⍟○!?~∧∨⍲⍱<≤=≥>≠⍴⍳,↑↓⌽⊖⍉∊⍷⍋⍒⊥⊤⌹⍎⍕⊂⊃≡¨/\\⌿⍀∘.⎕⍞⍝⋄¯∆⍙";
+const GLYPHS = "←→+-×÷⌈⌊|*⍟○!?~∧∨⍲⍱<≤=≥>≠⍴⍳,↑↓⌽⊖⍉∊⍷⍋⍒⊥⊤⌹⍎⍕⊂⊃≡¨/\\⌿⍀∘.∇⎕⍞⍝⋄¯∆⍙";
 const TRY = [
   ["A nested vector", "(1 2 3) (4 5) 6 (7 8 9 10)"],
   ["Words into a matrix", "⊃'ONE' 'TWO' 'THREE'"],

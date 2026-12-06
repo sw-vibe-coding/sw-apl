@@ -1,0 +1,11 @@
+[package]
+name = "apl-e95-library"
+description = "sw-apl2 (E) '95: the libraries -- library 1, the user's own, in a directory or the browser's storage, and library 2, the supplied workspaces"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true

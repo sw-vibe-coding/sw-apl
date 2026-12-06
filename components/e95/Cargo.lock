@@ -137,6 +137,9 @@ dependencies = [
 [[package]]
 name = "apl-e95-clock"
 version = "0.1.0"
+dependencies = [
+ "js-sys",
+]
 
 [[package]]
 name = "apl-e95-defn"
@@ -214,6 +217,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "apl-e95-library"
+version = "0.1.0"
+
+[[package]]
 name = "apl-e95-native"
 version = "0.1.0"
 dependencies = [
@@ -232,6 +239,10 @@ version = "0.1.0"
 dependencies = [
  "apl-e95-value",
 ]
+
+[[package]]
+name = "apl-e95-own"
+version = "0.1.0"
 
 [[package]]
 name = "apl-e95-run"
@@ -262,10 +273,13 @@ dependencies = [
  "apl-e95-defn",
  "apl-e95-editor",
  "apl-e95-fns",
+ "apl-e95-library",
  "apl-e95-run",
  "apl-e95-state",
+ "apl-e95-storage",
  "apl-e95-svar",
  "apl-e95-value",
+ "apl-e95-wscmd",
 ]
 
 [[package]]
@@ -275,6 +289,14 @@ dependencies = [
  "apl-e95-defn",
  "apl-e95-svar",
  "apl-e95-value",
+]
+
+[[package]]
+name = "apl-e95-storage"
+version = "0.1.0"
+dependencies = [
+ "apl-e95-library",
+ "web-sys",
 ]
 
 [[package]]
@@ -300,6 +322,28 @@ dependencies = [
  "apl-e95-session",
  "apl-e95-svar",
  "wasm-bindgen",
+]
+
+[[package]]
+name = "apl-e95-ws"
+version = "0.1.0"
+dependencies = [
+ "apl-e95-call",
+ "apl-e95-eval",
+ "apl-e95-fns",
+ "apl-e95-run",
+ "apl-e95-state",
+ "apl-e95-value",
+]
+
+[[package]]
+name = "apl-e95-wscmd"
+version = "0.1.0"
+dependencies = [
+ "apl-e95-library",
+ "apl-e95-own",
+ "apl-e95-state",
+ "apl-e95-ws",
 ]
 
 [[package]]
@@ -1141,6 +1185,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3b1f9c3798725016c6ee5f2f57869ec0831e8bbc0ab0310a86e787e97f41389e"
 dependencies = [
  "unicode-ident",
+]
+
+[[package]]
+name = "web-sys"
+version = "0.3.107"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d7d179596ff5ec0f6de4db64d54011bde6289cc49603d3a6e4ce3f329207ab88"
+dependencies = [
+ "js-sys",
+ "wasm-bindgen",
 ]
 
 [[package]]

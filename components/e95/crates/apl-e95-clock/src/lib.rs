@@ -3,5 +3,6 @@
 //! `1993-03-27 7.47.10 (GMT-4)`. Ours is Greenwich time, `(GMT)`.
 
 mod civil;
+mod now;
 
 pub use civil::{stamp, stamp_at};

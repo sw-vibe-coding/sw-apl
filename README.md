@@ -72,6 +72,13 @@ names, labels and branches make loops, and an error in a function is
 reported with the function's name and line.
 [samples/99-defined-95.apl](samples/99-defined-95.apl) shows them.
 
+Workspaces are saved and loaded as in APL2: `)SAVE`, `)LOAD`, `)COPY`,
+`)DROP` and `)LIB` work on library 1, the user's own -- the directory
+`work` at the terminal, the browser's storage on the page -- and
+library 2 holds the supplied workspaces, such as LIFE. `)LIBS`,
+`)HELP` and `)DIALECT` are sw-apl's own, as in the other modes.
+[samples/99-workspaces-95.apl](samples/99-workspaces-95.apl) shows them.
+
 In the browser, the (E) page's 3D button shows the screen in the
 3279 itself, a 3D model of the display and its keyboard: the session,
 and the pictures auxiliary processor 126 draws, appear on its glass,

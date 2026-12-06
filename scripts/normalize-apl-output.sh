@@ -63,6 +63,12 @@
 #
 #     ∇ 2026-12-05 2.27.27 (GMT)  ->  ∇ YYYY-MM-DD H.MM.SS (GMT)
 #
+# Its )SAVE, )LOAD, )COPY and )DROP report a moment in that form, alone
+# or with the name saved under, or behind the word SAVED.
+#
+#     2026-12-05 9.43.50 (GMT) WS     ->  YYYY-MM-DD H.MM.SS (GMT) WS
+#     SAVED 2026-12-05 9.43.50 (GMT)  ->  SAVED YYYY-MM-DD H.MM.SS (GMT)
+#
 # The error text for a file that is not there comes from the operating
 # system and is worded differently on each, so it is masked too.
 
@@ -75,4 +81,5 @@ sed -E \
     -e 's/^(CONNECTED|CPU TIME) [0-9]+\.[0-9]{2}\.[0-9]{2}$/\1 H.MM.SS/' \
     -e 's/^(  (Host|Commit|Timestamp): ).*/\1.../' \
     -e 's/^(    ∇ )[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]+\.[0-9]{2}\.[0-9]{2} (\(GMT[^)]*\))$/\1YYYY-MM-DD H.MM.SS \2/' \
+    -e 's/^(SAVED )?[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]+\.[0-9]{2}\.[0-9]{2} (\(GMT[^)]*\))( |$)/\1YYYY-MM-DD H.MM.SS \2\3/' \
     -e 's/^(sw-apl: ).*\(os error [0-9]+\)$/\1.../'

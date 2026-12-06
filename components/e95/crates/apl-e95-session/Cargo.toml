@@ -17,6 +17,11 @@ apl-e95-clock = { path = "../apl-e95-clock" }
 apl-e95-defn = { path = "../apl-e95-defn" }
 apl-e95-editor = { path = "../apl-e95-editor" }
 apl-e95-fns = { path = "../apl-e95-fns" }
+apl-e95-library = { path = "../apl-e95-library" }
+apl-e95-wscmd = { path = "../apl-e95-wscmd" }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+apl-e95-storage = { path = "../apl-e95-storage" }
 
 [lints]
 workspace = true

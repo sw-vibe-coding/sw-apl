@@ -1599,7 +1599,14 @@ self.onmessage = async (event) => { self.onmessage = null; await init(); start(e
   check('and the prompt waits six spaces in',
     await page.inputValue('#input') === '      ', JSON.stringify(await page.inputValue('#input')));
   await page.click('#glyphs button >> text=⍴');
+  // Every character (E) reads that a keyboard lacks is on the palette:
+  // the lexer's functions and operators (apl-e95-lex token.rs), the
+  // arrows, the del and the rest.
+  const palette = await page.evaluate(() => [...document.querySelectorAll('#glyphs button')].map((b) => b.textContent).join(''));
+  const lacking = [...'+-×÷⌈⌊|*⍟○!~?∧∨⍲⍱<≤=≥>≠⍴⍳,↑↓⌽⊖⍉∊⍋⍒⊥⊤⌹⍎⍕⊂⊃≡⍷/\\⌿⍀¨.∘←→⋄⎕⍞⍝¯∆⍙∇'].filter((c) => !palette.includes(c));
+  check('the palette has every character APL2 reads, the del among them', lacking.length === 0, lacking.join(' '));
   check('the palette types its character',
+
     await page.inputValue('#input') === '      ⍴', JSON.stringify(await page.inputValue('#input')));
   const names = await page.evaluate(() => [...document.getElementById('try').options].slice(1)
     .map((o) => [o.value, o.textContent]));
@@ -1674,6 +1681,25 @@ self.onmessage = async (event) => { self.onmessage = null; await init(); start(e
     JSON.stringify({ first, then, thrown }));
   await page.click('#view');
   check('and 2D brings back the screen alone', await page.isHidden('#model'), '');
+  // Workspaces: library 2 ships with the page, library 1 is kept in
+  // the browser and is there after a reload. A reload first, so the
+  // screen is not full and what is new is read by its length.
+  await page.reload({ waitUntil: 'load' });
+  await page.waitForSelector('#glyphs button', { timeout: 20000 }).catch(() => {});
+  const dialect = await enter(')DIALECT');
+  const life = await enter(')LOAD 2 LIFE') + await enter('GLIDER');
+  const saved = await enter(')SAVE CHECKWS');
+  await page.reload({ waitUntil: 'load' });
+  await page.waitForSelector('#glyphs button', { timeout: 20000 }).catch(() => {});
+  const listed = await enter(')LIB');
+  const loaded = await enter(')LOAD CHECKWS') + await enter('SHOW BOARD');
+  const dropped = await enter(')DROP CHECKWS') + await enter(')LIB 1');
+  check('the workspace commands: )DIALECT, library 2 loads, and a workspace saved in library 1 is there after a reload',
+    dialect.includes("(E) '95") && life.includes('SAVED ') && life.includes('.*......')
+      && /\d{4}-\d\d-\d\d \d+\.\d\d\.\d\d \(GMT\)/.test(saved) && listed.includes('CHECKWS')
+      && loaded.includes('..*.....') && !dropped.includes('WS NOT FOUND')
+      && !dropped.slice(dropped.lastIndexOf(')LIB 1')).includes('CHECKWS'),
+    JSON.stringify({ dialect, life, saved, listed, loaded, dropped }));
   check('nothing on the APL2 page is missing', missed.length === 0, missed.join());
   await context.close();
 }

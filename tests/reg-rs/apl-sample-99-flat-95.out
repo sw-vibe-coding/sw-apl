@@ -55,7 +55,7 @@ LENGTH ERROR
       1 2 3+4 5
            ^
       )WSID
-CLEAR WS
+IS CLEAR WS
       )VARS
 A  B  M  X
       )CLEAR

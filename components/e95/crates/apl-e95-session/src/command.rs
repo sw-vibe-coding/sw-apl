@@ -1,4 +1,7 @@
-//! The system commands (E) has so far.
+//! The system commands: those of the active workspace here, those of
+//! workspaces and libraries in apl-e95-wscmd.
+
+use apl_e95_wscmd::{Ctx, Wsid};
 
 use crate::session::{Reply, Session};
 
@@ -10,21 +13,18 @@ pub fn command(s: &mut Session, words: &str) -> Reply {
     let off = name == "OFF" && rest.is_empty();
     let lines = match (name.as_str(), rest.as_slice()) {
         ("CLEAR", []) => clear(s),
-        ("WSID", []) => vec![s.wsid.clone()],
-        ("WSID", [new]) => vec![format!(
-            "WAS {}",
-            std::mem::replace(&mut s.wsid, (*new).to_string())
-        )],
         ("VARS", []) => list(s.st.vars.keys()),
         ("FNS", []) => list(s.st.fns.keys()),
         ("ERASE", names) if !names.is_empty() => erase(s, names),
         ("OFF", []) => Vec::new(),
-        _ => vec!["INCORRECT COMMAND".to_string()],
+        (name, args) => {
+            let mut cx = Ctx::new(&mut s.st, &mut s.wsid, &mut s.user);
+            apl_e95_wscmd::command(name, args, &mut cx)
+        }
     };
     Reply {
-        lines,
         off,
-        picture: None,
+        ..Reply::text(lines)
     }
 }
 
@@ -55,6 +55,6 @@ fn erase(s: &mut Session, names: &[&str]) -> Vec<String> {
 /// A clear workspace, the session variables kept.
 fn clear(s: &mut Session) -> Vec<String> {
     s.st = s.st.cleared();
-    s.wsid = "CLEAR WS".to_string();
-    vec![s.wsid.clone()]
+    s.wsid = Wsid::default();
+    vec![s.wsid.to_string()]
 }

@@ -384,7 +384,12 @@ earlier steps need.
 - **Time stamps:**
   - [Intro] prints them as month/day/year, the time with dots, and the
     GMT offset in parentheses.
-  - `)SAVE` prints the time stamp alone, without the word SAVED.
+  - (E) prints them as [LR] does: the year, month and day with
+    hyphens, the time with dots, and `(GMT)`, as in
+    `2026-12-05 9.43.50 (GMT)`. Its clock is Greenwich time
+    (**ours**).
+  - `)SAVE` prints the time stamp alone, without the word SAVED; with
+    no name given, the name follows it.
   - `)LOAD` and `)COPY` print `SAVED` and the source workspace's time
     stamp.
 - **Commands answered in kind** (all **ours**):
@@ -395,7 +400,20 @@ earlier steps need.
   - Library 1 is the user's own.
   - Library 2 holds the supplied workspaces, GRAPHS among them.
   - A workspace is listed and loaded only in (E), as for the other
-    modes.
+    modes. Its file is `NAME.e.apl.ws`: APL2 that rebuilds it, the
+    system variables, each variable's value and each function with
+    its fix time (**ours**, as the other modes' files are).
+  - At the terminal library 1 is the directory `work`; on the page it
+    is the browser's storage. Library 2 is built into `sw-apl2` and
+    the page alike, and `)SAVE` and `)DROP` refuse it with
+    `IMPROPER LIBRARY REFERENCE` (**ours**: no one writes there).
+  - The messages are [LR] chapter 11's: `NOT SAVED, THIS WS IS`,
+    `WS NOT FOUND`, `WS INVALID`, `NOT FOUND:` and
+    `IMPROPER LIBRARY REFERENCE`.
+- **sw-apl's own commands** (**ours**): `)LIBS` lists the libraries
+  by number and name, `)HELP` the commands with a line each (or one,
+  as `)HELP LIB`), and `)DIALECT` answers `(E) '95`, as (A) to (D)
+  answer theirs.
 - **`)MCOPY`** (copying a VS APL workspace) is left out. VS APL is
   not one of sw-apl's modes.
 

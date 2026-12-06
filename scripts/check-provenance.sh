@@ -27,14 +27,15 @@ done
 # A workspace's file name says the modes it runs in, so a list of the
 # files shows it (owner, 2026-09-22; letters, 2026-11-10):
 # NAME.<modes>.apl.ws, the letters of its modes in order --
-# NAME.a.apl.ws for (A) only, NAME.ab.apl.ws for (A) and (B).
+# NAME.a.apl.ws for (A) only, NAME.ab.apl.ws for (A) and (B),
+# NAME.e.apl.ws for (E), which sw-apl2 alone runs.
 # The modes line inside is the authority, and the two must agree.
 for f in $tracked; do
     # NAME.ab.apl.ws: the letters after the name, upper-cased and each
     # in parentheses, are the modes line it must have.
     base="$(basename "$f" .apl.ws)"
     letters="${base#*.}"
-    if [ "$letters" = "$base" ] || [[ ! "$letters" =~ ^[abcd]+$ ]]; then
+    if [ "$letters" = "$base" ] || [[ ! "$letters" =~ ^[abcde]+$ ]]; then
         echo "  FAIL $f: no mode letters (NAME.ab.apl.ws)"
         status=1
         continue

@@ -1,0 +1,21 @@
+[package]
+name = "apl-e95-ws"
+description = "sw-apl2 (E) '95: the workspace file -- the active workspace as APL2 that rebuilds it, and read back"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+apl-e95-value = { path = "../apl-e95-value" }
+apl-e95-state = { path = "../apl-e95-state" }
+apl-e95-fns = { path = "../apl-e95-fns" }
+apl-e95-run = { path = "../apl-e95-run" }
+
+[dev-dependencies]
+apl-e95-call = { path = "../apl-e95-call" }
+apl-e95-eval = { path = "../apl-e95-eval" }
+
+[lints]
+workspace = true

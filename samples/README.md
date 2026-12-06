@@ -244,3 +244,9 @@ result, arguments and locals, a monadic call of a dyadic function, a
 label and a loop by branching, lines displayed and inserted in the
 editor, quad FX, quad CR and quad NC, and an error reported with the
 function's name and line.
+
+`99-workspaces-95.apl` shows (E) '95's workspaces and libraries: a
+workspace saved in library 1 under a name, loaded back, copied from
+in part and dropped; LIFE loaded from library 2 and run; the messages
+for a clear workspace's save and a missing workspace; and sw-apl's
+own DIALECT, LIBS and HELP commands.

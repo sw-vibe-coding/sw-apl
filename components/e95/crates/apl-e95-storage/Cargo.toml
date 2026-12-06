@@ -1,0 +1,17 @@
+[package]
+name = "apl-e95-storage"
+description = "sw-apl2 (E) '95: library 1 in a page -- the workspaces kept in the browser's local storage"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+apl-e95-library = { path = "../apl-e95-library" }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+web-sys = { version = "0.3", features = ["Window", "Storage"] }
+
+[lints]
+workspace = true

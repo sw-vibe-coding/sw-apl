@@ -117,10 +117,15 @@
     <code>∇Z←MEAN X</code>, opens a definition: each line is typed after
     its number in brackets, and a <code>∇</code> closes it;
     <code>⎕FX</code> fixes one from its lines, and <code>⎕CR</code> gives
-    them back. <code>)CLEAR</code>, <code>)WSID</code>, <code>)VARS</code>,
-    <code>)FNS</code>, <code>)ERASE</code> and <code>)OFF</code> are the
-    commands. The same interpreter runs in a terminal as
-    <code>sw-apl2</code>.
+    them back. <code>)SAVE</code> keeps the workspace in library 1, which
+    this browser holds; <code>)LIB</code> lists it, and <code>)LOAD</code>,
+    <code>)COPY</code> and <code>)DROP</code> work on it. Library 2 holds
+    the supplied workspaces: <code>)LIB 2</code> lists them, and
+    <code>)LOAD 2 LIFE</code> brings in Conway's Life. <code>)HELP</code>
+    lists every command, <code>)LIBS</code> the libraries and
+    <code>)DIALECT</code> the mode. The same interpreter runs in a
+    terminal as <code>sw-apl2</code>, its library 1 the directory
+    <code>work</code>.
   </p>
   <figure>
     <img src="machines/3279g.webp" alt="An IBM 3279 color display">

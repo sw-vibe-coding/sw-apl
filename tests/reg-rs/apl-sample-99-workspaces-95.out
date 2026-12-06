@@ -1,0 +1,91 @@
+      ⍝!MODES (E)
+      ⍝ Workspaces and libraries in (E), as the APL2 Language Reference
+      ⍝ (1994) chapter 10 gives the commands. Library 1 is the user's own;
+      ⍝ library 2 holds the supplied workspaces. sw-apl adds )LIBS, )HELP
+      ⍝ and )DIALECT, as in the other modes.
+      )DIALECT
+(E) '95
+      )LIBS
+1 USER
+2 SUPPLIED
+      )LIB 2
+LIFE
+      ⍝ A clear workspace has no name to save under.
+      )WSID
+IS CLEAR WS
+      )SAVE
+NOT SAVED, THIS WS IS CLEAR WS
+      A←(1 2) 'X' ⋄ B←2 2⍴'ABCD'
+      ∇Z←TWICE X
+[1]   Z←2×X
+[2]   ∇
+      )SAVE SAMPLE95
+2026-12-05 21.32.01 (GMT)
+      )WSID
+IS SAMPLE95
+      )CLEAR
+CLEAR WS
+      )LOAD SAMPLE95
+SAVED 2026-12-05 21.32.01 (GMT)
+      TWICE ⍳3
+2 4 6
+      A
+ 1 2  X 
+      B
+AB
+CD
+      ⍝ Copy one object, and see what is not there.
+      )CLEAR
+CLEAR WS
+      )COPY SAMPLE95 B NONE
+SAVED 2026-12-05 21.32.01 (GMT)
+NOT FOUND: NONE
+      )VARS
+B
+      )DROP SAMPLE95
+2026-12-05 21.32.01 (GMT)
+      )LOAD SAMPLE95
+WS NOT FOUND
+      ⍝ Library 2's LIFE, written in APL2.
+      )LOAD 2 LIFE
+SAVED 2026-12-05 18.00.00 (GMT)
+      )WSID
+IS 2 LIFE
+      DESCRIBE
+LIFE -- CONWAY'S GAME OF LIFE ON A TORUS, IN APL2.
+GLIDER    PUTS A GLIDER ON THE BOARD AND SHOWS IT.
+RUN N     SHOWS THE NEXT N GENERATIONS OF THE BOARD.
+NEXT B    THE GENERATION AFTER THE BOARD B.
+SHOW B    THE BOARD B, A STAR FOR EACH LIVE CELL.
+      GLIDER
+.*......
+..*.....
+***.....
+........
+........
+........
+........
+........
+      RUN 2
+
+........
+*.*.....
+.**.....
+.*......
+........
+........
+........
+........
+
+........
+..*.....
+*.*.....
+.**.....
+........
+........
+........
+........
+      )SAVE
+IMPROPER LIBRARY REFERENCE
+      )HELP LIB
+)LIB [LIB] -- THE WORKSPACES IN A LIBRARY: 1 YOURS, 2 SUPPLIED.

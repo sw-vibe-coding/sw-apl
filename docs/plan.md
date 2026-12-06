@@ -1918,6 +1918,22 @@ commands like the APL\360 or APLSV demos do?"
   `)LIB`, `)DROP` with libraries 1 and 2, and with them `)LIBS` and
   `)HELP`, sw-apl's own commands, as (A) to (D) have them, answered in
   APL2's terms.
+- **`)DIALECT`** too (owner, 2026-12-05: "go; and include )DIALECT"):
+  `)DIALECT` answers `(E) '95`, as (A) to (D) answer theirs.
+- **The palette** has every character APL2 reads: the del was missing
+  (owner: "the symbols list seems incomplete, missing ∇ for example").
+  Fixed with the workspaces step, and a page check keeps it whole.
+- **E's keys** (`e95-keys`, inserted after workspaces; owner: "where
+  is Alt+G documented and what are all the other keys that have
+  Alt+<?> versions?", then "yes, insert e95-keys after 051"): the E
+  page and `sw-apl2 --tui` take the 2741's typeball keymap, which has
+  no key for most of APL2's characters (`⍟ ⌽ ⊖ ⍉ ⍋ ⍒ ⌹ ⍎ ⍕ ≡ ⍷ ⍲ ⍱
+  ⌿ ⍀ ⍞ ⍝ ⋄ ⍙`), and the page reads every number and punctuation key
+  as its shifted one, so `×` and `→` cannot be reached. E gets a
+  layout of its own covering every character APL2 reads, the second
+  layer on Alt with Shift, in components/e95 only; the page and the
+  terminal take it alike; the page's help shows every key, and
+  `docs/glyph-entry.md` gives the table.
 
 ## Owner direction (2026-12-04): the 3279 in 3D, after defined functions
 

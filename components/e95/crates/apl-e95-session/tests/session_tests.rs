@@ -115,9 +115,9 @@ fn errors_name_the_error_and_show_the_line() {
 #[test]
 fn the_commands() {
     let mut s = Session::default();
-    assert_eq!(out(&mut s, ")WSID"), ["CLEAR WS"]);
+    assert_eq!(out(&mut s, ")WSID"), ["IS CLEAR WS"]);
     assert_eq!(out(&mut s, ")WSID TRY"), ["WAS CLEAR WS"]);
-    assert_eq!(out(&mut s, ")WSID"), ["TRY"]);
+    assert_eq!(out(&mut s, ")WSID"), ["IS TRY"]);
     out(&mut s, "ZED←1 ⋄ ALPHA←2");
     assert_eq!(out(&mut s, ")VARS"), ["ALPHA  ZED"]);
     assert_eq!(out(&mut s, ")ERASE ZED NONE"), ["NOT ERASED: NONE"]);

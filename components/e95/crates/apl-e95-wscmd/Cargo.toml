@@ -1,0 +1,17 @@
+[package]
+name = "apl-e95-wscmd"
+description = "sw-apl2 (E) '95: the workspace and library commands -- )WSID, )SAVE, )LOAD, )COPY, )DROP, )LIB -- and sw-apl's own )LIBS, )HELP and )DIALECT"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+apl-e95-state = { path = "../apl-e95-state" }
+apl-e95-library = { path = "../apl-e95-library" }
+apl-e95-ws = { path = "../apl-e95-ws" }
+apl-e95-own = { path = "../apl-e95-own" }
+
+[lints]
+workspace = true

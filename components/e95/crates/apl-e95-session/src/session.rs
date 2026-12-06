@@ -4,8 +4,16 @@ use apl_e95_editor::Editor;
 use apl_e95_run::run;
 use apl_e95_state::{Hooks, State};
 use apl_e95_svar::Picture;
+use apl_e95_wscmd::Wsid;
 
 use crate::command::command;
+
+/// Library 1 in a page: the browser's storage.
+#[cfg(target_arch = "wasm32")]
+pub type User = apl_e95_storage::Browser;
+/// Library 1 at the terminal: the directory `work`.
+#[cfg(not(target_arch = "wasm32"))]
+pub type User = apl_e95_library::Dir;
 
 /// What the session shows for a line, whether it ended the session,
 /// and the graphics a request asked the screen to show.
@@ -27,12 +35,13 @@ impl Reply {
     }
 }
 
-/// A session: the active workspace, its name, and the definition open
-/// in the line editor, if one is.
+/// A session: the active workspace, its name, library 1, and the
+/// definition open in the line editor, if one is.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Session {
     pub st: State,
-    pub wsid: String,
+    pub wsid: Wsid,
+    pub user: User,
     pub editor: Option<Editor>,
 }
 
@@ -49,7 +58,11 @@ impl Default for Session {
         };
         Session {
             st,
-            wsid: "CLEAR WS".to_string(),
+            wsid: Wsid::default(),
+            #[cfg(target_arch = "wasm32")]
+            user: apl_e95_storage::Browser,
+            #[cfg(not(target_arch = "wasm32"))]
+            user: apl_e95_library::Dir("work".into()),
             editor: None,
         }
     }
