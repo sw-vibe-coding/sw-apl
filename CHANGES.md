@@ -12,8 +12,15 @@ counts, deferred follow-ups), see
 narratives, see [`docs/saga.md`](docs/saga.md).
 
 
+## 2026-12-11
+
+- saga: complete 052-e95-keys
+- pages: publish (E)'s keys
+- e95: a key for every APL2 character, Alt and Alt Shift (step 052)
+
 ## 2026-12-05
 
+- docs(changes): refresh CHANGES.md to HEAD
 - saga: complete 051-e95-workspaces, insert 052-e95-keys
 - pages: publish (E)'s workspaces and libraries
 - e95: workspaces and libraries, )LIBS, )HELP, )DIALECT (step 051)
