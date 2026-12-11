@@ -1,6 +1,45 @@
 /* @ts-self-types="./apl_e95_web.d.ts" */
 
 /**
+ * What Alt with the key that makes `key` types (`key` shifted when
+ * Shift is held): one character, or nothing.
+ * @param {string} key
+ * @returns {string}
+ */
+export function alt(key) {
+    let deferred2_0;
+    let deferred2_1;
+    try {
+        const ptr0 = passStringToWasm0(key, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.alt(ptr0, len0);
+        deferred2_0 = ret[0];
+        deferred2_1 = ret[1];
+        return getStringFromWasm0(ret[0], ret[1]);
+    } finally {
+        wasm.__wbindgen_free(deferred2_0, deferred2_1, 1);
+    }
+}
+
+/**
+ * The whole layout, a key a line: the key's character, a tab, and
+ * what Alt with it types.
+ * @returns {string}
+ */
+export function layout() {
+    let deferred1_0;
+    let deferred1_1;
+    try {
+        const ret = wasm.layout();
+        deferred1_0 = ret[0];
+        deferred1_1 = ret[1];
+        return getStringFromWasm0(ret[0], ret[1]);
+    } finally {
+        wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
+    }
+}
+
+/**
  * What the next line is typed after: the indent, or the line
  * editor's line number in brackets.
  * @returns {string}

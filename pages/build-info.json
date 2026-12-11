@@ -1,1 +1,1 @@
-{"commit":"dd1a48e (working tree had changes)","ts":"1796526105936","host":"max","built_at":"2026-12-06T03:01:59Z","version":"d0da64a33587ffe0","gates":"just fmt, clippy, test, gates, check-pages"}
+{"commit":"75554bd (working tree had changes)","ts":"1797015319278","host":"max","built_at":"2026-12-11T18:55:28Z","version":"0ea1d2875263d369","gates":"just fmt, clippy, test, gates, check-pages"}
