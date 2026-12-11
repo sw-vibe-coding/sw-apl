@@ -1,0 +1,1 @@
+Per docs/plan.md owner direction 2026-12-11: split .github/workflows/static.yml into an upload job and a deploy job that needs it, as GitHub's Pages template does, so the deploy no longer fails to find the artifact the same job just uploaded. Nothing built in CI; pages/ stays the committed site. Push once and confirm the deploy succeeds, carrying step 052's pages.

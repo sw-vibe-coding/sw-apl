@@ -1,0 +1,9 @@
+number = 53
+slug = "pages-deploy-split"
+status = "completed"
+description = "Per docs/plan.md owner direction 2026-12-11: split .github/workflows/static.y..."
+role = "production"
+context_files = []
+created_at = "2026-12-11T11:32:04"
+completed_at = "2026-12-11T11:41:15"
+commits = ["3f7d853bb14c84b5320071d74c0ccc0f66ef53bc"]
