@@ -26,10 +26,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  # The upload and the deploy are two jobs, as GitHub's Pages template
+  # has them: in one job, the deploy asked for the artifact a second
+  # after it was finalized and found none (2026-12-11, four attempts
+  # running). A job that needs the upload starts once it is listed.
+  upload:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -45,6 +46,14 @@ jobs:
           # attempt's artifact in the same run, and deploy-pages refuses
           # to choose between two of one name.
           name: github-pages-${{ github.run_attempt }}
+
+  deploy:
+    needs: upload
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

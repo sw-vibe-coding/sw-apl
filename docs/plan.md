@@ -1901,6 +1901,20 @@ So `e85-mode` becomes the skeleton of that component (its session,
 the CLI's dispatch, clear-workspace defaults and the command set),
 and `e85-nested-values` builds its value model and display inside it.
 
+## Owner direction (2026-12-11): the Pages deploy in two jobs
+
+The deploy of step 052 failed four times running: the workflow's one
+job uploads `pages/` as an artifact, the upload is finalized, and a
+second later the deploy step finds no artifact of that name. GitHub
+reported no incident. Asked whether to split the workflow, the owner
+answered "y".
+
+- **`pages-deploy-split`**, inserted after `e95-keys`: the workflow
+  uploads in one job and deploys in another that needs it, as
+  GitHub's own Pages template does, so the artifact is listed before
+  it is asked for. Nothing is built in CI; the site is still the
+  committed `pages/`, byte for byte.
+
 ## Owner direction (2026-12-05): returning from the graphics, and E's commands
 
 "some issues: )WSID works )LIBS and )LIB fail. After running sine wave
