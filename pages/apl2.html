@@ -75,6 +75,9 @@
   #glyphs button { font: 18px "APL385 Unicode", ui-monospace, monospace; padding: .1rem .45rem; min-width: 2rem; }
   .about { font-size: 13px; opacity: .85; max-width: 46rem; }
   .about code { font-family: "APL385 Unicode", ui-monospace, monospace; }
+  #keys table { border-collapse: collapse; margin-top: .4rem; }
+  #keys th, #keys td { padding: 1px 10px; text-align: center; }
+  #keys td { font-family: "APL385 Unicode", ui-monospace, monospace; font-size: 15px; }
   figure { margin: 0; }
   figure img { max-width: 18rem; border-radius: .4rem; }
 </style>
@@ -98,16 +101,26 @@
   </div>
   <div id="glyphs" aria-label="APL characters: choose one to type it"></div>
   <p class="about">
-    Type at the six-space indent and press Enter. Hold Alt (Option) and
-    press a key for the APL character on it, as the APL keyboard has
-    them: Alt R for <code>⍴</code>, Alt I for <code>⍳</code>, Alt Z for
-    <code>⊂</code>; or choose a character above. Up and down bring back
+    Type at the six-space indent and press Enter. Hold Alt (Option on a
+    Mac) and press a key for the APL character on it, as the 2741's
+    typeball had them: Alt R for <code>⍴</code>, Alt I for
+    <code>⍳</code>, Alt G for <code>∇</code>. Alt with Shift types the
+    rest: Alt Shift 5 for <code>⌽</code>, Alt Shift 8 for
+    <code>⍟</code>. <b>Every key</b> below lists them all; or choose a
+    character above. Up and down bring back
     earlier lines. <code>)CLEAR</code> starts over in a clear workspace.
     <b>3D</b> shows the screen in the 3279 itself: drag to
     turn it, <b>Screen</b> and <b>Whole</b> to face the screen or see the
     keyboard too, + and − to move nearer and farther; typing goes on as
     before, and <b>2D</b> shows the screen alone.
   </p>
+  <details class="about" id="keys">
+    <summary>Every key</summary>
+    <table>
+      <thead><tr><th>Key</th><th>Alt</th><th>Alt Shift</th></tr></thead>
+      <tbody id="keyrows"></tbody>
+    </table>
+  </details>
   <p class="about">
     This is APL2's language with nested arrays: <code>(1 2 3) (4 5) 6</code>
     is a vector of three items; <code>⊂</code> encloses, <code>⊃</code>

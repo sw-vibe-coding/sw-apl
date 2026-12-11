@@ -2,8 +2,10 @@
 //! and the APL character each key types with Alt.
 
 mod alt;
+mod layout;
 
 pub use alt::glyph;
+pub use layout::LAYOUT;
 
 /// A key, as the screen needs it: a character typed, a character with
 /// Alt, or one of the editing keys.

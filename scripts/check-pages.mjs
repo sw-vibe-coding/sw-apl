@@ -1598,13 +1598,43 @@ self.onmessage = async (event) => { self.onmessage = null; await init(); start(e
     shown.includes(' 1 2 3  4 5  6  7 8 9 10 '), JSON.stringify(shown));
   check('and the prompt waits six spaces in',
     await page.inputValue('#input') === '      ', JSON.stringify(await page.inputValue('#input')));
-  await page.click('#glyphs button >> text=⍴');
   // Every character (E) reads that a keyboard lacks is on the palette:
   // the lexer's functions and operators (apl-e95-lex token.rs), the
   // arrows, the del and the rest.
   const palette = await page.evaluate(() => [...document.querySelectorAll('#glyphs button')].map((b) => b.textContent).join(''));
   const lacking = [...'+-×÷⌈⌊|*⍟○!~?∧∨⍲⍱<≤=≥>≠⍴⍳,↑↓⌽⊖⍉∊⍋⍒⊥⊤⌹⍎⍕⊂⊃≡⍷/\\⌿⍀¨.∘←→⋄⎕⍞⍝¯∆⍙∇'].filter((c) => !palette.includes(c));
   check('the palette has every character APL2 reads, the del among them', lacking.length === 0, lacking.join(' '));
+  // (E)'s keys: Alt, and Alt with Shift, on every key type what the
+  // page's table of every key says. A capital with no character of its
+  // own types its small letter's, and its cell is blank.
+  const codes = [['Backquote', '`'], ...[...'1234567890'].map((d) => [`Digit${d}`, d]),
+    ['Minus', '-'], ['Equal', '='], ['BracketLeft', '['], ['BracketRight', ']'],
+    ['Semicolon', ';'], ['Quote', "'"], ['Comma', ','], ['Period', '.'], ['Slash', '/'],
+    ...[...'QWERTYUIOPASDFGHJKLZXCVBNM'].map((c) => [`Key${c}`, c])];
+  const table = Object.fromEntries(await page.evaluate(() => [...document.querySelectorAll('#keyrows tr')]
+    .map((r) => [...r.cells].map((c) => c.textContent)).map(([k, a, b]) => [k, [a, b]])));
+  const typedBy = async (combo) => {
+    await page.fill('#input', '      ');
+    await page.press('#input', combo);
+    return (await page.inputValue('#input')).slice(6);
+  };
+  const typed = {};
+  const keyWrong = [];
+  for (const [code, label] of codes) {
+    const [alone, shift] = table[label] ?? ['no row', 'no row'];
+    const want = [alone, shift || (/[A-Z]/.test(label) ? alone : '')];
+    // Where a key has no character, Alt with it is the browser's own.
+    const got = [await typedBy(`Alt+${code}`), want[1] ? await typedBy(`Alt+Shift+${code}`) : ''];
+    typed[label] = got;
+    if (got.join() !== want.join()) keyWrong.push(`${label}: ${got} not ${want}`);
+  }
+  check('Alt and Alt Shift on every key type what the table of every key shows',
+    keyWrong.length === 0, keyWrong.join(' | '));
+  check('times, the right arrow, rotate and log among them',
+    typed['='][0] === '×' && typed['['][0] === '→' && typed['5'][1] === '⌽' && typed['8'][1] === '⍟',
+    JSON.stringify([typed['='], typed['['], typed['5'], typed['8']]));
+  await page.fill('#input', '      ');
+  await page.click('#glyphs button >> text=⍴');
   check('the palette types its character',
 
     await page.inputValue('#input') === '      ⍴', JSON.stringify(await page.inputValue('#input')));

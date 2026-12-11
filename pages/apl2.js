@@ -7,7 +7,6 @@ const here = (path) => new URL(`${path}${at}`, import.meta.url).href;
 
 const wasm = await import(here("./e95/apl_e95_web.js"));
 await wasm.default({ module_or_path: here("./e95/apl_e95_web_bg.wasm") });
-const keymap = await fetch(here("./keymap.json")).then((r) => r.json()).catch(() => ({}));
 
 const $ = (id) => document.getElementById(id);
 const VIEW = "e95-view";
@@ -39,13 +38,22 @@ const TRY = [
   ["A defined function, fixed from its lines", "⎕FX 'Z←Y ROUND X' '→(0≠⎕NC ''Y'')/RN' 'Y←2' 'RN:Z←(10*-Y)×⌊0.5+X×10*Y' ⋄ ROUND ○1 ⋄ 4 ROUND ○1"],
   ["Define a function with the del (then type its lines)", "∇Z←MEAN X"],
 ];
-// The keys a non-letter key's APL character is found under: its
-// shifted character, as the APL keyboard pairs them.
-const SHIFTED = {
-  Digit1: "!", Digit2: "@", Digit3: "#", Digit4: "$", Digit5: "%", Digit6: "^", Digit7: "&",
-  Digit8: "*", Digit9: "(", Digit0: ")", Minus: "_", Equal: "+", BracketLeft: "{",
-  BracketRight: "}", Semicolon: ":", Quote: "\"", Comma: "<", Period: ">", Slash: "?",
-};
+// The US keyboard's keys, by the code the browser names each with,
+// and the characters each makes, alone and with Shift. Alt's character
+// is found by these, not by what the key types with Alt, which on a
+// Mac is Option's own character.
+const KEYS = [
+  ["Backquote", "`~"], ["Digit1", "1!"], ["Digit2", "2@"], ["Digit3", "3#"], ["Digit4", "4$"],
+  ["Digit5", "5%"], ["Digit6", "6^"], ["Digit7", "7&"], ["Digit8", "8*"], ["Digit9", "9("],
+  ["Digit0", "0)"], ["Minus", "-_"], ["Equal", "=+"],
+  ..."QWERTYUIOP".split("").map((c) => [`Key${c}`, c.toLowerCase() + c]),
+  ["BracketLeft", "[{"], ["BracketRight", "]}"], ["Backslash", "\\|"],
+  ..."ASDFGHJKL".split("").map((c) => [`Key${c}`, c.toLowerCase() + c]),
+  ["Semicolon", ";:"], ["Quote", "'\""],
+  ..."ZXCVBNM".split("").map((c) => [`Key${c}`, c.toLowerCase() + c]),
+  ["Comma", ",<"], ["Period", ".>"], ["Slash", "/?"],
+];
+const MAKES = new Map(KEYS);
 
 const lines = ["CLEAR WS"];
 const history = [];
@@ -162,13 +170,28 @@ function keys(e) {
     return;
   }
   if (!e.altKey || e.ctrlKey || e.metaKey) return;
-  const key = e.code.startsWith("Key") ? e.code.slice(3) : SHIFTED[e.code];
-  const glyph = key && keymap[key];
+  const makes = MAKES.get(e.code);
+  const glyph = makes && wasm.alt(makes[e.shiftKey ? 1 : 0]);
   if (glyph) { e.preventDefault(); type(glyph); }
+}
+
+// The table of every key: what Alt types with it, alone and with
+// Shift, from the layout the interpreter has.
+function keyTable() {
+  const cell = (text) => Object.assign(document.createElement("td"), { textContent: text });
+  for (const [, makes] of KEYS) {
+    const [plain, shifted] = [...makes];
+    const [alone, withShift] = [wasm.alt(plain), wasm.alt(shifted)];
+    if (!alone && !withShift) continue;
+    const row = document.createElement("tr");
+    row.append(cell(plain.toUpperCase()), cell(alone), cell(withShift === alone ? "" : withShift));
+    $("keyrows").append(row);
+  }
 }
 
 // The controls: the characters, the examples, the keys.
 function controls() {
+  keyTable();
   for (const g of GLYPHS) {
     const b = document.createElement("button");
     b.type = "button";

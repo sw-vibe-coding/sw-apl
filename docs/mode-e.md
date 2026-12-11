@@ -62,6 +62,10 @@ kept in the repository.
   fit. **Ours:** the session manager's own scrolling and its PF keys
   are not modeled; Alt with a key types APL characters, as on the
   page.
+- **The keys** (**ours**): Alt with a key types the 2741 typeball's
+  character, and Alt with Shift the ones the typeball overstruck, so
+  that every character APL2 reads has a key. `glyph-entry.md` has the
+  table. The 3279's own APL keyboard is not copied.
 - **The 3279 in 3D.** On the page, **3D** shows the screen in the
   3279 itself: the owner's model of the display, its pedestal and its
   keyboard (console-3D), drawn by three.js. The session's 32 rows of

@@ -131,12 +131,8 @@ fn alt_with_a_key_types_its_apl_character() {
     assert_eq!(glyph('z'), Some("⊂"));
     assert_eq!(glyph('['), Some("→"));
     assert_eq!(glyph('{'), Some("←"));
-    assert_eq!(
-        glyph('8'),
-        Some("≠"),
-        "a key not in the map types its shifted one's"
-    );
-    assert_eq!(glyph('*'), Some("≠"));
+    assert_eq!(glyph('8'), Some("≠"));
+    assert_eq!(glyph('*'), Some("⍟"), "Alt with Shift, the second layer");
     assert_eq!(glyph('§'), None);
     let mut screen = Screen::default();
     screen.key(Key::Alt('i'));

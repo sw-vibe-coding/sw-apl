@@ -61,8 +61,9 @@ target/release/sw-apl2 --help
 
 `--tui` shows 32 rows of 80 with the input line at the bottom, input
 in turquoise, output in green and an error's message in red. Alt with
-a key types its APL character (on macOS, set the Option key to send
-Meta), and Up and Down recall earlier lines.
+a key, or with Shift and a key, types an APL character (on macOS, set
+the Option key to send Meta), and Up and Down recall earlier lines.
+[docs/glyph-entry.md](docs/glyph-entry.md) lists every key.
 
 Functions are defined as APL2 defines them: a line that begins with
 the del and a header opens the line editor, which prompts with each

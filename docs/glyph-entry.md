@@ -187,6 +187,70 @@ method prefix differs.
 - Windows: not a target for sw-apl, but the Dyalog layout exists
   there too.
 
+## (E)'s keys
+
+On (E)'s page and in `sw-apl2 --tui`, hold Alt (Option on a Mac) and
+press a key for an APL character. Alt alone types what the 2741's
+typeball had on that key; Alt with Shift types the characters APL2
+reads that the typeball made by overstriking. A letter with nothing in
+the last column types the same character with Shift or without. The
+page lists the same table under **Every key**, and its palette has
+every character too.
+
+A terminal has to send Option as Meta on a Mac: in Terminal,
+Settings, Profiles, Keyboard, "Use Option as Meta key"; in iTerm2,
+Profiles, Keys, Left Option key, "Esc+".
+
+```
+Key   Alt   Alt Shift
+`     ⋄
+1     ¨     !
+2     ¯     ⌹
+3     <     ⍒
+4     ≤     ⍋
+5     =     ⌽
+6     ≥     ⍉
+7     >     ⊖
+8     ≠     ⍟
+9     ∨     ⍱
+0     ∧     ⍲
+-     +     -
+=     ×     ÷
+Q     ?
+W     ⍵
+E     ∊     ⍷
+R     ⍴
+T     ~
+Y     ↑
+U     ↓
+I     ⍳
+O     ○
+P     *
+[     →     ←
+]     ≡
+A     ⍺
+S     ⌈
+D     ⌊
+F     _
+G     ∇
+H     ∆     ⍙
+J     ∘
+K     '
+L     ⎕     ⍞
+;     [     (
+'     ]     )
+Z     ⊂
+X     ⊃
+C     ∩     ⍝
+V     ∪
+B     ⊥     ⍎
+N     ⊤     ⍕
+M     |
+,     ;
+.     :     ⍀
+/     \     ⌿
+```
+
 ## Overstrikes
 
 ### What a 2741 did
