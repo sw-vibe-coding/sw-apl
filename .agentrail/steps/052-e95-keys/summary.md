@@ -1,0 +1,1 @@
+E has its own key layout: Alt types the 2741 typeball character, Alt Shift the APL2 characters the typeball overstruck; every character the lexer reads has a key. Page reads key codes and the wasm layout, so times and right arrow work, and shows every key in a table; glyph-entry.md has the table. Published; check-pages and reg-rs pass.
