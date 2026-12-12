@@ -14,6 +14,10 @@ narratives, see [`docs/saga.md`](docs/saga.md).
 
 ## 2026-12-11
 
+- saga: complete 054-e95-graphs
+- pages: publish GRAPHS on (E)'s page
+- e95: GRAPHS, the plotting workspace in library 2 (step 054)
+- docs(changes): refresh CHANGES.md to HEAD
 - saga: insert and complete 053-pages-deploy-split
 - ci: upload and deploy the Pages demo in two jobs (step 053)
 - docs(changes): refresh CHANGES.md to HEAD
