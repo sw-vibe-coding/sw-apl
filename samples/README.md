@@ -250,3 +250,9 @@ workspace saved in library 1 under a name, loaded back, copied from
 in part and dropped; LIFE loaded from library 2 and run; the messages
 for a clear workspace's save and a missing workspace; and sw-apl's
 own DIALECT, LIBS and HELP commands.
+
+`99-graphs-95.apl` shows GRAPHS, (E) '95's plotting workspace in
+library 2: what it does, the data VS and AND build, a line graph, a
+chart and a pie drawn through AP 126 with their return codes, a
+window of one's own and a title. The page draws the pictures; the
+terminal shows that each was taken.

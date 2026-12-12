@@ -76,7 +76,9 @@ reported with the function's name and line.
 Workspaces are saved and loaded as in APL2: `)SAVE`, `)LOAD`, `)COPY`,
 `)DROP` and `)LIB` work on library 1, the user's own -- the directory
 `work` at the terminal, the browser's storage on the page -- and
-library 2 holds the supplied workspaces, such as LIFE. `)LIBS`,
+library 2 holds the supplied workspaces: LIFE, and GRAPHS, which
+draws line graphs, bar and column charts and pie charts after IBM's
+GRAPHPAK (`)LOAD 2 GRAPHS`, then `DESCRIBE`). `)LIBS`,
 `)HELP` and `)DIALECT` are sw-apl's own, as in the other modes.
 [samples/99-workspaces-95.apl](samples/99-workspaces-95.apl) shows them.
 

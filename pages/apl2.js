@@ -36,6 +36,9 @@ const TRY = [
   ["Graphics through AP 126: a sine wave", "126 ⎕SVO 2 6⍴'CTL126DAT126' ⋄ X←⍳100 ⋄ DAT126←'A SINE WAVE' ⋄ CTL126←514 6,502 5 92 11,514 4,509 0 50,510 100,X,(50+40×1○X÷8),101 ⋄ CTL126"],
   ["Life: the next generation (enter it again and again)", "M←(3=S)∨M∧4=S←(1⊖T)+(¯1⊖T)+T←M+(1⌽M)+¯1⌽M ⋄ M"],
   ["A defined function, fixed from its lines", "⎕FX 'Z←Y ROUND X' '→(0≠⎕NC ''Y'')/RN' 'Y←2' 'RN:Z←(10*-Y)×⌊0.5+X×10*Y' ⋄ ROUND ○1 ⋄ 4 ROUND ○1"],
+  ["Load GRAPHS, the plotting workspace, from library 2", ")LOAD 2 GRAPHS"],
+  ["GRAPHS: plot sine and cosine (after loading GRAPHS)", "PLOT (1○X) AND (2○X) VS X←(⍳63)÷10"],
+  ["GRAPHS: a pie chart with percentages", "'FP' PIECHART 3 1 2 4"],
   ["Define a function with the del (then type its lines)", "∇Z←MEAN X"],
 ];
 // The US keyboard's keys, by the code the browser names each with,
@@ -107,13 +110,20 @@ function show(picture) {
   const g = canvas.getContext("2d");
   const [cw, ch] = [canvas.width / 80, canvas.height / 32];
   const [row, col, depth, width] = picture.field;
-  const [x0, y0, fw, fh] = [(col - 1) * cw, (row - 1) * ch, width * cw, depth * ch];
-  const at = ([x, y]) => [x0 + x * fw, y0 + (1 - y) * fh];
+  const [fx, fy, fw, fh] = [(col - 1) * cw, (row - 1) * ch, width * cw, depth * ch];
+  // The field in the 3279 Model 3's own proportions, whatever this
+  // page's box is: its 32 rows by 80 are 71.2 by 100 in GRAPHPAK's
+  // units, so a character cell is 1.78 times as high as it is wide.
+  // A circle drawn on it stays a circle.
+  const shape = width / (depth * 1.78);
+  const [w1, h1] = fw / fh > shape ? [fh * shape, fh] : [fw, fw / shape];
+  const [x0, y0] = [fx + (fw - w1) / 2, fy + (fh - h1) / 2];
+  const at = ([x, y]) => [x0 + x * w1, y0 + (1 - y) * h1];
   g.save();
   g.beginPath();
-  g.rect(x0, y0, fw, fh);
+  g.rect(fx, fy, fw, fh);
   g.clip();
-  for (const m of picture.marks) mark(g, m, at, ch, ratio);
+  for (const m of picture.marks) mark(g, m, at, h1 / depth, ratio);
   g.restore();
   mirror();
 }

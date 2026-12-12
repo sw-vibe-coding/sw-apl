@@ -331,6 +331,7 @@ primitives serve its simple arrays unchanged.
 | `)CLEAR`, `)WSID`, `)VARS`, `)FNS`, `)ERASE`, `)OFF` | done | session tests, defined tests |
 | Workspaces: `)SAVE`, `)LOAD`, `)COPY` with names or all, `)DROP`, `)LIB`; library 1 the user's own (the directory `work` at the terminal, the browser's storage on the page), library 2 the supplied workspaces, LIFE among them; their messages and time stamps; a workspace that is (E)'s alone | done | workspace tests, ws tests, library tests, sample 99-workspaces-95, check-pages |
 | sw-apl's own `)LIBS`, `)HELP` and `)DIALECT` | done | workspace tests, sample 99-workspaces-95, check-pages |
+| GRAPHS in library 2: `PLOT`, `SPLOT`, `VS`, `AND`, `CHART`, `PIECHART`, `TITLE`, `LBLX`, `LBLY`, `USE`, `VIEW`, `ERASE`, `RESTORE`, `svp` and `w`, drawn through AP 126; the page draws the field in the 3279's proportions | done | library tests, sample 99-graphs-95, check-pages |
 | Nested and mixed arrays: strands of any arrays; enclose, disclose and first; depth and match; shape, reshape, ravel, catenate and indexing on any array; the scalar functions reaching into nested items | done | nested tests, sample 99-nested-95 |
 | The display of nested arrays, as the Language Reference's chapter 2 examples show it | done | nested tests, sample 99-nested-95 |
 | Vector assignment, `(A B)←10 20` | done | nested tests, sample 99-nested-95 |

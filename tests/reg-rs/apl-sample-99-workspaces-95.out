@@ -9,7 +9,7 @@
 1 USER
 2 SUPPLIED
       )LIB 2
-LIFE
+GRAPHS   LIFE
       ⍝ A clear workspace has no name to save under.
       )WSID
 IS CLEAR WS
@@ -20,13 +20,13 @@ NOT SAVED, THIS WS IS CLEAR WS
 [1]   Z←2×X
 [2]   ∇
       )SAVE SAMPLE95
-2026-12-05 21.32.01 (GMT)
+2026-12-12 0.58.39 (GMT)
       )WSID
 IS SAMPLE95
       )CLEAR
 CLEAR WS
       )LOAD SAMPLE95
-SAVED 2026-12-05 21.32.01 (GMT)
+SAVED 2026-12-12 0.58.39 (GMT)
       TWICE ⍳3
 2 4 6
       A
@@ -38,12 +38,12 @@ CD
       )CLEAR
 CLEAR WS
       )COPY SAMPLE95 B NONE
-SAVED 2026-12-05 21.32.01 (GMT)
+SAVED 2026-12-12 0.58.39 (GMT)
 NOT FOUND: NONE
       )VARS
 B
       )DROP SAMPLE95
-2026-12-05 21.32.01 (GMT)
+2026-12-12 0.58.39 (GMT)
       )LOAD SAMPLE95
 WS NOT FOUND
       ⍝ Library 2's LIFE, written in APL2.

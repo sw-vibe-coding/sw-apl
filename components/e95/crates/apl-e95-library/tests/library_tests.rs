@@ -22,7 +22,7 @@ fn a_directory_keeps_lists_and_drops_e_workspaces_only() {
 
 #[test]
 fn library_2_is_built_in() {
-    assert!(Supplied::names().contains(&"LIFE".to_string()));
+    assert_eq!(Supplied::names(), ["GRAPHS", "LIFE"]);
     assert!(Supplied::read("LIFE").unwrap().contains("⍝!MODES (E)"));
     assert!(Supplied::read("NONE").is_none());
 }

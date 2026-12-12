@@ -1,0 +1,53 @@
+      ⍝!MODES (E)
+      ⍝ GRAPHS, (E)'s plotting workspace in library 2: line graphs, charts
+      ⍝ and pies drawn through AP 126, after the APL2 GRAPHPAK guide. At the
+      ⍝ terminal the picture is not drawn; each request's return codes show
+      ⍝ it was taken, and the page draws it.
+      )LOAD 2 GRAPHS
+SAVED 2026-12-11 18.00.00 (GMT)
+      DESCRIBE
+GRAPHS -- PLOTS AND CHARTS ON THE GRAPHICS FIELD, AFTER GRAPHPAK.
+PLOT DATA        A LINE GRAPH: Y-VALUES, A MATRIX OF X AND Y COLUMNS,
+                 OR GRAPHS JOINED: PLOT Y1 AND Y2 VS X.
+C SPLOT DATA     PLOT, CONTROLLED: A NO AXES, L LABELS, S THE WINDOW W.
+C CHART DATA     COLUMNS, OR BARS WITH B; G GROUPED, F FILLED, L, A.
+C PIECHART DATA  A PIE: F FILLED, P PERCENTAGES, N THE VALUES.
+P TITLE TEXT     A TITLE CENTERED AT P, IN THE GRAPH'S OWN UNITS.
+P LBLX LABELS    LABELS UNDER THE X-AXIS AT P (0: THE NUMBERS IN P).
+P LBLY LABELS    LABELS LEFT OF THE Y-AXIS AT P.
+USE COLORS       THE COLORS GRAPHS ARE DRAWN IN, 1 TO 7.
+VIEW, ERASE      SHOW THE GRAPHICS FIELD; CLEAR IT.
+RESTORE          SVP, W, AV AND BW AS THEY WERE.
+      ⍝ The scaling viewport, in GRAPHPAK's virtual space of 100 by 100.
+      svp
+10 7 96 69
+      ⍝ VS and AND build the data PLOT takes: the number of graphs, each
+      ⍝ graph's points, then the X's and Y's. A vector AND takes the X's of
+      ⍝ the graph on its right.
+      X←0.5×⍳4
+      ,(X*2) AND X VS X
+2 4 4 0.5 1 1.5 2 0.25 1 2.25 4 0.5 1 1.5 2 0.5 1 1.5 2
+      PLOT (X*2) AND X VS X
+      ⍝ The window PLOT chose: left, bottom, right, top.
+      cw
+0.5 0 2 4
+      CTLGP
+0 0 0 0 0
+      'GFL' CHART 3 2⍴1 4 2 5 3 6
+      CTLGP
+0 0 0 0 0
+      'FP' PIECHART 3 1 2 4
+      CTLGP
+0 0 0 0 0
+      ⍝ A window of one's own, in w: SPLOT with S keeps it.
+      w←0 ¯2 10 2
+      'LS' SPLOT 1○(⍳60)÷6
+      cw
+0 ¯2 10 2
+      2 1.5 TITLE 'SINE'
+      CTLGP
+0 0 0 0 0
+      RESTORE
+      w
+
+      )OFF

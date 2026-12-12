@@ -551,28 +551,57 @@ IBM's GRAPHPAK, written as APL2 defined functions over AP 126.
 - **Modeled, not copied.** The functions do what [GP] says GRAPHPAK's
   functions of the same name do, so a reader of that manual can use
   them. None of IBM's code is copied.
-- **The first subset:**
-  - Line graphs: `PLOT`, `VS` and `AND`.
-  - Labels: `TITLE`, `LBLX` and `LBLY`.
-  - Charts: `CHART` (bars and columns) and `PIECHART`.
-  - Colors: `USE`.
-  - Housekeeping: `VIEW`, `RESTORE` and `ERASE`.
-  - Layout: the viewport `svp` and the window `w`.
-- **Later, if wanted:** `WRITE`, `DRAW`, `FILL`, `STEP`, `FREQ` and
-  `FIT`, then surfaces, contours and 3-D projections.
+- **What it has:**
+  - Line graphs: `PLOT`, `SPLOT`, `VS` and `AND`. `SPLOT`'s left
+    argument takes [GP]'s `A` (no axes), `L` (labels on the axes) and
+    `S` (the window `w` as set). `PLOT` is `SPLOT` with `L`, and with
+    `S` when `w` is set (**ours**).
+  - Charts: `CHART`, columns or, with `B`, bars; stacked or, with `G`,
+    grouped; `F` filled, `f` filled and edged, `A` and `L` as for
+    `SPLOT`. Each bar is `bw` of the space between bars, 0.8.
+  - `PIECHART`: `F` and `f` as for `CHART`; `P` labels each slice
+    with its percentage, `L` or `N` with its value. A pie chart's
+    window is `svp` itself, so `TITLE` after it is placed in virtual
+    space, as [GP] gets with `w←svp`.
+  - Labels: `TITLE`, `LBLX` and `LBLY`. A title is centered at the
+    point given, in the graph's own units. A label argument is 0, for
+    the numbers in the left argument, or characters: a matrix with a
+    label in each row, or a vector with `⌶` before each label after
+    the first.
+  - Colors: `USE`. **Ours:** `av` holds GDDM colors, not GRAPHPAK's
+    attribute codes, and `USE` sets it to a vector of colors, or with
+    `''` back to green, red, blue, yellow, turquoise, pink and
+    neutral. There is no `COLOR`, `STYLE`, `WIDTH` or `MODE`.
+  - Housekeeping: `VIEW` (ASREAD), `ERASE` (GSCLR) and `RESTORE`.
+  - Layout: the scaling viewport `svp` and the window `w`.
+- **Showing the picture** (**ours**): each function that draws ends
+  with FSFRCE, so the picture is up as soon as it is drawn, and `VIEW`
+  is needed only to see it again.
+- **Not yet:** `ANNX`, `ANNY`, `AXIS`, `WRITE`, `DRAW`, `FILL`,
+  `STEP`, `FREQ` and `FIT`; legends and boxes in `TITLE`; a title's
+  `¨` for a new line; then surfaces, contours and 3-D projections.
 - **The coordinates:**
   - GRAPHPAK draws in a virtual space of 100 by 100 units.
   - The default scaling viewport `svp` is `10 7 96 69`.
-  - The 3279 Model 3's screen ends at `100 71.2`.
+  - The 3279 Model 3's screen ends at `100 71.2`; GRAPHS sets GDDM's
+    window to that, and the page draws the graphics field in the
+    3279's proportions, so a pie is round whatever the page's box.
   - `w` is the window in the data's own coordinates. When `w` is not
-    set, PLOT derives it from the data.
+    set, PLOT derives it from the data, out to whole steps of 1, 2 or
+    5 times a power of ten, as the axes' ticks are.
+  - Axes cross at 0 when 0 is in the window, else at its edge.
 - **The data PLOT takes** need not be nested ([GP]):
   - a vector of Y-values;
   - a matrix of an X column and Y columns;
-  - or the encoded array that `VS` and `AND` build: the number of
-    graphs, each graph's number of points, then the points.
+  - or the array that `VS` and `AND` build. **Ours:** a rank-3 array,
+    so that PLOT can tell it from the others, of the number of graphs,
+    each graph's number of points, then each graph's X's and Y's. A
+    vector joined by `AND` to a graph of the same length takes that
+    graph's X's, so `PLOT Y1 AND Y2 VS X` plots both against `X`.
 
-  So GRAPHS can run on flat APL2.
+  So GRAPHS runs on flat APL2, without format or indexed assignment,
+  which (E) has not got yet: its labels are formatted by a function of
+  its own.
 
 ## Left out
 

@@ -1641,17 +1641,17 @@ self.onmessage = async (event) => { self.onmessage = null; await init(); start(e
   const names = await page.evaluate(() => [...document.getElementById('try').options].slice(1)
     .map((o) => [o.value, o.textContent]));
   const wrong = [];
-  let drawn = null;
+  const pictures = [];
   for (const [value, name] of names) {
     await page.selectOption('#try', value);
     const line = await page.inputValue('#input');
     const out = await enter(line.trim());
     const erred = /ERROR/.test(out);
     if (erred !== /is an error/.test(name)) wrong.push(`${name}: ${out.slice(-200)}`);
-    // AP 126's example shows the graphics field over the screen; a key
-    // brings the session back.
+    // AP 126's example, and GRAPHS', show the graphics field over the
+    // screen; a key brings the session back.
     if (await page.isVisible('#graphics')) {
-      drawn = await page.evaluate(() => {
+      const drawn = await page.evaluate(() => {
         const c = document.getElementById('graphics');
         const px = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
         let lit = 0;
@@ -1667,8 +1667,15 @@ self.onmessage = async (event) => { self.onmessage = null; await init(); start(e
       drawn.back = await page.isHidden('#graphics') && await page.isHidden('#hint')
         && await page.evaluate(() => document.activeElement?.id === 'input');
       drawn.next = await enter((await page.inputValue('#input')).trim());
+      pictures.push(drawn);
     }
   }
+  const drawn = pictures.find((p) => /AP 126/.test(p.name)) ?? null;
+  // GRAPHS, loaded from library 2, draws a line graph and a pie chart.
+  const graphs = pictures.filter((p) => /GRAPHS/.test(p.name));
+  check('GRAPHS from library 2 draws a line graph and a pie chart on the graphics field',
+    graphs.length === 2 && graphs.every((p) => p.lit > 2000 && p.back),
+    JSON.stringify(graphs.map(({ name, lit, back }) => ({ name, lit, back }))));
   check('every Try example runs, and only the one labeled as an error errs',
     names.length >= 8 && wrong.length === 0, JSON.stringify(wrong));
   // The last example opens a definition with the del: the line
