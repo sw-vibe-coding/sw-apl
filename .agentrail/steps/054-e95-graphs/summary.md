@@ -1,0 +1,1 @@
+GRAPHS in library 2: PLOT, SPLOT, VS, AND, CHART, PIECHART, TITLE, LBLX, LBLY, USE, VIEW, ERASE, RESTORE, svp and w, as APL2 functions over AP 126 after the GRAPHPAK guide. Page draws the field in the 3279 proportions; Try examples plot and pie; check-pages, reg-rs 131 pass (workspaces-95 rebased for LIB 2 listing GRAPHS). Published.
