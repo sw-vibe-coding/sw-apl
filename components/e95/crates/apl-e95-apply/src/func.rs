@@ -24,6 +24,17 @@ pub enum Func {
     },
 }
 
+impl Func {
+    /// The glyph of a primitive written without an axis.
+    #[must_use]
+    pub fn glyph(&self) -> Option<char> {
+        match self {
+            Func::Prim(g, None) => Some(*g),
+            _ => None,
+        }
+    }
+}
+
 /// An operator's operand: a function or an array.
 #[derive(Debug, Clone, PartialEq)]
 pub enum Operand {
@@ -38,8 +49,11 @@ pub enum Operand {
 pub fn monad(f: &Func, r: &Array, st: &mut State) -> AplResult<Array> {
     match f {
         Func::Prim(g, axis) => monad_prim(*g, axis.as_ref(), r, st),
-        Func::Sys(name) => system(name, None, r, st),
-        Func::Defined(name) => result((st.hooks.call)(name, None, Some(r), st)?),
+        Func::Sys(name) => fn_quad(name, None, r, st)
+            .unwrap_or_else(|| quad(name, None, r, &mut st.shared, &mut st.vars)),
+        Func::Defined(name) => {
+            (st.hooks.call)(name, None, Some(r), st)?.ok_or_else(|| AplError::new(ErrorKind::Value))
+        }
         Func::Derived {
             op,
             left,
@@ -56,8 +70,10 @@ pub fn monad(f: &Func, r: &Array, st: &mut State) -> AplResult<Array> {
 pub fn dyad(f: &Func, l: &Array, r: &Array, st: &mut State) -> AplResult<Array> {
     match f {
         Func::Prim(g, axis) => dyad_prim(*g, axis.as_ref(), l, r, st),
-        Func::Sys(name) => system(name, Some(l), r, st),
-        Func::Defined(name) => result((st.hooks.call)(name, Some(l), Some(r), st)?),
+        Func::Sys(name) => fn_quad(name, Some(l), r, st)
+            .unwrap_or_else(|| quad(name, Some(l), r, &mut st.shared, &mut st.vars)),
+        Func::Defined(name) => (st.hooks.call)(name, Some(l), Some(r), st)?
+            .ok_or_else(|| AplError::new(ErrorKind::Value)),
         Func::Derived {
             op,
             left,
@@ -67,14 +83,13 @@ pub fn dyad(f: &Func, l: &Array, r: &Array, st: &mut State) -> AplResult<Array> 
     }
 }
 
-/// A system function: one on names and definitions, or one on shared
-/// variables.
-fn system(name: &str, l: Option<&Array>, r: &Array, st: &mut State) -> AplResult<Array> {
-    fn_quad(name, l, r, st).unwrap_or_else(|| quad(name, l, r, &mut st.shared, &mut st.vars))
-}
-
-/// A defined function's result, which must have a value where it is
-/// used.
-fn result(z: Option<Array>) -> AplResult<Array> {
-    z.ok_or_else(|| AplError::new(ErrorKind::Value))
+/// `f r`, or `l f r` with a left argument: an operator's operand.
+///
+/// # Errors
+/// Whatever the function reports.
+pub(crate) fn call(f: &Func, l: Option<&Array>, r: &Array, st: &mut State) -> AplResult<Array> {
+    match l {
+        Some(l) => dyad(f, l, r, st),
+        None => monad(f, r, st),
+    }
 }

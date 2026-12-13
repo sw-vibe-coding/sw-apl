@@ -1872,7 +1872,8 @@ page and the timeline's link); `e95-ap126` (auxiliary processor 126
 drawing on the page's 3279 graphics field); `e95-graphs` (GRAPHS:
 PLOT, VS, AND, TITLE, axis labels, CHART, PIECHART, USE, the
 viewport and window variables, VIEW, RESTORE, ERASE);
-`e95-structural`; `e95-operators`; `e95-selective`; `e95-system`.
+`e95-structural`; `e95-operators`; `e95-defined-operators` (split
+from `e95-operators`, 2026-12-13); `e95-selective`; `e95-system`.
 
 ## Owner direction (2026-11-30): sw-apl2, a CLI of its own for (E)
 

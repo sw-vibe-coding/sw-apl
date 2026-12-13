@@ -95,7 +95,11 @@ dependencies = [
 name = "apl-e95-apply"
 version = "0.1.0"
 dependencies = [
+ "apl-e95-axis",
+ "apl-e95-each",
+ "apl-e95-fast",
  "apl-e95-fns",
+ "apl-e95-fold",
  "apl-e95-items",
  "apl-e95-native",
  "apl-e95-state",
@@ -161,6 +165,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "apl-e95-each"
+version = "0.1.0"
+dependencies = [
+ "apl-e95-axis",
+ "apl-e95-value",
+]
+
+[[package]]
 name = "apl-e95-editor"
 version = "0.1.0"
 
@@ -178,12 +190,31 @@ dependencies = [
 ]
 
 [[package]]
+name = "apl-e95-fast"
+version = "0.1.0"
+dependencies = [
+ "apl-e95-value",
+ "apl-prims",
+ "apl-prims-scalar",
+ "apl-value",
+]
+
+[[package]]
 name = "apl-e95-fns"
 version = "0.1.0"
 dependencies = [
  "apl-e95-defn",
  "apl-e95-state",
  "apl-e95-svar",
+ "apl-e95-value",
+]
+
+[[package]]
+name = "apl-e95-fold"
+version = "0.1.0"
+dependencies = [
+ "apl-e95-axis",
+ "apl-e95-each",
  "apl-e95-value",
 ]
 

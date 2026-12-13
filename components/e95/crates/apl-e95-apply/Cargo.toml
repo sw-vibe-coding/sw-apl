@@ -16,6 +16,10 @@ apl-e95-svar = { path = "../apl-e95-svar" }
 apl-e95-fns = { path = "../apl-e95-fns" }
 apl-value = { path = "../../../value/crates/apl-value" }
 apl-prims = { path = "../../../prims/crates/apl-prims" }
+apl-e95-fast = { path = "../apl-e95-fast" }
+apl-e95-axis = { path = "../apl-e95-axis" }
+apl-e95-each = { path = "../apl-e95-each" }
+apl-e95-fold = { path = "../apl-e95-fold" }
 
 [lints]
 workspace = true

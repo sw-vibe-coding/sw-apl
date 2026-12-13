@@ -1,0 +1,78 @@
+      ⍝!MODES (E)
+      ⍝ APL2's operators take any function, primitive, defined or derived,
+      ⍝ and work on nested arrays, as the APL2 Language Reference gives
+      ⍝ them: each, reduction and scan, n-wise reduction, the outer and
+      ⍝ inner products, and an axis on a dyadic scalar function.
+      ⍝ Each applies a function to every item, or every pair of items.
+      ⍴¨'ABC' (1 2) 7
+ 3  2   
+      1 2+¨3 4
+4 6
+      3↑¨'AB' 'C'
+ AB  C   
+      2↑¨(1 2 3)(4 5 6)
+ 1 2  4 5 
+      ⌈/¨(1 5)(7 2)
+5 7
+      ∇Z←TWICE X
+[1]   Z←X,X∇
+      TWICE¨'A' (1 2)
+ AA  1 2 1 2 
+      ⍝ A reduction goes from the right and encloses its result.
+      +/(1 2)(3 4)
+ 4 6 
+      ,/'AB' 'CD' 'EF'
+ ABCDEF 
+      +\(1 2)(3 4)
+ 1 2  4 6 
+      +⌿2 2⍴(1 2) 3 (4 5) 6
+ 5 7  9 
+      ∇Z←A MINUS B
+[1]   Z←A-B∇
+      MINUS/1 2 3
+2
+      MINUS\1 2 3
+1 ¯1 2
+      ⍝ An empty reduction is the function's identity, in the prototype's
+      ⍝ structure.
+      ×/0↑(1 2)(3 4)
+ 1 1 
+      ⍝ N-wise reduction: each window of n items; a negative n reverses
+      ⍝ each window.
+      2+/1 2 3 4
+3 5 7
+      ¯2-/1 4 9
+3 5
+      2,/'AB' 'CD' 'EF'
+ ABCD CDEF 
+      ⍝ Outer and inner products with any functions.
+      1 2∘.⍴'AB'
+ A  B  
+ AA BB 
+      (1 2)(3 4)∘.+1 10
+ 2 3  11 12 
+ 4 5  13 14 
+      (2 3⍴'ABCDEF')∧.=3 2⍴'ADBECF'
+1 0
+0 1
+      (1 2)(3 4)+.×(5 6)(7 8)
+ 26 44 
+      ⍝ An axis on a dyadic scalar function matches the lower-rank
+      ⍝ argument to the axes named.
+      1 2+[1]2 3⍴⍳6
+2 3 4
+6 7 8
+      10 20 30×[2]2 3⍴1
+10 20 30
+10 20 30
+      ⍝ Life in one expression: nine boards shifted by outer products of
+      ⍝ rotations, summed, and the rule as an inner product.
+      M←6 6↑3 3⍴0 1 0 0 0 1 1 1 1
+      ↑1 M∨.∧3 4=+/,¯1 0 1∘.⊖¯1 0 1∘.⌽⊂M
+0 0 0 0 0 0
+1 0 1 0 0 0
+0 1 1 0 0 0
+0 1 0 0 0 0
+0 0 0 0 0 0
+0 0 0 0 0 0
+      )OFF

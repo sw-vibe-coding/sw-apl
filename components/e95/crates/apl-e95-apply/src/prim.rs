@@ -43,6 +43,10 @@ pub(crate) fn dyad_prim(
     r: &Array,
     st: &mut State,
 ) -> AplResult<Array> {
+    if let Some(x) = axis.filter(|_| apl_e95_fast::scalar(g)) {
+        let (l, r) = apl_e95_each::stretch(l, x, r, st.io)?;
+        return dyad_prim(g, None, &l, &r, st);
+    }
     if let Some(z) = apl_e95_native::dyad(g, axis, l, r, st) {
         return z;
     }

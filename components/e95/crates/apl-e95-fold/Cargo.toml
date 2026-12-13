@@ -1,0 +1,15 @@
+[package]
+name = "apl-e95-fold"
+description = "sw-apl2 (E) '95: reduction, scan, n-wise reduction and the outer and inner products, on any function and any array"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+apl-e95-value = { path = "../apl-e95-value" }
+apl-e95-axis = { path = "../apl-e95-axis" }
+apl-e95-each = { path = "../apl-e95-each" }
+[lints]
+workspace = true

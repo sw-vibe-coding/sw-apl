@@ -259,6 +259,13 @@ axis; enclose and disclose with an axis; pick at any depth; find,
 without, index of and membership by match; and grade with a
 collating sequence of two rows, where spelling counts before case.
 
+`99-operators-95.apl` shows (E) '95's operators on any function and
+on nested arrays: each with primitive, defined and derived functions;
+reduction and scan from the right, their results enclosed; an empty
+reduction's identity; n-wise reduction; outer and inner products with
+any functions; an axis on a dyadic scalar function; and Life in one
+expression.
+
 `99-graphs-95.apl` shows GRAPHS, (E) '95's plotting workspace in
 library 2: what it does, the data VS and AND build, a line graph, a
 chart and a pie drawn through AP 126 with their return codes, a

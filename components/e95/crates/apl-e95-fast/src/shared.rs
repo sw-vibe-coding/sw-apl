@@ -1,0 +1,55 @@
+//! Across to the shared primitives.
+
+use apl_e95_value::{AplResult, Array, flat, from_flat};
+use apl_prims_scalar::DYADIC;
+
+/// Whether `g` is a dyadic scalar primitive.
+#[must_use]
+pub fn scalar(g: char) -> bool {
+    DYADIC.contains(g)
+}
+
+/// `g/r` or `g\r` (`scan`) along the axis `x`, or the first axis with
+/// `first`, if `g` is scalar and `r` simple.
+#[must_use]
+pub fn folded(
+    g: char,
+    (scan, first): (bool, bool),
+    x: Option<&Array>,
+    r: &Array,
+    (io, ct): (i64, f64),
+) -> Option<AplResult<Array>> {
+    let r = flat(r).filter(|_| scalar(g))?;
+    let x = match x.map(flat) {
+        Some(None) => return None,
+        Some(Some(x)) => Some(x),
+        None => None,
+    };
+    Some(
+        apl_prims::axis_index(x.as_ref(), first, r.shape.len(), io)
+            .and_then(|k| {
+                if scan {
+                    apl_prims::scan(g, &r, k, ct)
+                } else {
+                    apl_prims::reduce(g, &r, k, ct)
+                }
+            })
+            .map(from_flat),
+    )
+}
+
+/// `l∘.g r` (`f` the jot) or `l f.g r`, if the functions are scalar
+/// and the arrays simple.
+#[must_use]
+pub fn product(f: char, g: char, l: &Array, r: &Array, ct: f64) -> Option<AplResult<Array>> {
+    if !scalar(g) || !(f == '∘' || scalar(f)) {
+        return None;
+    }
+    let (l, r) = (flat(l)?, flat(r)?);
+    let out = if f == '∘' {
+        apl_prims::outer(g, &l, &r, ct)
+    } else {
+        apl_prims::inner(f, g, &l, &r, ct)
+    };
+    Some(out.map(from_flat))
+}

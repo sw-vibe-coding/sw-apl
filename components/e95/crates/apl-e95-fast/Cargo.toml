@@ -1,0 +1,17 @@
+[package]
+name = "apl-e95-fast"
+description = "sw-apl2 (E) '95: reductions, scans and products of scalar primitives on simple arrays, by the shared primitives"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+apl-e95-value = { path = "../apl-e95-value" }
+apl-value = { path = "../../../value/crates/apl-value" }
+apl-prims = { path = "../../../prims/crates/apl-prims" }
+apl-prims-scalar = { path = "../../../prims/crates/apl-prims-scalar" }
+
+[lints]
+workspace = true

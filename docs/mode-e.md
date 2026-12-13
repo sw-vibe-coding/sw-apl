@@ -191,9 +191,10 @@ Grouped by the step that builds them.
   - outer product with any function;
   - n-wise reduction;
   - an axis on any dyadic scalar function;
-  - defined operators;
   - fill and identity functions;
   - inner product, conforming as [LR] gives.
+- **`e95-defined-operators`:** defined operators, split from
+  `e95-operators`.
 - **`e95-selective`:**
   - selective specification;
   - complex numbers and the circle functions `¯12` to `12`;
@@ -260,6 +261,41 @@ without, find, and grade with a collating sequence.
     of lowercase over uppercase, spelling counts before case.
   - A character not in the sequence comes after all that are.
   - Equal rows keep their order, down as well as up.
+
+### Operators
+
+From [LR] chapter 5. An operator's operand may be any function:
+primitive, defined, or derived by another operator (`⌈/¨`). A
+scalar primitive reduced, scanned or in a product on a simple array
+goes to the shared primitives; everything else is (E)'s own, the
+operand applied item by item.
+
+- **Each** (`f¨`) applies the function to every item, or to every pair
+  of items; a scalar or one-item vector pairs with every item of the
+  other. An empty each's prototype is the function applied to the
+  prototypes, filled; 0 if the function will not take them.
+- **Reduction** goes from the right, each step's result the next
+  step's right argument, and the result is enclosed: `+/(1 2)(3 4)` is
+  `⊂4 6`, and `,/'AB' 'CD'` is `⊂'ABCD'`. A line of one item is that
+  item.
+- **An empty reduction** gives the function's identity in the
+  structure of the argument's prototype: `×/0↑(1 2)(3 4)` is `⊂1 1`.
+  The scalar functions' identities are [LR]'s: 0 for `+ - | ∨ < > ≠`,
+  1 for `× ÷ * ! ∧ ≤ = ≥`, the largest number for `⌊` and its negative
+  for `⌈`. Any other function on an empty array is a DOMAIN ERROR.
+- **Scan:** each item is the reduction of the items up to it.
+- **N-wise reduction** (`n f/`) reduces each window of `n` items in a
+  row; a negative `n` reverses each window first, and 0 gives one
+  more identity than there are items. A window longer than the items
+  by more than one is a LENGTH ERROR.
+- **Outer product** (`∘.f`) applies the function to every item of the
+  left with every item of the right.
+- **Inner product** (`f.g`): `Z[I;J]` is `f/L[I;] g R[;J]`, the
+  function `g` applied to the whole row and column. So for vectors it
+  is `f/L g R`: `(1 2)(3 4)+.×(5 6)(7 8)` is `⊂26 44`.
+- **An axis on a dyadic scalar function** lays the lower-rank
+  argument's axes along the axes named: `1 2+[1]2 3⍴⍳6` adds 1 to the
+  first row and 2 to the second.
 
 ### Display
 
@@ -333,7 +369,7 @@ weights.
   the left and right argument names, and the local names after
   semicolons (`Z←Y ROUND X;⎕IO;I`). Blanks may separate the locals
   after the first semicolon; the header is shown with semicolons.
-  Defined operators are left to `e95-operators`.
+  Defined operators are left to `e95-defined-operators`.
 - **Every dyadic function is ambivalent.** Called monadically, its
   left argument name has no value: `⎕NC 'Y'` is 0, and using it is a
   VALUE ERROR. A left argument given to a function whose header has
