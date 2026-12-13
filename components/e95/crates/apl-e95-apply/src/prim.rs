@@ -21,9 +21,7 @@ pub(crate) fn monad_prim(
     r: &Array,
     st: &mut State,
 ) -> AplResult<Array> {
-    if axis.is_none()
-        && let Some(z) = apl_e95_native::monad(g, r, st)
-    {
+    if let Some(z) = apl_e95_native::monad(g, axis, r, st) {
         return z;
     }
     let axis = axis.map(simple).transpose()?;
@@ -45,9 +43,7 @@ pub(crate) fn dyad_prim(
     r: &Array,
     st: &mut State,
 ) -> AplResult<Array> {
-    if axis.is_none()
-        && let Some(z) = apl_e95_native::dyad(g, l, r, st)
-    {
+    if let Some(z) = apl_e95_native::dyad(g, axis, l, r, st) {
         return z;
     }
     let axis = axis.map(simple).transpose()?;

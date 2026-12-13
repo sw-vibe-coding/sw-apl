@@ -12,6 +12,11 @@ apl-e95-value = { path = "../apl-e95-value" }
 apl-e95-state = { path = "../apl-e95-state" }
 apl-e95-nest = { path = "../apl-e95-nest" }
 apl-e95-items = { path = "../apl-e95-items" }
+apl-e95-reshape = { path = "../apl-e95-reshape" }
+apl-e95-select = { path = "../apl-e95-select" }
+apl-e95-join = { path = "../apl-e95-join" }
+apl-e95-part = { path = "../apl-e95-part" }
+apl-e95-search = { path = "../apl-e95-search" }
 apl-value = { path = "../../../value/crates/apl-value" }
 apl-prims = { path = "../../../prims/crates/apl-prims" }
 apl-prims-scalar = { path = "../../../prims/crates/apl-prims-scalar" }

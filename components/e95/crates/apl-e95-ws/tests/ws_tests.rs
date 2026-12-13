@@ -52,6 +52,9 @@ fn every_value_comes_back_the_same() {
         "3 1⍴'A' 'B' 'C'",
         "(⊂'AB') 'C'",
         "1 0⍴0",
+        "''",
+        "0 3⍴'ABC'",
+        "0⍴⊂1 'A'",
     ] {
         let a = value(expr, &mut st);
         let again = literal(&a);

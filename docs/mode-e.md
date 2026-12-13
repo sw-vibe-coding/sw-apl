@@ -202,6 +202,65 @@ Grouped by the step that builds them.
 Each step reads its own pages of [LR] chapter 5 and writes the rules
 here as it goes.
 
+### Structural functions
+
+From [LR] chapter 5. (E) does these itself on every array, simple
+ones too, so each has one meaning, APL2's: take, drop, reverse,
+rotate, transpose, replicate, expand, catenate and laminate, ravel,
+enclose and disclose with an axis, pick, index of, membership,
+without, find, and grade with a collating sequence.
+
+- **Prototypes:**
+  - An array's prototype is its first item's fill: numbers 0,
+    characters blank, the structure kept. An empty array keeps its
+    own, so `''≡⍳0` is 0 and `3↑0⍴'AB'` is three blanks.
+  - `''` is an empty vector of characters; a reshape, take, drop or
+    compress to nothing keeps the prototype of its argument.
+  - Overtake, expand and replicate's negative counts fill with the
+    prototype. So `4↑'AB' 3` ends in two vectors of two blanks, and
+    `¯6↑1 'A' 2 'B'` begins `0 0`.
+  - First of an empty array is its prototype.
+  - A saved workspace writes an empty array as `''`, `⍳0` or
+    `0⍴⊂` its prototype, so it loads back the same.
+- **An axis:**
+  - It may follow take, drop, reverse, rotate, replicate, expand,
+    catenate, ravel, enclose and disclose.
+  - Take and drop take a count for each axis named, or with no axis
+    one for each axis; a scalar is first made an array of ones.
+  - A fraction laminates (`1 2,[0.5]3 4` is a two-row matrix) or, for
+    ravel, puts in an axis of length 1.
+  - Ravel with no axes (`,[⍳0]`) adds a last axis of length 1; with
+    axes, they must be contiguous and in order, and are made one.
+  - Enclose with an axis encloses the axes named, in the order named.
+  - Disclose with an axis puts the items' axes where named and the
+    argument's own axes in the others.
+  - **Ours, for now:** an axis out of range, or named twice, is an
+    INDEX ERROR, as in the shared primitives, where APL2 has AXIS
+    ERROR.
+- **Disclose** wants items of one rank; scalars go with any.
+  `⊃(1 2)(2 2⍴⍳4)` is a RANK ERROR.
+- **Replicate** takes negative counts, each putting in that many
+  fill items. Expand takes only zeros and ones.
+- **Pick:**
+  - Each item of the left argument picks one level deeper: a scalar
+    from a vector, a vector with an index for each axis from any
+    other array.
+  - So `3 2 4⊃'S' 'SI' ('SIR' 'SIRE')` is `E`, and
+    `(⊂2 1)⊃` picks row 2, column 1 of a matrix.
+  - An empty left argument picks the whole array.
+- **Search by match:**
+  - Index of, membership and without compare whole items by match,
+    so nested items are found as wholes.
+  - Find marks where the pattern begins. A pattern of lower rank has
+    leading axes of length 1; one of higher rank is found nowhere.
+- **Grade with a collating sequence:**
+  - Each character's place is where it is first found in the
+    sequence, one coordinate for each of the sequence's axes.
+  - The last axis is the most significant, so with a 2-row sequence
+    of lowercase over uppercase, spelling counts before case.
+  - A character not in the sequence comes after all that are.
+  - Equal rows keep their order, down as well as up.
+
 ### Display
 
 [LR] chapter 2, "Display of Arrays", replaces what was measured from

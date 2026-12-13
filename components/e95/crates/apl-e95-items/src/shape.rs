@@ -1,5 +1,6 @@
 //! Shape, reshape, ravel and catenate.
 
+use apl_e95_axis::{prototype, shaped};
 use apl_e95_value::{AplError, AplResult, Array, ErrorKind, Item, Number};
 
 /// `⍴a`.
@@ -24,16 +25,16 @@ pub fn reshape(l: &Array, r: &Array) -> AplResult<Array> {
     }
     let shape = dimensions(l)?;
     let count = shape.iter().product::<usize>();
-    let padding = Item::Num(Number::Int(0));
+    let proto = prototype(r);
     let items = (0..count)
         .map(|k| {
             r.items
                 .get(k % r.items.len().max(1))
                 .cloned()
-                .unwrap_or_else(|| padding.clone())
+                .unwrap_or_else(|| proto.clone())
         })
         .collect();
-    Array::new(shape, items)
+    shaped(shape, items, &proto)
 }
 
 /// `,a`: the items as a vector.

@@ -58,10 +58,15 @@ fn named(name: &str, at: usize, st: &mut State) -> AplResult<Option<Cell>> {
     Ok(z.map(|a| Cell::noun(a, at)))
 }
 
-/// A quoted literal: a character scalar when it holds one character.
+/// A quoted literal: a character scalar when it holds one character,
+/// and an empty one an empty vector of characters.
 fn literal(text: &[char]) -> Array {
     match text {
         [c] => Array::scalar(Item::Char(*c)),
+        [] => Array {
+            proto: Some(Box::new(Item::Char(' '))),
+            ..Array::vector(Vec::new())
+        },
         _ => Array::vector(text.iter().map(|&c| Item::Char(c)).collect()),
     }
 }

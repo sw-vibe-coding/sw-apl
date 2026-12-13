@@ -251,6 +251,14 @@ in part and dropped; LIFE loaded from library 2 and run; the messages
 for a clear workspace's save and a missing workspace; and sw-apl's
 own DIALECT, LIBS and HELP commands.
 
+`99-structural-95.apl` shows (E) '95's structural functions on
+nested and mixed arrays, from the APL2 Language Reference's examples:
+take, drop, rotate, replicate and expand with an axis and with the
+prototype filling an overtake; catenate, laminate and ravel with an
+axis; enclose and disclose with an axis; pick at any depth; find,
+without, index of and membership by match; and grade with a
+collating sequence of two rows, where spelling counts before case.
+
 `99-graphs-95.apl` shows GRAPHS, (E) '95's plotting workspace in
 library 2: what it does, the data VS and AND build, a line graph, a
 chart and a pie drawn through AP 126 with their return codes, a

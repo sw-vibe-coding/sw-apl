@@ -1,0 +1,15 @@
+[package]
+name = "apl-e95-search"
+description = "sw-apl2 (E) '95: index of, membership, without, find, and grade with a collating sequence"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+apl-e95-value = { path = "../apl-e95-value" }
+apl-e95-axis = { path = "../apl-e95-axis" }
+apl-e95-nest = { path = "../apl-e95-nest" }
+[lints]
+workspace = true

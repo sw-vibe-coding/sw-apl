@@ -9,6 +9,10 @@ use crate::item::Item;
 pub struct Array {
     pub shape: Vec<usize>,
     pub items: Vec<Item>,
+    /// An empty array's prototype, which its items cannot show: a
+    /// blank for characters, an array of them for a nested one.
+    /// `None` is 0, and a non-empty array's is its first item's fill.
+    pub proto: Option<Box<Item>>,
 }
 
 impl Array {
@@ -18,7 +22,11 @@ impl Array {
     /// LENGTH ERROR when they do not fill it.
     pub fn new(shape: Vec<usize>, items: Vec<Item>) -> AplResult<Self> {
         if shape.iter().product::<usize>() == items.len() {
-            Ok(Array { shape, items })
+            Ok(Array {
+                shape,
+                items,
+                proto: None,
+            })
         } else {
             Err(AplError::new(ErrorKind::Length))
         }
@@ -30,6 +38,7 @@ impl Array {
         Array {
             shape: Vec::new(),
             items: vec![item],
+            proto: None,
         }
     }
 
@@ -39,6 +48,7 @@ impl Array {
         Array {
             shape: vec![items.len()],
             items,
+            proto: None,
         }
     }
 

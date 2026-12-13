@@ -10,17 +10,19 @@ use apl_e95_value::{Array, Item, Number};
 pub fn literal(a: &Array) -> String {
     match a.shape.as_slice() {
         [] => scalar(&a.items[0]),
-        [n] if *n != 1 => items(&a.items),
+        [n] if *n != 1 => items(a),
         shape => {
             let shape: Vec<String> = shape.iter().map(ToString::to_string).collect();
-            format!("{}⍴{}", shape.join(" "), items(&a.items))
+            format!("{}⍴{}", shape.join(" "), items(a))
         }
     }
 }
 
-/// The items side by side: `''` for none, `,x` for one, a string
-/// when all are characters.
-fn items(items: &[Item]) -> String {
+/// The items side by side: `,x` for one, a string when all are
+/// characters, and for none what has the prototype: `''`, `⍳0`, or
+/// `0⍴` an enclosed array.
+fn items(a: &Array) -> String {
+    let items = a.items.as_slice();
     let chars: Option<String> = items
         .iter()
         .map(|i| match i {
@@ -29,7 +31,11 @@ fn items(items: &[Item]) -> String {
         })
         .collect();
     match (items, chars) {
-        ([], _) => "''".to_string(),
+        ([], _) => match a.proto.as_deref() {
+            Some(Item::Char(_)) => "''".to_string(),
+            Some(nested @ Item::Nest(_)) => format!("0⍴{}", scalar(nested)),
+            _ => "⍳0".to_string(),
+        },
         ([one], _) => format!(",{}", scalar(one)),
         (_, Some(text)) => format!("'{}'", text.replace('\'', "''")),
         _ => items.iter().map(atom).collect::<Vec<_>>().join(" "),

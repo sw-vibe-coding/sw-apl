@@ -7,6 +7,7 @@ mod depth;
 mod enclose;
 mod pervade;
 
-pub use depth::{depth, fill, matches};
+pub use apl_e95_axis::fill;
+pub use depth::{depth, matches};
 pub use enclose::{disclose, enclose, first};
 pub use pervade::{dyadic, monadic};

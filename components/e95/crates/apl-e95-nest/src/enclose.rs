@@ -2,7 +2,7 @@
 
 use apl_e95_value::{AplError, AplResult, Array, ErrorKind, Item, Number};
 
-use crate::depth::fill;
+use apl_e95_axis::{fill, prototype};
 
 /// `⊂a`: a scalar holding `a`; a simple scalar is itself.
 #[must_use]
@@ -15,18 +15,24 @@ pub fn enclose(a: &Array) -> Array {
 pub fn first(a: &Array) -> Array {
     a.items
         .first()
-        .map_or_else(|| Array::number(Number::Int(0)), Item::array)
+        .map_or_else(|| prototype(a).array(), Item::array)
 }
 
 /// `⊃a`: the items laid out along new last axes, each padded with its
-/// own fill to the largest item's shape; an item of lower rank counts
-/// as having leading axes of length one.
+/// own fill to the largest item's shape; a scalar item counts as
+/// having axes of length one.
 ///
 /// # Errors
-/// None yet; DOMAIN ERROR is kept for what APL2 refuses.
+/// RANK ERROR when items that are not scalars differ in rank.
 pub fn disclose(a: &Array) -> AplResult<Array> {
     let parts: Vec<Array> = a.items.iter().map(Item::array).collect();
     let rank = parts.iter().map(|p| p.shape.len()).max().unwrap_or(0);
+    if parts
+        .iter()
+        .any(|p| !p.shape.is_empty() && p.shape.len() != rank)
+    {
+        return Err(AplError::new(ErrorKind::Rank));
+    }
     let shaped = |p: &Array| [vec![1; rank - p.shape.len()], p.shape.clone()].concat();
     let inner: Vec<usize> = (0..rank)
         .map(|k| parts.iter().map(|p| shaped(p)[k]).max().unwrap_or(0))
@@ -42,7 +48,6 @@ pub fn disclose(a: &Array) -> AplResult<Array> {
         }
     }
     Array::new([a.shape.clone(), inner].concat(), items)
-        .map_err(|_| AplError::new(ErrorKind::Domain))
 }
 
 /// Where the cell `at` of `outer` falls in an array of shape `own`,

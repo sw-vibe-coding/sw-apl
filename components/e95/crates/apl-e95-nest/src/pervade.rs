@@ -18,6 +18,7 @@ pub fn monadic(a: &Array, f: &mut dyn FnMut(&Item) -> AplResult<Item>) -> AplRes
     Ok(Array {
         shape: a.shape.clone(),
         items,
+        proto: a.proto.clone(),
     })
 }
 
@@ -44,7 +45,11 @@ pub fn dyadic(
     let items = (0..count)
         .map(|k| pair(&pick(l, k), &pick(r, k), f))
         .collect::<AplResult<_>>()?;
-    Ok(Array { shape, items })
+    Ok(Array {
+        shape,
+        items,
+        proto: None,
+    })
 }
 
 /// Two items: `f` on simple ones, the function again on nested ones.

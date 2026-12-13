@@ -1,6 +1,6 @@
 //! Which functions are (E)'s own, for which arguments.
 
-use apl_e95_items::{catenate, ravel, reshape, shape};
+use apl_e95_items::{ravel, reshape, shape};
 use apl_e95_nest::{depth, disclose, enclose, first, matches};
 use apl_e95_state::State;
 use apl_e95_value::{AplError, AplResult, Array, ErrorKind, Item, Number, flat};
@@ -8,9 +8,16 @@ use apl_prims_scalar::{DYADIC, MONADIC};
 
 use crate::element::{one, two};
 
-/// `g r` if (E) does it, else `None` for the shared primitives.
+/// `g r`, or `g[x] r`, if (E) does it, else `None` for the shared
+/// primitives.
 #[must_use]
-pub fn monad(g: char, r: &Array, st: &mut State) -> Option<AplResult<Array>> {
+pub fn monad(g: char, x: Option<&Array>, r: &Array, st: &mut State) -> Option<AplResult<Array>> {
+    if let Some(z) = crate::structure::monad(g, x, r, st.io) {
+        return Some(z);
+    }
+    if x.is_some() {
+        return None;
+    }
     Some(match g {
         '⊂' => Ok(enclose(r)),
         '⊃' => disclose(r),
@@ -26,14 +33,26 @@ pub fn monad(g: char, r: &Array, st: &mut State) -> Option<AplResult<Array>> {
     })
 }
 
-/// `l g r` if (E) does it, else `None` for the shared primitives.
+/// `l g r`, or `l g[x] r`, if (E) does it, else `None` for the shared
+/// primitives.
 #[must_use]
-pub fn dyad(g: char, l: &Array, r: &Array, st: &mut State) -> Option<AplResult<Array>> {
+pub fn dyad(
+    g: char,
+    x: Option<&Array>,
+    l: &Array,
+    r: &Array,
+    st: &mut State,
+) -> Option<AplResult<Array>> {
+    if let Some(z) = crate::structure::dyad(g, x, l, r, st) {
+        return Some(z);
+    }
+    if x.is_some() {
+        return None;
+    }
     Some(match g {
         '≡' => Ok(Array::number(Number::Int(i64::from(matches(l, r, st.ct))))),
         _ if flat(l).is_some() && flat(r).is_some() => return None,
         '⍴' => reshape(l, r),
-        ',' => catenate(l, r),
         _ if DYADIC.contains(g) => apl_e95_nest::dyadic(l, r, &mut |x, y| two(g, x, y, st)),
         _ => Err(AplError::new(ErrorKind::Domain)),
     })

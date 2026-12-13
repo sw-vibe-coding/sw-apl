@@ -1,0 +1,13 @@
+[package]
+name = "apl-e95-axis"
+description = "sw-apl2 (E) '95: arrays seen along an axis, axis arguments, and prototypes"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+apl-e95-value = { path = "../apl-e95-value" }
+[lints]
+workspace = true

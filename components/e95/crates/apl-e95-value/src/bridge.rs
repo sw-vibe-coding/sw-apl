@@ -8,11 +8,16 @@ use crate::array::Array;
 use crate::item::Item;
 
 /// `a` as the shared flat array, if it is all numbers or all
-/// characters. An empty array goes across as numbers.
+/// characters. An empty array goes across as what its prototype is,
+/// and not at all when that is nested.
 #[must_use]
 pub fn flat(a: &Array) -> Option<Flat> {
     let shape = a.shape.clone();
-    if let Some(v) = numbers(a) {
+    let proto = a.proto.as_deref().filter(|_| a.items.is_empty());
+    if matches!(proto, Some(Item::Nest(_))) {
+        return None;
+    }
+    if let Some(v) = numbers(a).filter(|_| !matches!(proto, Some(Item::Char(_)))) {
         return Some(Flat {
             shape,
             data: Data::Num(v),
@@ -27,13 +32,18 @@ pub fn flat(a: &Array) -> Option<Flat> {
 /// The shared flat array as (E)'s.
 #[must_use]
 pub fn from_flat(f: Flat) -> Array {
-    let items = match f.data {
-        Data::Num(v) => v.into_iter().map(Item::Num).collect(),
-        Data::Char(v) => v.into_iter().map(Item::Char).collect(),
+    let (items, proto) = match f.data {
+        Data::Num(v) => (v.into_iter().map(Item::Num).collect::<Vec<_>>(), None),
+        Data::Char(v) => (
+            v.into_iter().map(Item::Char).collect(),
+            Some(Box::new(Item::Char(' '))),
+        ),
     };
+    let proto = proto.filter(|_| items.is_empty());
     Array {
         shape: f.shape,
         items,
+        proto,
     }
 }
 
