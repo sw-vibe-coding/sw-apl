@@ -12,8 +12,15 @@ counts, deferred follow-ups), see
 narratives, see [`docs/saga.md`](docs/saga.md).
 
 
+## 2026-12-12
+
+- saga: complete 055-e95-structural
+- pages: publish (E)'s structural functions
+- e95: structural functions on any array, with axes (step 055)
+
 ## 2026-12-11
 
+- docs(changes): refresh CHANGES.md to HEAD
 - saga: complete 054-e95-graphs
 - pages: publish GRAPHS on (E)'s page
 - e95: GRAPHS, the plotting workspace in library 2 (step 054)
