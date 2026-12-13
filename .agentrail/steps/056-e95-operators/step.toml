@@ -1,8 +1,9 @@
 number = 56
 slug = "e95-operators"
-status = "pending"
+status = "completed"
 description = "Per docs/mode-e.md: each and APL2's operator rules (derived functions, operat..."
 role = "production"
 context_files = []
 created_at = "2026-11-28T08:47:29"
-commits = []
+completed_at = "2026-12-13T11:07:14"
+commits = ["a526e14b4462996966d4c20345e993b28c6a9352"]

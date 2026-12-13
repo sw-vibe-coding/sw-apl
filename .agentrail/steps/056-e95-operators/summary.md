@@ -1,0 +1,1 @@
+E operators on any function and nested arrays: each; reduce, scan and n-wise reduce from the right with enclosed results and identities; outer and inner products with any functions; axis on dyadic scalar functions. New crates each, fold, fast. 9 operator tests; reg-rs 133 pass, Life rebased as its one-liner now works; gates and check-pages pass. Defined operators split into 057.
