@@ -12,8 +12,15 @@ counts, deferred follow-ups), see
 narratives, see [`docs/saga.md`](docs/saga.md).
 
 
+## 2026-12-13
+
+- saga: complete 056-e95-operators; insert 057-e95-defined-operators
+- pages: publish (E)'s operators
+- e95: operators on any function and nested arrays (step 056)
+
 ## 2026-12-12
 
+- docs(changes): refresh CHANGES.md to HEAD
 - saga: complete 055-e95-structural
 - pages: publish (E)'s structural functions
 - e95: structural functions on any array, with axes (step 055)
