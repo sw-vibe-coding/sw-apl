@@ -101,10 +101,10 @@
 <div id="timeline"></div>
 <footer>
   <p class="hint">Scroll sideways, or turn the wheel. To the left is the history before 1970; to the right, the years on to today, and my own APLs. The title brings you back to 1970.</p>
-  <p class="colophon">Copyright &copy; 2026 Michael A Wright
+  <p class="colophon">Copyright (c) 2026 Michael A. Wright
     <span aria-hidden="true">·</span> <a href="https://github.com/sw-vibe-coding/sw-apl/blob/main/LICENSE">MIT License</a>
-    <span aria-hidden="true">·</span> <a href="https://github.com/sw-vibe-coding/sw-apl">sw-apl</a>
-    <span aria-hidden="true">·</span> <span id="built">build</span></p>
+    <span aria-hidden="true">·</span> <a href="https://github.com/sw-vibe-coding/sw-apl">GitHub</a>
+    <span aria-hidden="true">·</span> <span id="built" title="Built on this host, from this commit, at this time (UTC)">build</span></p>
 </footer>
 <script type="module">
   // What this page is running: the host, the commit and when it was
@@ -119,7 +119,9 @@
   const { default: init } = await import(`./timeline/apl_timeline_web.js${ts}`);
   init({ module_or_path: `./timeline/apl_timeline_web_bg.wasm${ts}` });
   if (info) {
-    document.getElementById("built").textContent = `${info.host} | ${info.commit} | ${info.built_at}`;
+    // build(host sha yyyymmddThhmm), as the X_eTaL pages say it.
+    const when = info.built_at.replace(/[-:]/g, "").slice(0, 13);
+    document.getElementById("built").textContent = `build(${info.host} ${info.commit.split(" ")[0]} ${when})`;
   }
   // The arrows by the title: most of a view earlier or later, smoothly.
   for (const go of document.querySelectorAll(".go")) {

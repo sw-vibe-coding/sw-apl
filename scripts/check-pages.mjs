@@ -491,8 +491,8 @@ self.onmessage = async (event) => { self.onmessage = null; await init(); start(e
     built: document.getElementById('built').textContent,
     repo: [...document.querySelectorAll('.colophon a')].map((a) => a.href).join(' '),
   }));
-  check('it names the build it is running',
-    /\w+ .*\d{4}-/.test(said.built), said.built);
+  check('it names the build it is running, as build(host sha time)',
+    /^build\(\S+ [0-9a-f]{7,} \d{8}T\d{4}\)$/.test(said.built), said.built);
   check('and the repository and the license',
     said.repo.includes('github.com/sw-vibe-coding/sw-apl'), said.repo);
   // The literate documents: the footer links their index, the index
@@ -1415,7 +1415,8 @@ self.onmessage = async (event) => { self.onmessage = null; await init(); start(e
     seen.zoom >= 0.9 && seen.axis, JSON.stringify(seen));
   const info = JSON.parse(await readFile(join(ROOT, 'build-info.json'), 'utf8'));
   check('the footer says the license and the build',
-    seen.license === 'MIT License' && seen.built === `${info.host} | ${info.commit} | ${info.built_at}`,
+    seen.license === 'MIT License'
+      && seen.built === `build(${info.host} ${info.commit.split(' ')[0]} ${info.built_at.replace(/[-:]/g, '').slice(0, 13)})`,
     JSON.stringify({ license: seen.license, built: seen.built }));
   check('nothing on the timeline is missing', missed.length === 0, missed.join());
   await context.close();
@@ -1748,7 +1749,11 @@ offline: {
   await page.goto(url, { waitUntil: 'load' });
   await page.waitForTimeout(3000);
   await settle(page);
-  const built = () => page.evaluate(() => document.getElementById('built').textContent);
+  // The footer's build, and the commit and bundle its tooltip adds.
+  const built = () => page.evaluate(() => {
+    const b = document.getElementById('built');
+    return `${b.textContent} ${b.title}`;
+  });
   const first = await built();
   await page.waitForTimeout(1500); // the worker's copy is filled on install
   await context.setOffline(true);
@@ -1848,7 +1853,7 @@ serving.delete('/build-info.json');
   check('and the type element waits where the typing goes',
     Math.abs(sheet.x - sheet.caret) < 2, JSON.stringify(sheet));
   // 3D, which (A) opens in: the owner's model of the 2741, drawn by
-  // three.js, with Close, Half and Whole over it; then 2D.
+  // three.js, with Closeup, Half and Whole over it; then 2D.
   check('(A) opens in 3D', await page.evaluate(() => document.body.classList.contains('model3d')),
     'opened in 2D');
   await page.waitForFunction(() => document.querySelector('#model canvas')
@@ -1862,8 +1867,8 @@ serving.delete('/build-info.json');
     pressed: document.querySelector('#model .shade [aria-pressed="true"]')?.textContent,
     paper: getComputedStyle(document.getElementById('paper')).left,
   }));
-  check('(A) in 3D draws the 2741, with Close, Half and Whole',
-    model.canvas && ['Close', 'Half', 'Whole'].every((v) => model.views.includes(v)), JSON.stringify(model));
+  check('(A) in 3D draws the 2741, with Closeup, Half and Whole',
+    model.canvas && ['Closeup', 'Half', 'Whole'].every((v) => model.views.includes(v)), JSON.stringify(model));
   check('with Flat, Flat AO, Lit and Lit AO, Lit AO at first',
     ['Flat', 'Flat AO', 'Lit', 'Lit AO'].every((v) => model.shading.includes(v)) && model.pressed === 'Lit AO',
     JSON.stringify(model));

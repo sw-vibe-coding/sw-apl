@@ -642,11 +642,12 @@ async function built() {
     const info = await fetch(stamped("build-info.json"), { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null));
     if (!info) throw new Error("no build-info.json");
-    const host = info.host ? ` on ${info.host}` : "";
-    said.textContent =
-      `Built ${info.commit}${host} at ${info.built_at}, bundle ${info.version}.`;
+    // build(host sha yyyymmddThhmm), as the X_eTaL pages say it.
+    const when = info.built_at.replace(/[-:]/g, "").slice(0, 13);
+    said.textContent = `build(${info.host} ${info.commit.split(" ")[0]} ${when})`;
+    said.title += `; ${info.commit}, bundle ${info.version}`;
   } catch {
-    said.textContent = "Built from a working tree; no build was recorded.";
+    said.textContent = "build(working tree, not recorded)";
   }
 }
 

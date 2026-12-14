@@ -342,9 +342,9 @@ function paint(canvas, { lines, gone, typed }, { left, pitch }) {
   }
 }
 
-// The views as buttons over the model -- Close, to read what is printed
+// The views as buttons over the model -- Closeup, to read what is printed
 // while typing; Half, the platen and keyboard; Whole, the machine, for
-// showing it -- remembered, Close at first; and closer and farther in
+// showing it -- remembered, Closeup at first; and closer and farther in
 // whichever is shown, for a reader without a wheel or a pinch. The
 // wheel, a pinch and a drag do the same through the controls.
 const VIEW = "apl-2741-camera";
@@ -378,7 +378,7 @@ function zooms(host, stage, controls, look) {
     bar.append(button);
     return button;
   };
-  buttons.close = add("Close", "Close up on the printing, to read it", () => go("close"));
+  buttons.close = add("Closeup", "Close up on the printing, to read it", () => go("close"));
   buttons.half = add("Half", "The platen and the keyboard", () => go("half"));
   buttons.whole = add("Whole", "The whole 2741", () => go("whole"));
   add("+", "Closer", () => zoom(0.7));

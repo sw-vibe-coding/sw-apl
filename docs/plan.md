@@ -1902,6 +1902,21 @@ So `e85-mode` becomes the skeleton of that component (its session,
 the CLI's dispatch, clear-workspace defaults and the command set),
 and `e85-nested-values` builds its value model and display inside it.
 
+## Owner direction (2026-12-14, later): the X_eTaL footer, and Closeup
+
+"so can we have a footer like other ../../softwarewrighter/X_eTaL*
+demos: copyright, license, repo link, "build(<host> <short-sha>
+<timestamp>)" and change the "Close" button to "Closeup""; then: "the
+buttons at the top right still say "Close Half Whole + -" but s/b:
+"Closeup Half Whole + -"".
+
+- **`footer-closeup`**, inserted after `a70-shading`: the demo's and
+  the landing page's footers read as console-3D's and the X_eTaL
+  pages' do: "Copyright (c) 2026 Michael A. Wright", "MIT License"
+  linking the LICENSE, "GitHub" linking the repository, the page's
+  own links, and last `build(<host> <short-sha> <yyyymmddThhmm>)`,
+  UTC, from build-info.json. (A)'s first view button reads Closeup.
+
 ## Owner direction (2026-12-14): A '70's 2741, baked and lit
 
 console-3D baked ambient occlusion into the 2741's model (its commit
