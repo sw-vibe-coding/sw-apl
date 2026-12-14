@@ -1,0 +1,1 @@
+A 70 3D view: baked-AO 2741 GLB from console-3D 9adf86b; four shading buttons Flat, Flat AO, Lit, Lit AO, remembered, Lit AO first; lit uses RoomEnvironment, key light, ACES. check-pages covers it; gates pass; checked in Chrome.
