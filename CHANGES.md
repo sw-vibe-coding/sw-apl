@@ -14,6 +14,9 @@ narratives, see [`docs/saga.md`](docs/saga.md).
 
 ## 2026-12-14
 
+- saga: complete 060-readme-thumbnails
+- docs(readme): lead with the timeline; thumbnails of the demos (step 060)
+- docs(changes): refresh CHANGES.md to HEAD
 - saga: complete 059-footer-closeup
 - pages: X_eTaL footer and Closeup (step 059)
 - docs(changes): refresh CHANGES.md to HEAD
