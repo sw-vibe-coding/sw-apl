@@ -1,0 +1,1 @@
+E defined operators: headers with operands in parentheses; names binding as monadic or dyadic operators; operands local by name (function-valued locals in State.operands); derived functions to any operator; NC 4; workspace round trip. New crate apl-e95-func. 6 tests plus header and workspace tests; reg-rs 134 pass; gates and check-pages pass.

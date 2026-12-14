@@ -1,8 +1,9 @@
 number = 57
 slug = "e95-defined-operators"
-status = "pending"
+status = "completed"
 description = "Per docs/mode-e.md, split from e95-operators: defined operators in E. Headers..."
 role = "production"
 context_files = []
 created_at = "2026-12-13T10:48:07"
-commits = []
+completed_at = "2026-12-14T08:17:57"
+commits = ["748ea2490fb2b56672158d2bc0246384b20cba6f"]
