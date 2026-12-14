@@ -12,8 +12,16 @@ counts, deferred follow-ups), see
 narratives, see [`docs/saga.md`](docs/saga.md).
 
 
+## 2026-12-14
+
+- plan: owner direction 2026-12-14, A 70's 2741 baked and lit; insert a70-shading
+- saga: complete 057-e95-defined-operators
+- pages: publish (E)'s defined operators
+- e95: defined operators (step 057)
+
 ## 2026-12-13
 
+- docs(changes): refresh CHANGES.md to HEAD
 - saga: complete 056-e95-operators; insert 057-e95-defined-operators
 - pages: publish (E)'s operators
 - e95: operators on any function and nested arrays (step 056)
