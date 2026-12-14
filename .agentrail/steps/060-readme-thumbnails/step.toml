@@ -1,0 +1,9 @@
+number = 60
+slug = "readme-thumbnails"
+status = "completed"
+description = "Per docs/plan.md owner direction 2026-12-14 evening: README Try it gains a ta..."
+role = "production"
+context_files = []
+created_at = "2026-12-14T09:47:53"
+completed_at = "2026-12-14T09:50:20"
+commits = ["9e35d7e85b23f826b13cc3757208531071f44c87"]

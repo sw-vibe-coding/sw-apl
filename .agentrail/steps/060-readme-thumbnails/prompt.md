@@ -1,0 +1,1 @@
+Per docs/plan.md owner direction 2026-12-14 evening: README Try it gains a table of the six live demos, each with the timeline's render from pages/machines as a thumbnail linking to its mode on the site. ASCII-only markdown; gates pass.

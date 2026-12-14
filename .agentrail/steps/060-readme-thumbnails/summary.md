@@ -1,0 +1,1 @@
+README: smaller logo, timeline screenshot leading and linking to the site, Try it table of six demo thumbnails (the timeline's renders) linking to each mode. Gates pass; rendered via GitHub markdown API.
