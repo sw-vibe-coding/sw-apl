@@ -1,8 +1,14 @@
 <p align="center">
-  <img src="images/sw-apl-logo.png" alt="sw-apl logo" width="256">
+  <img src="images/sw-apl-logo.png" alt="sw-apl logo" width="96">
 </p>
 
 # sw-apl
+
+[![A timeline of APL, the machines with a live demo on it](images/apl-timeline.webp)](https://sw-apl.softwarewrighter.com/)
+
+**[A timeline of APL](https://sw-apl.softwarewrighter.com/)**: APL's
+history and the machines it ran on, each one marked "my live demo"
+opening sw-apl in that mode in the browser.
 
 A clean-room APL interpreter, written in Rust from scratch, for the
 terminal, a local service, and the browser. It brings back classic
@@ -94,6 +100,11 @@ conformance corpus in `samples/`.
 ## Try it
 
 **[sw-apl in your browser](https://sw-apl.softwarewrighter.com/)**
+
+| | | |
+|:-:|:-:|:-:|
+| <a href="https://sw-apl.softwarewrighter.com/demo.html?mode=A"><img src="pages/machines/70.webp" alt="(A) '70: APL\360 on an IBM 2741, in 3D" width="200"></a><br>(A) '70<br>APL\360 on an IBM 2741, in 3D | <a href="https://sw-apl.softwarewrighter.com/demo.html?mode=U"><img src="pages/machines/029.webp" alt="(U) '74: University of Maryland APL, punched on an IBM 029" width="200"></a><br>(U) '74<br>University of Maryland APL, punched on an IBM 029 | <a href="https://sw-apl.softwarewrighter.com/demo.html?mode=B"><img src="pages/machines/5100.webp" alt="(B) '75: The IBM 5100" width="200"></a><br>(B) '75<br>The IBM 5100 |
+| <a href="https://sw-apl.softwarewrighter.com/demo.html?mode=C"><img src="pages/machines/80.webp" alt="(C) '80: APL80 on the TRS-80 Model I" width="200"></a><br>(C) '80<br>APL80 on the TRS-80 Model I | <a href="https://sw-apl.softwarewrighter.com/demo.html?mode=D"><img src="pages/machines/83.webp" alt="(D) '83: IBM PC APL, both displays" width="200"></a><br>(D) '83<br>IBM PC APL, both displays | <a href="https://sw-apl.softwarewrighter.com/demo.html?mode=E"><img src="pages/machines/3279g.webp" alt="(E) '95: APL2 on an IBM 3279, in 3D" width="200"></a><br>(E) '95<br>APL2 on an IBM 3279, in 3D |
 
 The interpreter runs in the tab, compiled to WebAssembly; nothing
 typed is sent anywhere, and once loaded it works with the network

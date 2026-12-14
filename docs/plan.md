@@ -1902,6 +1902,20 @@ So `e85-mode` becomes the skeleton of that component (its session,
 the CLI's dispatch, clear-workspace defaults and the command set),
 and `e85-nested-values` builds its value model and display inside it.
 
+## Owner direction (2026-12-14, evening): the demos' pictures in the README
+
+"can we update the README.md to show thumbnails of the 3D images for
+each demo as appropriate?"
+
+- **`readme-thumbnails`**, inserted after `footer-closeup`: under Try
+  it, a table of the six live demos, each with the render the
+  timeline shows for it (the owner's own, `pages/machines/`), linking
+  to that demo's mode on the site.
+- Then: "the README should make the logo smaller, lead with a
+  screenshot of the APL timeline and a link to it." The logo drops to
+  96 pixels; under the title, a screenshot of the timeline links to
+  the site.
+
 ## Owner direction (2026-12-14, later): the X_eTaL footer, and Closeup
 
 "so can we have a footer like other ../../softwarewrighter/X_eTaL*
