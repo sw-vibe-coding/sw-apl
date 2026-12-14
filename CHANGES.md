@@ -14,6 +14,9 @@ narratives, see [`docs/saga.md`](docs/saga.md).
 
 ## 2026-12-14
 
+- saga: complete 058-a70-shading
+- pages: A 70's 2741 baked and lit, with shading buttons (step 058)
+- docs(changes): refresh CHANGES.md to HEAD
 - plan: owner direction 2026-12-14, A 70's 2741 baked and lit; insert a70-shading
 - saga: complete 057-e95-defined-operators
 - pages: publish (E)'s defined operators
