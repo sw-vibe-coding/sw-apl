@@ -1,0 +1,1 @@
+Per docs/plan.md owner direction 2026-12-14 night: B 75's still 5100 picture becomes a three.js view of s5100-3D's clean 5100 GLB with baked AO, the session drawn on its screen, presets Closeup, Half, Full, 2D, +, -; citations, parity, check-pages; checked in Chrome.

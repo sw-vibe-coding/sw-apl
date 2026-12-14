@@ -1,0 +1,1 @@
+Per docs/plan.md owner direction 2026-12-14 night: D 83's still PC picture becomes a three.js view of console-3D's pcdual GLB, both displays drawn, the same presets; citations, parity, check-pages; checked in Chrome.

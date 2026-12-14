@@ -1,0 +1,1 @@
+Per docs/plan.md owner direction 2026-12-14 night: C 80's still TRS-80 picture becomes a three.js view of console-3D's trs80 GLB, the session on its screen, the same presets; citations, parity, check-pages; checked in Chrome.

@@ -1,0 +1,1 @@
+Per docs/mode-e.md, split from e95-selective: complex numbers and the circle functions -12 to 12, and the rest of LR chapter 5 not covered by earlier steps; samples in E. TDD.
