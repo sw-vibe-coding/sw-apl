@@ -14,6 +14,10 @@ narratives, see [`docs/saga.md`](docs/saga.md).
 
 ## 2026-12-14
 
+- saga: complete 062-machines-ao
+- pages: baked-AO machines and one set of presets (step 062)
+- saga: insert b75-3d, c80-3d, d83-3d, e95-complex
+- docs(changes): refresh CHANGES.md to HEAD
 - plan: owner direction 2026-12-14 night, every machine in 3D with baked AO; insert machines-ao, b75-3d, c80-3d, d83-3d, e95-complex
 - saga: complete 061-e95-selective
 - pages: publish (E)'s selective specification
