@@ -1,0 +1,1 @@
+Per docs/plan.md owner direction 2026-12-14 night: replace 2741, 029 and 3279 GLBs with console-3D's baked-AO ones (verify sizes and sha256 given in the handoff); carry aoMap wherever a page copies a material (model029.js unlit); presets Closeup, Half, Full, 2D, +, - on every 3D view, A's Whole renamed Full; check-pages; checked in Chrome.

@@ -1902,6 +1902,27 @@ So `e85-mode` becomes the skeleton of that component (its session,
 the CLI's dispatch, clear-workspace defaults and the command set),
 and `e85-nested-values` builds its value model and display inside it.
 
+## Owner direction (2026-12-14, night): every machine in 3D, ambient occlusion baked
+
+console-3D baked ambient occlusion into the 2741 again (sharper), the
+029 and the 3279; s5100-3D baked it into its clean 5100; console-3D
+has the TRS-80 and the PC with both displays as models too. The
+owner: "we need to update the currently static 3D views with
+interactive zoomable views, with presets like "CLOSEUP, HALF, FULL,
+2D, +, -" right? may need work done in s5100-3D for its model".
+
+- **`machines-ao`**: the 2741, 029 and 3279 GLBs replaced by
+  console-3D's baked ones; every page that copies a material carries
+  its `aoMap` across (the 029's unlit copy). The views' presets read
+  the same everywhere: Closeup, Half, Full, then 2D, + and −; (A)'s
+  Whole becomes Full.
+- **`b75-3d`**, **`c80-3d`**, **`d83-3d`**: (B), (C) and (D), which
+  show still renders, get three.js views of the owner's models, the
+  5100 from s5100-3D and the TRS-80 and the PC from console-3D, with
+  the same presets and the session's screen drawn on the model's
+  screen, as (E)'s 3279 does. Work a model needs (a named screen
+  surface, node names) is asked of its repository, not done here.
+
 ## Owner direction (2026-12-14, evening): the demos' pictures in the README
 
 "can we update the README.md to show thumbnails of the 3D images for
