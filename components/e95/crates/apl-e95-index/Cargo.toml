@@ -1,0 +1,16 @@
+[package]
+name = "apl-e95-index"
+description = "sw-apl2 (E) '95: enlist, and index with or without an axis"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+apl-e95-value = { path = "../apl-e95-value" }
+apl-e95-axis = { path = "../apl-e95-axis" }
+apl-e95-items = { path = "../apl-e95-items" }
+
+[lints]
+workspace = true

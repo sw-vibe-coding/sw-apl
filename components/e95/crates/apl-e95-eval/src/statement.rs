@@ -2,6 +2,7 @@
 
 use apl_e95_bind::{Cell, settle};
 use apl_e95_lex::{Kind, Tok, lex};
+use apl_e95_selective::specify;
 use apl_e95_state::State;
 use apl_e95_value::{AplError, AplResult, Array, ErrorKind};
 
@@ -54,6 +55,9 @@ pub fn evaluate(toks: &[Tok], st: &mut State) -> AplResult<Option<(Array, bool)>
 /// that end there, and give back where the next token to push ends.
 fn push(toks: &[Tok], i: usize, stack: &mut Vec<Cell>, st: &mut State) -> AplResult<usize> {
     let assigning = matches!(stack.last(), Some(Cell::Asgn(_)));
+    if let Some(start) = specify(toks, i, stack, st, evaluate)? {
+        return Ok(start);
+    }
     if toks[i].kind == Kind::RBrack {
         let (list, open) = brackets(toks, i, st)?;
         stack.push(Cell::Idx(list, toks[open].at));

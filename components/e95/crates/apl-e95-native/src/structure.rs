@@ -1,7 +1,7 @@
 //! The structural functions (E) does itself on every array, simple or
 //! not, so that each has one meaning, APL2's: with an axis, pick,
-//! find, without, index of and membership by match, and grade with a
-//! collating sequence.
+//! find, without, index of and membership by match, grade with a
+//! collating sequence, enlist and index.
 
 use apl_e95_state::State;
 use apl_e95_value::{AplResult, Array};
@@ -15,6 +15,7 @@ pub(crate) fn monad(g: char, x: Option<&Array>, r: &Array, io: i64) -> Option<Ap
         (',', Some(x)) => apl_e95_join::ravel(x, r, io),
         ('⌽' | '⊖', _) => apl_e95_reshape::reverse(x, g == '⊖', r, io),
         ('⍉', None) => apl_e95_select::transpose(None, r, io),
+        ('∊', None) => Ok(apl_e95_index::enlist(r)),
         _ => return None,
     })
 }
@@ -36,6 +37,7 @@ pub(crate) fn dyad(
         '/' | '⌿' => apl_e95_select::replicate(l, x, g == '⌿', r, io),
         '\\' | '⍀' => apl_e95_select::expand(l, x, g == '⍀', r, io),
         ',' | '⍪' => apl_e95_join::catenate(l, x, g == '⍪', r, io),
+        '⌷' => apl_e95_index::squad(l, x, r, io),
         _ => return searched(g, x, l, r, (io, ct)),
     })
 }

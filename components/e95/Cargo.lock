@@ -186,6 +186,7 @@ dependencies = [
  "apl-e95-bind",
  "apl-e95-fns",
  "apl-e95-lex",
+ "apl-e95-selective",
  "apl-e95-state",
  "apl-e95-svar",
  "apl-e95-value",
@@ -243,6 +244,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "apl-e95-index"
+version = "0.1.0"
+dependencies = [
+ "apl-e95-axis",
+ "apl-e95-items",
+ "apl-e95-value",
+]
+
+[[package]]
 name = "apl-e95-items"
 version = "0.1.0"
 dependencies = [
@@ -280,6 +290,7 @@ version = "0.1.0"
 name = "apl-e95-native"
 version = "0.1.0"
 dependencies = [
+ "apl-e95-index",
  "apl-e95-items",
  "apl-e95-join",
  "apl-e95-nest",
@@ -312,6 +323,13 @@ version = "0.1.0"
 dependencies = [
  "apl-e95-axis",
  "apl-e95-nest",
+ "apl-e95-value",
+]
+
+[[package]]
+name = "apl-e95-places"
+version = "0.1.0"
+dependencies = [
  "apl-e95-value",
 ]
 
@@ -357,6 +375,17 @@ name = "apl-e95-select"
 version = "0.1.0"
 dependencies = [
  "apl-e95-axis",
+ "apl-e95-value",
+]
+
+[[package]]
+name = "apl-e95-selective"
+version = "0.1.0"
+dependencies = [
+ "apl-e95-cell",
+ "apl-e95-lex",
+ "apl-e95-places",
+ "apl-e95-state",
  "apl-e95-value",
 ]
 

@@ -266,6 +266,11 @@ reduction's identity; n-wise reduction; outer and inner products with
 any functions; an axis on a dyadic scalar function; and Life in one
 expression.
 
+`99-selective-95.apl` shows (E) '95's selective specification: brackets
+and structural functions on the left of the arrow, a whole item
+replaced by pick, a selection inside a picked item, enlist selecting
+every simple scalar; and enlist and index as functions.
+
 `99-defined-operators-95.apl` shows (E) '95's defined operators: a
 monadic one taking a defined, a primitive and a derived function; an
 ambivalent dyadic one; one with an array operand; their derived

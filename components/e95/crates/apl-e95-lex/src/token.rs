@@ -3,7 +3,7 @@
 use apl_e95_value::Number;
 
 /// The primitive functions' glyphs.
-pub const FUNCTIONS: &str = "+-×÷⌈⌊|*⍟○!~?∧∨⍲⍱<≤=≥>≠⍴⍳,↑↓⌽⊖⍉∊⍋⍒⊥⊤⌹⍎⍕⊂⊃≡⍷";
+pub const FUNCTIONS: &str = "+-×÷⌈⌊|*⍟○!~?∧∨⍲⍱<≤=≥>≠⍴⍳,↑↓⌽⊖⍉∊⍋⍒⊥⊤⌹⍎⍕⊂⊃≡⍷⌷";
 /// The primitive operators' glyphs: the monadic ones, then the dot
 /// of the inner product and the jot of the outer.
 pub const OPERATORS: &str = "/\\⌿⍀¨.∘";

@@ -6,7 +6,7 @@
 //! second layer follows the places APL keyboards commonly give them.
 
 /// The key's character, and what Alt with it types.
-pub const LAYOUT: [(char, &str); 69] = [
+pub const LAYOUT: [(char, &str); 70] = [
     ('`', "⋄"),
     ('1', "¨"),
     ('2', "¯"),
@@ -69,6 +69,7 @@ pub const LAYOUT: [(char, &str); 69] = [
     (':', "("),
     ('"', ")"),
     ('E', "⍷"),
+    ('K', "⌷"),
     ('L', "⍞"),
     ('H', "⍙"),
     ('B', "⍎"),

@@ -154,9 +154,22 @@ outline and the examples the tests start from.
   as well as an array.
 - **Assignment:**
   - Vector specification: `(A B)←1 2`.
-  - Selective specification: an expression that picks part of a name
-    may be assigned to, as in `(2↑V)←0`. [Intro] lists it among
-    APL2's extensions; [LR] gives which functions may appear.
+  - Selective specification: an expression that selects from a name
+    may be assigned to, as in `(2↑V)←0` ([LR] chapter 3).
+    - The rightmost name, brackets aside, is the one assigned; any
+      other mention of it in the expression is its value, so
+      `((A←2)↑A)←0` takes two from the old `A`.
+    - The functions select positions, not values: take, drop, ravel,
+      reverse, rotate, transpose, reshape, replicate, expand and index,
+      with or without an axis, and brackets, in any combination.
+    - Pick and first at the name replace a whole item, whatever its
+      shape; enlist at the name selects every simple scalar inside.
+      What is selected inside a picked item is replaced there.
+    - The right side is one item for every position, or has the
+      selection's shape, ones aside; else RANK or LENGTH ERROR. A fill
+      that take or expand adds is not a position and takes nothing.
+    - `V[I]←N` and `M[I;J]←N` are the same, a bracket the selection.
+    - Each and disclose in a selection are not implemented.
 - **Comments** may end any statement, and system commands may carry
   them too.
 - **The diamond** separates statements on one line. It arrived in
@@ -196,7 +209,9 @@ Grouped by the step that builds them.
 - **`e95-defined-operators`:** defined operators, split from
   `e95-operators`.
 - **`e95-selective`:**
-  - selective specification;
+  - selective specification and bracket assignment;
+  - enlist `∊` and index `⌷`, with or without an axis.
+- **`e95-complex`**, split from `e95-selective`:
   - complex numbers and the circle functions `¯12` to `12`;
   - the rest of [LR] chapter 5 not covered by the steps above.
 
@@ -204,6 +219,13 @@ Each step reads its own pages of [LR] chapter 5 and writes the rules
 here as it goes.
 
 ### Structural functions
+
+- **Enlist** `∊R`: every simple scalar in `R`, at any depth, in
+  order, a vector.
+- **Index** `L⌷R`: brackets as a function. `L` has an item for each
+  axis of `R`, each item that axis's index list: `2 3⌷M` is `M[2;3]`.
+  With an axis, `L`'s items index the axes named and the rest are
+  taken whole: `(⊂1 3)⌷[1]M` is `M[1 3;]`. It is typed Alt+Shift+K.
 
 From [LR] chapter 5. (E) does these itself on every array, simple
 ones too, so each has one meaning, APL2's: take, drop, reverse,

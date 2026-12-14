@@ -8,6 +8,7 @@ authors.workspace = true
 repository.workspace = true
 
 [dependencies]
+apl-e95-selective = { path = "../apl-e95-selective" }
 apl-e95-value = { path = "../apl-e95-value" }
 apl-e95-lex = { path = "../apl-e95-lex" }
 apl-e95-state = { path = "../apl-e95-state" }
