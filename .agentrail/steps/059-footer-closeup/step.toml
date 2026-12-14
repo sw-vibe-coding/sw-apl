@@ -1,0 +1,9 @@
+number = 59
+slug = "footer-closeup"
+status = "completed"
+description = "Per docs/plan.md owner direction 2026-12-14 later: footers on the demo and la..."
+role = "production"
+context_files = []
+created_at = "2026-12-14T09:26:57"
+completed_at = "2026-12-14T09:45:14"
+commits = ["91a914d109aac6c6bb4ded6d93e1b162022cf683"]

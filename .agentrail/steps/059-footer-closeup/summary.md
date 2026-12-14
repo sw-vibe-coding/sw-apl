@@ -1,0 +1,1 @@
+Footers on demo and landing page in the X_eTaL form: copyright, MIT License, GitHub, build(host sha yyyymmddThhmm); A 3D view Close renamed Closeup. check-pages and gates pass.

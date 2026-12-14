@@ -1,0 +1,1 @@
+Per docs/plan.md owner direction 2026-12-14 later: footers on the demo and landing page in the X_eTaL form, Copyright (c) 2026 Michael A. Wright, MIT License linking LICENSE, GitHub linking the repo, then build(host short-sha yyyymmddThhmm) from build-info.json; A 3D view's Close button renamed Closeup. check-pages updated.
