@@ -28,9 +28,14 @@ export async function model029(host) {
   controls.addEventListener("change", stage.draw);
   controls.minDistance = 0.08;
   controls.maxDistance = 4;
-  const look = aim(THREE, stage, controls, face.center);
-  zooms(host, look);
-  look("card");
+  const { presets } = await import(here("./presets.js"));
+  presets(host, {
+    look: aim(THREE, stage, controls, face.center),
+    camera: stage.camera,
+    controls,
+    key: "apl-029-camera",
+    titles: { closeup: "The card in the punch, to read it", half: "The keyboard and the card stations", full: "The whole 029" },
+  });
   return {
     show(text, holes, column) {
       face.draw(text, holes, column);
@@ -70,12 +75,13 @@ function stageFor(THREE, host) {
 }
 
 // The model's materials made unlit, as console-3D's viewer does, so
-// it draws quickly on a phone and needs no lights.
+// it draws quickly on a phone and needs no lights; the ambient
+// occlusion console-3D baked into it is kept.
 function unlit(THREE, root) {
   root.traverse((o) => {
     if (!o.isMesh) return;
     const m = o.material;
-    o.material = new THREE.MeshBasicMaterial({ color: m.color, map: m.map, side: m.side });
+    o.material = new THREE.MeshBasicMaterial({ color: m.color, map: m.map, aoMap: m.aoMap, side: m.side });
   });
 }
 
@@ -103,28 +109,15 @@ function faceFor(THREE, root) {
 // whole machine. The front of the 029 faces +Z.
 function aim(THREE, stage, controls, card) {
   const views = {
-    card: { target: card, from: [0, 0.02, 0.34] },
-    whole: { target: new THREE.Vector3(0, 0.75, 0), from: [0.6, 0.5, 2.3] },
+    closeup: { target: card, from: [0, 0.02, 0.34] },
+    half: { target: card.clone().add(new THREE.Vector3(0.18, -0.1, 0)), from: [0.3, 0.45, 1.3] },
+    full: { target: new THREE.Vector3(0, 0.75, 0), from: [0.6, 0.5, 2.3] },
   };
   return (name) => {
-    const { target, from } = views[name] ?? views.card;
+    const { target, from } = views[name] ?? views.closeup;
     controls.target.copy(target);
     stage.camera.position.set(target.x + from[0], target.y + from[1], target.z + from[2]);
     controls.update();
     stage.draw();
   };
-}
-
-// The zoom buttons over the view.
-function zooms(host, look) {
-  const bar = document.createElement("div");
-  bar.className = "zoom";
-  for (const [name, label] of [["card", "Card"], ["whole", "029"]]) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.textContent = label;
-    b.addEventListener("click", () => look(name));
-    bar.append(b);
-  }
-  host.append(bar);
 }

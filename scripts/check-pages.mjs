@@ -1853,7 +1853,7 @@ serving.delete('/build-info.json');
   check('and the type element waits where the typing goes',
     Math.abs(sheet.x - sheet.caret) < 2, JSON.stringify(sheet));
   // 3D, which (A) opens in: the owner's model of the 2741, drawn by
-  // three.js, with Closeup, Half and Whole over it; then 2D.
+  // three.js, with Closeup, Half and Full over it; then 2D.
   check('(A) opens in 3D', await page.evaluate(() => document.body.classList.contains('model3d')),
     'opened in 2D');
   await page.waitForFunction(() => document.querySelector('#model canvas')
@@ -1867,8 +1867,8 @@ serving.delete('/build-info.json');
     pressed: document.querySelector('#model .shade [aria-pressed="true"]')?.textContent,
     paper: getComputedStyle(document.getElementById('paper')).left,
   }));
-  check('(A) in 3D draws the 2741, with Closeup, Half and Whole',
-    model.canvas && ['Closeup', 'Half', 'Whole'].every((v) => model.views.includes(v)), JSON.stringify(model));
+  check('(A) in 3D draws the 2741, with Closeup, Half and Full',
+    model.canvas && ['Closeup', 'Half', 'Full', '+', '−'].every((v) => model.views.includes(v)), JSON.stringify(model));
   check('with Flat, Flat AO, Lit and Lit AO, Lit AO at first',
     ['Flat', 'Flat AO', 'Lit', 'Lit AO'].every((v) => model.shading.includes(v)) && model.pressed === 'Lit AO',
     JSON.stringify(model));

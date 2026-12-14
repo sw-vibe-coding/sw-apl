@@ -21,8 +21,9 @@ const INK = { in: "#46e8e0", out: "#3fdc5a", err: "#ff5050" };
 // and meters, as console-3D's viewer gives a view. The screen's center
 // is at (0, 0.33, 0.028), facing +Z.
 const VIEWS = {
-  screen: { target: [0, 0.33, 0.028], at: [0, 90, 0.52] },
-  whole: { target: [0, 0.22, -0.02], at: [28, 66, 1.55] },
+  closeup: { target: [0, 0.33, 0.028], at: [0, 90, 0.52] },
+  half: { target: [0, 0.25, 0.1], at: [12, 66, 1.25] },
+  full: { target: [0, 0.22, -0.02], at: [28, 66, 1.55] },
 };
 const VIEW = "sw-apl-3279-view";
 
@@ -40,7 +41,8 @@ export async function model3279(host) {
   controls.addEventListener("change", stage.draw);
   controls.minDistance = 0.15;
   controls.maxDistance = 3;
-  views(THREE, host, stage, controls);
+  const { presets } = await import(here("./presets.js"));
+  views(THREE, host, stage, controls, presets);
   return {
     // The screen as `state` has it: { rows, input, caret, graphics },
     // the last the page's graphics canvas while a picture is up.
@@ -136,13 +138,10 @@ function text(g, { rows, input, caret }) {
   g.fillRect(left + Math.min(caret, cols - 1) * width, y + cell * 0.86, width, cell * 0.1);
 }
 
-// The views, the one chosen kept between visits, and the buttons that
-// choose them or move nearer and farther.
-function views(THREE, host, stage, controls) {
-  const bar = document.createElement("div");
-  bar.className = "zoom";
+// The views, framed as each preset asks.
+function views(THREE, host, stage, controls, presets) {
   const look = (name) => {
-    const { target, at } = VIEWS[name] ?? VIEWS.screen;
+    const { target, at } = VIEWS[name] ?? VIEWS.closeup;
     const [theta, phi, r] = at.map((v, i) => (i < 2 ? THREE.MathUtils.degToRad(v) : v));
     controls.target.set(...target);
     stage.camera.position.set(
@@ -151,27 +150,12 @@ function views(THREE, host, stage, controls) {
       target[2] + r * Math.sin(phi) * Math.cos(theta),
     );
     controls.update();
-    for (const b of bar.querySelectorAll("[data-view]")) b.setAttribute("aria-pressed", String(b.dataset.view === name));
-    try { localStorage.setItem(VIEW, name); } catch { /* this visit holds it */ }
   };
-  const zoom = (by) => {
-    const away = stage.camera.position.clone().sub(controls.target).multiplyScalar(by);
-    stage.camera.position.copy(controls.target).add(away);
-    controls.update();
-  };
-  const add = (label, title, act, view) => {
-    const button = document.createElement("button");
-    Object.assign(button, { type: "button", textContent: label, title });
-    if (view) button.dataset.view = view;
-    button.addEventListener("click", act);
-    bar.append(button);
-  };
-  add("Screen", "Face the screen, to read it", () => look("screen"), "screen");
-  add("Whole", "The whole 3279, its keyboard too", () => look("whole"), "whole");
-  add("+", "Closer", () => zoom(0.75));
-  add("−", "Farther", () => zoom(1 / 0.75));
-  host.append(bar);
-  let kept = null;
-  try { kept = localStorage.getItem(VIEW); } catch { /* none kept */ }
-  look(kept in VIEWS ? kept : "screen");
+  presets(host, {
+    look,
+    camera: stage.camera,
+    controls,
+    key: VIEW,
+    titles: { closeup: "Face the screen, to read it", half: "The screen and the keyboard", full: "The whole 3279" },
+  });
 }

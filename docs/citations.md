@@ -99,8 +99,9 @@ of its decisions rests on.
   <https://github.com/sw-comp-history/ibm-1130-rs>
 - **console-3D**, softwarewrighter, the owner's, MIT: the IBM 029 in
   the demo's 3D view, `pages/machines/029.glb`, built by its
-  `scripts/build.py 029` (Blender, X_eTaL) at its pinned commits
-  (console-3D a312163, X_eTaL-extensions 0f93e06).
+  `scripts/build.py 029` (Blender, X_eTaL), with ambient occlusion
+  baked in, as console-3D publishes it at commit 3911d0f (its
+  `docs/live/029/ibm029.glb`).
   <https://github.com/softwarewrighter/console-3D>
 - **console-3D**'s `models/029-keyboard.json` (at 6890d5a): the 029
   combination keyboard's keys, legends and places, as the owner
@@ -320,7 +321,7 @@ The owner's own projects, MIT, each © Michael A Wright:
   by its `just render-2741` (Blender, X_eTaL) at its pinned commits;
   how its viewer moves the carrier, tilt and spin, and its typing
   view. The model is the one with ambient occlusion baked in, at
-  console-3D commit 9adf86b (its `docs/live/2741/ibm2741.glb`), and
+  console-3D commit 3911d0f (its `docs/live/2741/ibm2741.glb`), and
   the four shadings follow its shading preview. three.js, which draws
   it, is carried under its own license in
   `images/redistributed/three/`.
@@ -331,8 +332,8 @@ The owner's own projects, MIT, each © Michael A Wright:
 - **console-3D**, softwarewrighter, the owner's, MIT, © Michael A
   Wright: the IBM 3279 graphics workstation, `pages/machines/3279.glb`,
   built by its `make-ibm3279.xtl` (`build_3279`; Blender 5.3, X_eTaL)
-  at console-3D commit a312163 and X_eTaL-extensions commit 0f93e06.
-  Its proportions are taken from photographs. (E) replaces the screen
+  with ambient occlusion baked in, as console-3D publishes it at
+  commit 3911d0f (its `docs/live/3279/ibm3279.glb`). Its proportions are taken from photographs. (E) replaces the screen
   picture its glass carries with the session. three.js draws it, as
   for the 2741.
   <https://github.com/softwarewrighter/console-3D>

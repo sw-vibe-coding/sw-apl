@@ -35,7 +35,22 @@ export async function model2741(host) {
   controls.addEventListener("change", stage.draw);
   controls.minDistance = 0.04;
   controls.maxDistance = 2;
-  zooms(host, stage, controls, look);
+  const { presets } = await import(here("./presets.js"));
+  presets(host, {
+    look: (name) => {
+      look(name);
+      controls.target.copy(stage.target);
+      controls.update();
+    },
+    camera: stage.camera,
+    controls,
+    key: "apl-2741-camera",
+    titles: {
+      closeup: "Close up on the printing, to read it",
+      half: "The platen and the keyboard",
+      full: "The whole 2741",
+    },
+  });
   const { shade2741 } = await import(here("./shade2741.js"));
   await shade2741(THREE, stage, gltf.scene, host);
   const motion = mover(rig, stage.draw);
@@ -129,12 +144,12 @@ function aim(THREE, stage, rig, config) {
   // upright, the angle down from overhead, and the distance, as
   // console-3D's viewer gives a view.
   const views = {
-    close: { target: line, at: [0, 24, 0.17] },
+    closeup: { target: line, at: [0, 24, 0.17] },
     half: { target: middle, at: [10, 42, 0.48] },
-    whole: { target: high, at: [30, 58, 1.1] },
+    full: { target: high, at: [30, 58, 1.1] },
   };
   return (name) => {
-    const { target, at } = views[name] ?? views.close;
+    const { target, at } = views[name] ?? views.closeup;
     const [theta, phi, r] = at.map((v, i) => (i < 2 ? THREE.MathUtils.degToRad(v) : v));
     stage.target.copy(target);
     stage.camera.position.set(
@@ -340,55 +355,4 @@ function paint(canvas, { lines, gone, typed }, { left, pitch }) {
   for (let i = first; i < shown.length; i++) {
     [...shown[i]].forEach((ch, c) => g.fillText(ch, left + c * pitch, y(i)));
   }
-}
-
-// The views as buttons over the model -- Closeup, to read what is printed
-// while typing; Half, the platen and keyboard; Whole, the machine, for
-// showing it -- remembered, Closeup at first; and closer and farther in
-// whichever is shown, for a reader without a wheel or a pinch. The
-// wheel, a pinch and a drag do the same through the controls.
-const VIEW = "apl-2741-camera";
-
-function zooms(host, stage, controls, look) {
-  const bar = document.createElement("div");
-  bar.className = "zoom";
-  const buttons = {};
-  const go = (name) => {
-    look(name);
-    controls.target.copy(stage.target);
-    controls.update();
-    for (const [n, b] of Object.entries(buttons)) b.setAttribute("aria-pressed", String(n === name));
-    try {
-      localStorage.setItem(VIEW, name);
-    } catch {
-      // Not kept; this visit holds it.
-    }
-  };
-  const zoom = (by) => {
-    const away = stage.camera.position.clone().sub(controls.target).multiplyScalar(by);
-    stage.camera.position.copy(controls.target).add(away);
-    controls.update();
-  };
-  const add = (label, title, act) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = label;
-    button.title = title;
-    button.addEventListener("click", act);
-    bar.append(button);
-    return button;
-  };
-  buttons.close = add("Closeup", "Close up on the printing, to read it", () => go("close"));
-  buttons.half = add("Half", "The platen and the keyboard", () => go("half"));
-  buttons.whole = add("Whole", "The whole 2741", () => go("whole"));
-  add("+", "Closer", () => zoom(0.7));
-  add("−", "Farther", () => zoom(1 / 0.7));
-  host.append(bar);
-  let kept = null;
-  try {
-    kept = localStorage.getItem(VIEW);
-  } catch {
-    kept = null;
-  }
-  go(kept in buttons ? kept : "close");
 }
