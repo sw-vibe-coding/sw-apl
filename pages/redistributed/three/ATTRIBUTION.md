@@ -14,8 +14,9 @@ what sw-apl borrowed are never in the same directory, and copied into
   console-3D project vendored it (`web/vendor/`, with its
   `three-provenance.json`): `build/three.module.js`,
   `examples/jsm/loaders/GLTFLoader.js`,
-  `examples/jsm/utils/BufferGeometryUtils.js` and
-  `examples/jsm/controls/OrbitControls.js`, each unchanged, under
+  `examples/jsm/utils/BufferGeometryUtils.js`,
+  `examples/jsm/controls/OrbitControls.js` and
+  `examples/jsm/environments/RoomEnvironment.js`, each unchanged, under
   `addons/` as the package's `examples/jsm/` is.
 - **Terms:** the MIT License, in `LICENSE` beside this file.
 

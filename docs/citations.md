@@ -319,7 +319,10 @@ The owner's own projects, MIT, each © Michael A Wright:
   `pages/machines/2741.glb` with its rig, `2741-mechanism.json`, built
   by its `just render-2741` (Blender, X_eTaL) at its pinned commits;
   how its viewer moves the carrier, tilt and spin, and its typing
-  view. three.js, which draws it, is carried under its own license in
+  view. The model is the one with ambient occlusion baked in, at
+  console-3D commit 9adf86b (its `docs/live/2741/ibm2741.glb`), and
+  the four shadings follow its shading preview. three.js, which draws
+  it, is carried under its own license in
   `images/redistributed/three/`.
   <https://github.com/softwarewrighter/console-3D>
 

@@ -1858,10 +1858,18 @@ serving.delete('/build-info.json');
     canvas: !!document.querySelector('#model canvas'),
     said: document.getElementById('model').textContent.slice(0, 120),
     views: [...document.querySelectorAll('#model .zoom button')].map((b) => b.textContent),
+    shading: [...document.querySelectorAll('#model .shade button')].map((b) => b.textContent),
+    pressed: document.querySelector('#model .shade [aria-pressed="true"]')?.textContent,
     paper: getComputedStyle(document.getElementById('paper')).left,
   }));
   check('(A) in 3D draws the 2741, with Close, Half and Whole',
     model.canvas && ['Close', 'Half', 'Whole'].every((v) => model.views.includes(v)), JSON.stringify(model));
+  check('with Flat, Flat AO, Lit and Lit AO, Lit AO at first',
+    ['Flat', 'Flat AO', 'Lit', 'Lit AO'].every((v) => model.shading.includes(v)) && model.pressed === 'Lit AO',
+    JSON.stringify(model));
+  await page.click('#model .shade >> text=/^Flat$/');
+  check('and a shading chosen is kept', await page.evaluate(() => localStorage.getItem('apl-2741-shading')) === 'flat',
+    await page.evaluate(() => localStorage.getItem('apl-2741-shading')));
   await page.click('nav.bar >> text=/^2D$/');
   check('and 2D brings the paper back',
     await page.evaluate(() => document.getElementById('model').hidden

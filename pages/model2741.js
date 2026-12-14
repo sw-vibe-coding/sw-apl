@@ -36,6 +36,8 @@ export async function model2741(host) {
   controls.minDistance = 0.04;
   controls.maxDistance = 2;
   zooms(host, stage, controls, look);
+  const { shade2741 } = await import(here("./shade2741.js"));
+  await shade2741(THREE, stage, gltf.scene, host);
   const motion = mover(rig, stage.draw);
   return {
     // A printer event: the carrier moves, the sheet takes the character.
@@ -92,15 +94,9 @@ function stageFor(THREE, host) {
 
 // The carrier, tilt and spin nodes, with their rest poses, and the
 // pose setter console-3D's viewer uses: the carrier along +X a pitch a
-// column, tilt about local X and spin about local Y from rest. The
-// model's materials are made unlit, as console-3D's animation does, so
-// motion stays quick on a phone.
+// column, tilt about local X and spin about local Y from rest. How the
+// model is shaded is shade2741.js's.
 function rigFor(THREE, root, config) {
-  root.traverse((o) => {
-    if (!o.isMesh) return;
-    const m = o.material;
-    o.material = new THREE.MeshBasicMaterial({ color: m.color, map: m.map, side: m.side });
-  });
   const node = (role) => root.getObjectByName(config.nodes[role]);
   const [carrier, tilt, spin] = ["carrier", "tilt", "spin"].map(node);
   const rest = { tilt: tilt.quaternion.clone(), spin: spin.quaternion.clone() };
@@ -202,7 +198,7 @@ function sheetFor(THREE, root, config) {
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = 4;
   const mesh = new THREE.Mesh(ribbon(THREE, size.x, path.points),
-    new THREE.MeshBasicMaterial({ map: texture, side: THREE.DoubleSide }));
+    new THREE.MeshBasicMaterial({ map: texture, side: THREE.DoubleSide, toneMapped: false }));
   mesh.position.x = (box.min.x + box.max.x) / 2;
   const lines = [""];
   let gone = 0;
