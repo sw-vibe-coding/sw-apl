@@ -1902,6 +1902,22 @@ So `e85-mode` becomes the skeleton of that component (its session,
 the CLI's dispatch, clear-workspace defaults and the command set),
 and `e85-nested-values` builds its value model and display inside it.
 
+## Owner direction (2026-12-14): A '70's 2741, baked and lit
+
+console-3D baked ambient occlusion into the 2741's model (its commit
+e943831): every material carries a glTF occlusion texture on a second
+UV set, and its preview page compares four shadings. The owner: "can
+we update the live demo for A'70 to have the baked model and lighting
+buttons?"
+
+- **`a70-shading`**, inserted after `e95-defined-operators`: (A)'s 3D
+  view loads the baked 2741 and offers the preview's four shadings as
+  buttons, Flat (as it was), Flat with the baked AO, Lit, and Lit
+  with the baked AO, remembered like the view's other choices. Lit
+  keeps the model's own materials, with a room environment, one key
+  light and filmic tone mapping. The rig, the sheet and the printing
+  are unchanged.
+
 ## Owner direction (2026-12-11): the Pages deploy in two jobs
 
 The deploy of step 052 failed four times running: the workflow's one

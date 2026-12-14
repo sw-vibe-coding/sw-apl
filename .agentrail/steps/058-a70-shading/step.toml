@@ -1,0 +1,8 @@
+number = 58
+slug = "a70-shading"
+status = "pending"
+description = "Per docs/plan.md owner direction 2026-12-14: A 70's 3D view loads the 2741 GL..."
+role = "production"
+context_files = []
+created_at = "2026-12-14T08:20:47"
+commits = []
