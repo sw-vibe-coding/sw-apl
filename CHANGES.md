@@ -14,6 +14,11 @@ narratives, see [`docs/saga.md`](docs/saga.md).
 
 ## 2026-12-14
 
+- plan: owner direction 2026-12-14 night, every machine in 3D with baked AO; insert machines-ao, b75-3d, c80-3d, d83-3d, e95-complex
+- saga: complete 061-e95-selective
+- pages: publish (E)'s selective specification
+- e95: selective specification, enlist and index (step 061)
+- docs(changes): refresh CHANGES.md to HEAD
 - saga: complete 060-readme-thumbnails
 - docs(readme): lead with the timeline; thumbnails of the demos (step 060)
 - docs(changes): refresh CHANGES.md to HEAD
