@@ -1,0 +1,1 @@
+Baked-AO GLBs for 2741, 029, 3279 from console-3D 3911d0f (hashes verified); 029 unlit keeps aoMap; shared presets.js gives A, U, E the same Closeup, Half, Full, +, - bar, remembered per machine; help, citations, parity, check-pages updated; all presets checked in Chrome.

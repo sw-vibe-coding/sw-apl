@@ -1,8 +1,9 @@
 number = 62
 slug = "machines-ao"
-status = "pending"
+status = "completed"
 description = "Per docs/plan.md owner direction 2026-12-14 night: replace 2741, 029 and 3279..."
 role = "production"
 context_files = []
 created_at = "2026-12-14T14:06:45"
-commits = []
+completed_at = "2026-12-14T15:08:06"
+commits = ["42d495a61222a7f2b27da53d748a80afb595913c"]
