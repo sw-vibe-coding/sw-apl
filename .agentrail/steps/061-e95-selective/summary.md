@@ -1,0 +1,1 @@
+E selective specification (brackets and structural functions on the left, pick and first whole-item, enlist leaves, LR pairing rules), bracket assignment, enlist and index with axis, squad on Alt+Shift+K. Three new crates. 8 tests, sample 99-selective-95, reg-rs 135 pass, gates and check-pages pass. Complex numbers split to e95-complex.
