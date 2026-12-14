@@ -4,13 +4,21 @@
 
 use std::fmt;
 
+use apl_e95_func::Operands;
 use apl_e95_value::{AplError, AplResult, Array, ErrorKind};
 
 use crate::State;
 
-/// Call the function named with its arguments, if it takes them: its
-/// result, if it gave one.
-pub type Caller = fn(&str, Option<&Array>, Option<&Array>, &mut State) -> AplResult<Option<Array>>;
+/// Call the function named with its arguments, if it takes them, or
+/// the operator named with its operands and arguments: its result, if
+/// it gave one.
+pub type Caller = fn(
+    &str,
+    Option<Operands>,
+    Option<&Array>,
+    Option<&Array>,
+    &mut State,
+) -> AplResult<Option<Array>>;
 
 /// The hooks a state is given: the caller, and the clock that stamps a
 /// definition when it is fixed.
@@ -24,7 +32,7 @@ impl Default for Hooks {
     /// No caller (every call a VALUE ERROR) and no clock.
     fn default() -> Self {
         Hooks {
-            call: |_, _, _, _| Err(AplError::new(ErrorKind::Value)),
+            call: |_, _, _, _, _| Err(AplError::new(ErrorKind::Value)),
             clock: String::new,
         }
     }

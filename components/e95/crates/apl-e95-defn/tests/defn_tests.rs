@@ -24,10 +24,20 @@ fn headers_of_every_valence() {
     assert_eq!(h.text(), "DUMP;NL∆;X∆", "shown with semicolons");
     assert!(Header::parse("Z←").is_none());
     assert!(Header::parse("A B C D").is_none());
-    assert!(
-        Header::parse("Z←L (F OP G) R").is_none(),
-        "operators: not yet"
+    let h = Header::parse("Z←L (F OP G) R;T").unwrap();
+    assert_eq!((h.name.as_str(), h.operands.len()), ("OP", 2));
+    assert_eq!(h.operands, ["F", "G"]);
+    assert_eq!(h.text(), "Z←L (F OP G) R;T");
+    let h = Header::parse("Z←(F EACH)X").unwrap();
+    assert_eq!(
+        (h.name.as_str(), h.operands.clone()),
+        ("EACH", vec!["F".to_string()])
     );
+    assert!(
+        Header::parse("(F OP)").is_none(),
+        "an operator takes a right argument"
+    );
+    assert!(Header::parse("Z←(F)X").is_none());
     assert!(Header::parse("1X").is_none());
 }
 

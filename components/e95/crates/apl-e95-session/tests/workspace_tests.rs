@@ -100,3 +100,15 @@ fn sw_apls_own_commands() {
     );
     assert_eq!(out(&mut s, ")HELP NOSUCH"), ["NO HELP FOR NOSUCH"]);
 }
+
+#[test]
+fn a_defined_operator_is_saved_and_loaded() {
+    let mut s = session("operator");
+    out(&mut s, "∇Z←L (F OVER G) R");
+    out(&mut s, "Z←(G L) F G R∇");
+    out(&mut s, ")SAVE OPS");
+    out(&mut s, ")CLEAR");
+    assert_eq!(out(&mut s, ")LOAD OPS"), ["SAVED 2026-12-05 9.43.50 (GMT)"]);
+    assert_eq!(out(&mut s, "3 - OVER | ¯5"), ["¯2"]);
+    assert_eq!(out(&mut s, "⎕NC 'OVER'"), ["4"]);
+}

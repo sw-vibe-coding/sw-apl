@@ -32,7 +32,17 @@ pub fn evaluate(toks: &[Tok], st: &mut State) -> AplResult<Option<(Array, bool)>
     let mut i = toks.len();
     while i > 0 {
         i = push(toks, i - 1, &mut stack, st)?;
-        let dop_next = i > 0 && toks[i - 1].kind == Kind::Glyph('.');
+        // A dyadic operator next on the left takes the array on top as
+        // its right operand: the dot, or a defined one with two.
+        let dop_next = i > 0
+            && match &toks[i - 1].kind {
+                Kind::Glyph(c) => *c == '.',
+                Kind::Name(name) => st
+                    .fns
+                    .get(name)
+                    .is_some_and(|d| d.header.operands.len() == 2),
+                _ => false,
+            };
         settle(&mut stack, st, dop_next)?;
     }
     stack.push(Cell::Edge);

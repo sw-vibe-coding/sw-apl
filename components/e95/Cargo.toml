@@ -20,6 +20,7 @@ members = [
     "crates/apl-e95-each",
     "crates/apl-e95-fold",
     "crates/apl-e95-fast",
+    "crates/apl-e95-func",
     "crates/apl-e95-native",
     "crates/apl-e95-apply",
     "crates/apl-e95-cell",

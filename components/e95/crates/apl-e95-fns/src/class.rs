@@ -5,7 +5,7 @@ use apl_e95_state::State;
 use apl_e95_svar::QUADS;
 
 /// `⎕NC` of one name: ¯1 not a name or no distinguished name (E) has,
-/// 0 unused, 1 a label, 2 a variable, 3 a function.
+/// 0 unused, 1 a label, 2 a variable, 3 a function, 4 an operator.
 pub fn name_class(name: &str, st: &mut State) -> i64 {
     if let Some(sys) = name.strip_prefix('⎕') {
         return if st.sys(sys).is_some() {
@@ -16,16 +16,12 @@ pub fn name_class(name: &str, st: &mut State) -> i64 {
             -1
         };
     }
-    if !is_name(name) {
-        -1
-    } else if st.labels.iter().any(|l| l == name) {
-        1
-    } else if st.vars.contains_key(name) {
-        2
-    } else if st.fns.contains_key(name) {
-        3
-    } else {
-        0
+    match st.fns.get(name) {
+        _ if !is_name(name) => -1,
+        _ if st.labels.iter().any(|l| l == name) => 1,
+        _ if st.vars.contains_key(name) => 2,
+        Some(defn) => 3 + i64::from(!defn.header.operands.is_empty()),
+        None => 3 * i64::from(st.operands.contains_key(name)),
     }
 }
 

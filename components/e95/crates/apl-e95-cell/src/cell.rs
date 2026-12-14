@@ -1,7 +1,35 @@
 //! A cell.
 
-use apl_e95_apply::Func;
+use apl_e95_apply::{Func, Operand};
 use apl_e95_value::{AplError, AplResult, Array, ErrorKind};
+
+/// An operator: a primitive's glyph, or a defined operator's name.
+#[derive(Debug, Clone, PartialEq)]
+pub enum Op {
+    Prim(char),
+    Named(String),
+}
+
+impl Op {
+    /// The function this operator derives from its operands.
+    #[must_use]
+    pub fn derive(&self, left: Operand, right: Option<Operand>, axis: Option<Array>) -> Func {
+        let (left, right) = (Box::new(left), right.map(Box::new));
+        match self {
+            Op::Prim(op) => Func::Derived {
+                op: *op,
+                left,
+                right,
+                axis,
+            },
+            Op::Named(name) => Func::Operator {
+                name: name.clone(),
+                left,
+                right,
+            },
+        }
+    }
+}
 
 /// A cell on the stack.
 #[derive(Debug, Clone, PartialEq)]
@@ -19,9 +47,9 @@ pub enum Cell {
     },
     Fun(Func, usize),
     /// A monadic operator, with its axis if one was written.
-    Mop(char, Option<Array>, usize),
+    Mop(Op, Option<Array>, usize),
     /// A dyadic operator.
-    Dop(char, usize),
+    Dop(Op, usize),
     Asgn(usize),
     /// A name about to be assigned; a distinguished name keeps its `⎕`.
     Target(String, usize),

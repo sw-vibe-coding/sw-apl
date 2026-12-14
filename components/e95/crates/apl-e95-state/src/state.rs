@@ -3,6 +3,7 @@
 use std::collections::BTreeMap;
 
 use apl_e95_defn::Defn;
+use apl_e95_func::Func;
 use apl_e95_svar::Shared;
 use apl_e95_value::{AplError, AplResult, Array, ErrorKind};
 
@@ -28,8 +29,11 @@ pub struct State {
     pub shown: Vec<Array>,
     /// The shared variables, and auxiliary processor 126.
     pub shared: Shared,
-    /// The defined functions, by name.
+    /// The defined functions and operators, by name.
     pub fns: BTreeMap<String, Defn>,
+    /// A defined operator's function operands while it runs, by the
+    /// names its header gives them.
+    pub operands: BTreeMap<String, Func>,
     /// The labels of the functions running, which name class 1.
     pub labels: Vec<String>,
     /// How deep the calls of defined functions are.
@@ -54,6 +58,7 @@ impl Default for State {
             shown: Vec::new(),
             shared: Shared::default(),
             fns: BTreeMap::new(),
+            operands: BTreeMap::new(),
             labels: Vec::new(),
             depth: 0,
             site: None,
@@ -103,7 +108,10 @@ impl State {
         match name.strip_prefix('⎕') {
             Some("") => self.shown.push(a),
             Some(sys) => self.set_sys(sys, &a)?,
-            None if self.fns.contains_key(name) || self.labels.iter().any(|l| l == name) => {
+            None if self.fns.contains_key(name)
+                || self.operands.contains_key(name)
+                || self.labels.iter().any(|l| l == name) =>
+            {
                 return Err(AplError::new(ErrorKind::Syntax));
             }
             None if self.shared.assign(name, &a, &mut self.vars) => {}

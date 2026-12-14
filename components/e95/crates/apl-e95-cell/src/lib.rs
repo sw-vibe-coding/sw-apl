@@ -4,5 +4,5 @@
 mod cell;
 mod stack;
 
-pub use cell::Cell;
+pub use cell::{Cell, Op};
 pub use stack::{operand, splice, strand, top};

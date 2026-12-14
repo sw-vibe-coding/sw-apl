@@ -10,5 +10,5 @@ mod arrays;
 mod calls;
 mod operators;
 
-pub use apl_e95_cell::Cell;
+pub use apl_e95_cell::{Cell, Op};
 pub use calls::settle;

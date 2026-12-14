@@ -32,8 +32,8 @@ fn brackets(cells: &[&Cell], st: &State) -> AplResult<Option<(usize, Cell)>> {
         [Cell::Fun(Func::Prim(g, None), at), Cell::Idx(list, _), ..] => {
             Cell::Fun(Func::Prim(*g, Some(Cell::axis(list, *at)?)), *at)
         }
-        [Cell::Mop(c, None, at), Cell::Idx(list, _), ..] => {
-            Cell::Mop(*c, Some(Cell::axis(list, *at)?), *at)
+        [Cell::Mop(op, None, at), Cell::Idx(list, _), ..] => {
+            Cell::Mop(op.clone(), Some(Cell::axis(list, *at)?), *at)
         }
         _ => return Ok(None),
     };

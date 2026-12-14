@@ -1,46 +1,13 @@
 //! Functions and operands.
 
 use apl_e95_fns::quad as fn_quad;
+pub use apl_e95_func::{Func, Operand};
 use apl_e95_state::State;
 use apl_e95_svar::quad;
 use apl_e95_value::{AplError, AplResult, Array, ErrorKind};
 
 use crate::derived::{dyad_derived, monad_derived};
 use crate::prim::{dyad_prim, monad_prim};
-
-/// A function: a primitive with its axis, if one was written; a system
-/// function, by its name without the quad; a defined function, by its
-/// name; or one an operator derived from its operands.
-#[derive(Debug, Clone, PartialEq)]
-pub enum Func {
-    Prim(char, Option<Array>),
-    Sys(String),
-    Defined(String),
-    Derived {
-        op: char,
-        left: Box<Operand>,
-        right: Option<Box<Operand>>,
-        axis: Option<Array>,
-    },
-}
-
-impl Func {
-    /// The glyph of a primitive written without an axis.
-    #[must_use]
-    pub fn glyph(&self) -> Option<char> {
-        match self {
-            Func::Prim(g, None) => Some(*g),
-            _ => None,
-        }
-    }
-}
-
-/// An operator's operand: a function or an array.
-#[derive(Debug, Clone, PartialEq)]
-pub enum Operand {
-    Fun(Func),
-    Arr(Array),
-}
 
 /// `f r`.
 ///
@@ -51,8 +18,11 @@ pub fn monad(f: &Func, r: &Array, st: &mut State) -> AplResult<Array> {
         Func::Prim(g, axis) => monad_prim(*g, axis.as_ref(), r, st),
         Func::Sys(name) => fn_quad(name, None, r, st)
             .unwrap_or_else(|| quad(name, None, r, &mut st.shared, &mut st.vars)),
-        Func::Defined(name) => {
-            (st.hooks.call)(name, None, Some(r), st)?.ok_or_else(|| AplError::new(ErrorKind::Value))
+        Func::Defined(name) => (st.hooks.call)(name, None, None, Some(r), st)?
+            .ok_or_else(|| AplError::new(ErrorKind::Value)),
+        Func::Operator { name, left, right } => {
+            (st.hooks.call)(name, Some((left, right.as_deref())), None, Some(r), st)?
+                .ok_or_else(|| AplError::new(ErrorKind::Value))
         }
         Func::Derived {
             op,
@@ -72,7 +42,11 @@ pub fn dyad(f: &Func, l: &Array, r: &Array, st: &mut State) -> AplResult<Array> 
         Func::Prim(g, axis) => dyad_prim(*g, axis.as_ref(), l, r, st),
         Func::Sys(name) => fn_quad(name, Some(l), r, st)
             .unwrap_or_else(|| quad(name, Some(l), r, &mut st.shared, &mut st.vars)),
-        Func::Defined(name) => (st.hooks.call)(name, Some(l), Some(r), st)?
+        Func::Operator { name, left, right } => {
+            (st.hooks.call)(name, Some((left, right.as_deref())), Some(l), Some(r), st)?
+                .ok_or_else(|| AplError::new(ErrorKind::Value))
+        }
+        Func::Defined(name) => (st.hooks.call)(name, None, Some(l), Some(r), st)?
             .ok_or_else(|| AplError::new(ErrorKind::Value)),
         Func::Derived {
             op,

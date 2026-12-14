@@ -100,6 +100,7 @@ dependencies = [
  "apl-e95-fast",
  "apl-e95-fns",
  "apl-e95-fold",
+ "apl-e95-func",
  "apl-e95-items",
  "apl-e95-native",
  "apl-e95-state",
@@ -132,6 +133,7 @@ version = "0.1.0"
 dependencies = [
  "apl-e95-defn",
  "apl-e95-eval",
+ "apl-e95-func",
  "apl-e95-lex",
  "apl-e95-state",
  "apl-e95-value",
@@ -215,6 +217,13 @@ version = "0.1.0"
 dependencies = [
  "apl-e95-axis",
  "apl-e95-each",
+ "apl-e95-value",
+]
+
+[[package]]
+name = "apl-e95-func"
+version = "0.1.0"
+dependencies = [
  "apl-e95-value",
 ]
 
@@ -374,6 +383,7 @@ name = "apl-e95-state"
 version = "0.1.0"
 dependencies = [
  "apl-e95-defn",
+ "apl-e95-func",
  "apl-e95-svar",
  "apl-e95-value",
 ]

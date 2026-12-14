@@ -31,7 +31,10 @@ fn apply(
     edge: bool,
 ) -> AplResult<Option<Array>> {
     match (f, l) {
-        (Func::Defined(name), l) if edge => (st.hooks.call)(name, l, Some(r), st),
+        (Func::Defined(name), l) if edge => (st.hooks.call)(name, None, l, Some(r), st),
+        (Func::Operator { name, left, right }, l) if edge => {
+            (st.hooks.call)(name, Some((left, right.as_deref())), l, Some(r), st)
+        }
         (f, Some(l)) => dyad(f, l, r, st).map(Some),
         (f, None) => monad(f, r, st).map(Some),
     }

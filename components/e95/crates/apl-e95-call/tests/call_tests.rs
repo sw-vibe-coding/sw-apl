@@ -34,9 +34,25 @@ fn a_call_gives_back_what_its_locals_meant() {
     let lines: Vec<String> = ["Z←F X;Y", "Y←X×2", "Z←Y+1"].map(String::from).to_vec();
     st.fns.insert("F".into(), Defn::fix(&lines, "").unwrap());
     st.vars.insert("Y".into(), Array::number(Number::Int(7)));
-    let z = call("F", None, Some(&Array::number(Number::Int(5))), &mut st).unwrap();
+    let z = call(
+        "F",
+        None,
+        None,
+        Some(&Array::number(Number::Int(5))),
+        &mut st,
+    )
+    .unwrap();
     assert_eq!(z, Some(Array::number(Number::Int(11))));
     assert_eq!(st.vars.get("Y"), Some(&Array::number(Number::Int(7))));
     assert!(!st.vars.contains_key("X") && !st.vars.contains_key("Z"));
-    assert!(call("F", Some(&Array::number(Number::Int(1))), None, &mut st).is_err());
+    assert!(
+        call(
+            "F",
+            None,
+            Some(&Array::number(Number::Int(1))),
+            None,
+            &mut st
+        )
+        .is_err()
+    );
 }

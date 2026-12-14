@@ -2,9 +2,10 @@
 
 use apl_e95_defn::{Defn, Header};
 use apl_e95_eval::{evaluate, statements};
+use apl_e95_func::Operands;
 use apl_e95_lex::Kind;
 use apl_e95_state::State;
-use apl_e95_value::{AplError, AplResult, Array, ErrorKind};
+use apl_e95_value::{AplError, AplResult, Array, ErrorKind, Number};
 
 use crate::DEPTH;
 
@@ -14,10 +15,20 @@ use crate::branch::branch;
 /// now.
 ///
 /// # Errors
-/// SYNTAX ERROR for a left argument a monadic function cannot take, or
-/// an argument count the header does not give; WS FULL past the depth.
-pub fn admit(h: &Header, l: Option<&Array>, r: Option<&Array>, st: &State) -> AplResult<()> {
-    if (l.is_some() && h.left.is_none()) || (r.is_some() != h.right.is_some()) {
+/// SYNTAX ERROR for a left argument a monadic function cannot take, an
+/// argument count the header does not give, or operands not those it
+/// names; WS FULL past the depth.
+pub fn admit(
+    h: &Header,
+    ops: Option<Operands>,
+    (l, r): (Option<&Array>, Option<&Array>),
+    st: &State,
+) -> AplResult<()> {
+    let operands = ops.map_or(0, |(_, g)| 1 + usize::from(g.is_some()));
+    if (l.is_some() && h.left.is_none())
+        || (r.is_some() != h.right.is_some())
+        || operands != h.operands.len()
+    {
         return Err(AplError::new(ErrorKind::Syntax));
     }
     if st.depth >= DEPTH {
@@ -26,18 +37,33 @@ pub fn admit(h: &Header, l: Option<&Array>, r: Option<&Array>, st: &State) -> Ap
     Ok(())
 }
 
-/// Run the lines from the first until a branch leaves the function or
+/// The labels given their lines while it runs; then run the lines
+/// from the first until a branch leaves the function or
 /// the last ends. An error is reported where it was, the first time
 /// it passes a line.
 ///
 /// # Errors
 /// What a line reports.
 pub fn body(defn: &Defn, st: &mut State) -> AplResult<()> {
-    let mut n = 1;
-    while (1..=defn.lines.len()).contains(&n) {
-        n = line(defn, n, st).map_err(|e| sited(e, defn, n, st))?;
+    let before = st.labels.len();
+    for (label, line) in defn.labels() {
+        let at = Number::Int(i64::try_from(line).unwrap_or(0));
+        st.vars.insert(label.clone(), Array::number(at));
+        st.labels.push(label);
     }
-    Ok(())
+    let mut n = 1;
+    let mut ran = Ok(());
+    while (1..=defn.lines.len()).contains(&n) {
+        match line(defn, n, st) {
+            Ok(next) => n = next,
+            Err(e) => {
+                ran = Err(sited(e, defn, n, st));
+                break;
+            }
+        }
+    }
+    st.labels.truncate(before);
+    ran
 }
 
 /// Run line `n`'s statements: the line a branch goes to, or the next.

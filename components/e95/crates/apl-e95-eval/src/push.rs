@@ -1,7 +1,7 @@
 //! A token as the cell it pushes.
 
 use apl_e95_apply::Func;
-use apl_e95_bind::Cell;
+use apl_e95_bind::{Cell, Op};
 use apl_e95_fns::FNQUADS;
 use apl_e95_lex::{Kind, Tok};
 use apl_e95_state::State;
@@ -48,13 +48,22 @@ fn named(name: &str, at: usize, st: &mut State) -> AplResult<Option<Cell>> {
     if let Some(a) = st.vars.get(name) {
         return Ok(Some(Cell::noun(a.clone(), at)));
     }
+    if let Some(f) = st.operands.get(name) {
+        return Ok(Some(Cell::Fun(f.clone(), at)));
+    }
     let Some(defn) = st.fns.get(name) else {
         return Err(AplError::new(ErrorKind::Value).at(at));
     };
+    let op = || Op::Named(name.to_string());
+    match defn.header.operands.len() {
+        1 => return Ok(Some(Cell::Mop(op(), None, at))),
+        2 => return Ok(Some(Cell::Dop(op(), at))),
+        _ => {}
+    }
     if defn.header.right.is_some() {
         return Ok(Some(Cell::Fun(Func::Defined(name.to_string()), at)));
     }
-    let z = (st.hooks.call)(name, None, None, st).map_err(|e| e.at(at))?;
+    let z = (st.hooks.call)(name, None, None, None, st).map_err(|e| e.at(at))?;
     Ok(z.map(|a| Cell::noun(a, at)))
 }
 
@@ -75,8 +84,8 @@ fn literal(text: &[char]) -> Array {
 /// as a function, the outer product's left operand.
 fn glyph(c: char, at: usize) -> Cell {
     match c {
-        '/' | '\\' | '⌿' | '⍀' | '¨' => Cell::Mop(c, None, at),
-        '.' => Cell::Dop(c, at),
+        '/' | '\\' | '⌿' | '⍀' | '¨' => Cell::Mop(Op::Prim(c), None, at),
+        '.' => Cell::Dop(Op::Prim(c), at),
         _ => Cell::Fun(Func::Prim(c, None), at),
     }
 }

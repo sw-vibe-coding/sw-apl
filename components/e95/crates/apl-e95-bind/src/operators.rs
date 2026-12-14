@@ -1,6 +1,5 @@
 //! The operators' rules.
 
-use apl_e95_apply::Func;
 use apl_e95_cell::{Cell, operand, splice, top};
 
 /// An operator bound to its operands, if one is ready: a dyadic
@@ -16,12 +15,7 @@ fn dyadic(stack: &mut Vec<Cell>) -> bool {
         && !unfinished(s0, s1)
         && let (Some(left), Some(right)) = (operand(s1), operand(s3))
     {
-        let f = Func::Derived {
-            op: *op,
-            left: Box::new(left),
-            right: Some(Box::new(right)),
-            axis: None,
-        };
+        let f = op.derive(left, Some(right), None);
         let at = s1.at();
         splice(stack, 1, 3, Cell::Fun(f, at));
         return true;
@@ -37,12 +31,7 @@ fn monadic(stack: &mut Vec<Cell>) -> bool {
         && !matches!(s0, Cell::Dop(..))
         && let Some(left) = operand(s1)
     {
-        let f = Func::Derived {
-            op: *op,
-            left: Box::new(left),
-            right: None,
-            axis: axis.clone(),
-        };
+        let f = op.derive(left, None, axis.clone());
         let at = s1.at();
         splice(stack, 1, 2, Cell::Fun(f, at));
         return true;

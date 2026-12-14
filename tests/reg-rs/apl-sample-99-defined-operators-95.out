@@ -1,0 +1,43 @@
+      ⍝!MODES (E)
+      ⍝ Defined operators in APL2: the header names the operands in
+      ⍝ parentheses with the operator, and the body uses them by those
+      ⍝ names. An operand may be any function, or an array.
+      ∇Z←(F TWICE)X
+[1]   Z←F F X∇
+      ∇Z←INC X
+[1]   Z←X+1∇
+      INC TWICE 5
+7
+      ⌽TWICE 1 2 3
+1 2 3
+      +/TWICE 2 2⍴⍳4
+10
+      ⍝ A dyadic operator, here ambivalent: G applied to each argument,
+      ⍝ then F between them.
+      ∇Z←L (F OVER G) R
+[1]   Z←(G L) F G R∇
+      3 - OVER | ¯5
+¯2
+      ⍝ An array operand. A right operand binds before a strand, so a
+      ⍝ vector operand goes in parentheses.
+      ∇Z←(F WITH A)X
+[1]   Z←A F X∇
+      (+ WITH 10) 1 2 3
+11 12 13
+      (⍴ WITH (2 2)) 7
+7 7
+7 7
+      ⍝ The derived function goes to other operators.
+      INC TWICE¨1 (2 3)
+ 3  4 5 
+      (+ WITH 1)¨1 2
+2 3
+      ⍝ An operator's name class is 4; its operands are local.
+      ⎕NC 'TWICE'
+4
+      ⎕CR 'OVER'
+Z←L (F OVER G) R
+Z←(G L) F G R   
+      ⎕NC 'F'
+0
+      )OFF

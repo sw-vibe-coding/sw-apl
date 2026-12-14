@@ -293,6 +293,20 @@ operand applied item by item.
 - **Inner product** (`f.g`): `Z[I;J]` is `f/L[I;] g R[;J]`, the
   function `g` applied to the whole row and column. So for vectors it
   is `f/L g R`: `(1 2)(3 4)+.×(5 6)(7 8)` is `⊂26 44`.
+- **Defined operators** ([LR] chapter 7):
+  - The header names one operand or two; an operator always takes a
+    right argument, and may be ambivalent like any defined function.
+  - Its name binds as an operator: to the function or array on its
+    left and, for two operands, the one on its right. A right operand
+    binds before a strand, so `F OP 2 2` takes `2` as its operand;
+    `F OP (2 2)` takes the vector.
+  - While it runs, its operand names are local: a function operand is
+    a function by that name, an array operand a variable. A function
+    it calls sees them too, as it sees any local.
+  - Its derived function goes anywhere a function does, to other
+    operators as well (`INC TWICE¨`).
+  - `⎕NC` gives 4 for an operator. Called without its operands it is
+    a SYNTAX ERROR.
 - **An axis on a dyadic scalar function** lays the lower-rank
   argument's axes along the axes named: `1 2+[1]2 3⍴⍳6` adds 1 to the
   first row and 2 to the second.
@@ -369,7 +383,9 @@ weights.
   the left and right argument names, and the local names after
   semicolons (`Z←Y ROUND X;⎕IO;I`). Blanks may separate the locals
   after the first semicolon; the header is shown with semicolons.
-  Defined operators are left to `e95-defined-operators`.
+  An operator's header names its operands in parentheses with it:
+  `Z←(F OP)R` or `Z←L (F OP G) R`, shown with a blank on each side
+  of the parentheses.
 - **Every dyadic function is ambivalent.** Called monadically, its
   left argument name has no value: `⎕NC 'Y'` is 0, and using it is a
   VALUE ERROR. A left argument given to a function whose header has

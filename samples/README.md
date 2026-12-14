@@ -266,6 +266,11 @@ reduction's identity; n-wise reduction; outer and inner products with
 any functions; an axis on a dyadic scalar function; and Life in one
 expression.
 
+`99-defined-operators-95.apl` shows (E) '95's defined operators: a
+monadic one taking a defined, a primitive and a derived function; an
+ambivalent dyadic one; one with an array operand; their derived
+functions with each; and an operator's name class and canonical form.
+
 `99-graphs-95.apl` shows GRAPHS, (E) '95's plotting workspace in
 library 2: what it does, the data VS and AND build, a line graph, a
 chart and a pie drawn through AP 126 with their return codes, a
