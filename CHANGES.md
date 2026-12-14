@@ -14,6 +14,9 @@ narratives, see [`docs/saga.md`](docs/saga.md).
 
 ## 2026-12-14
 
+- saga: complete 059-footer-closeup
+- pages: X_eTaL footer and Closeup (step 059)
+- docs(changes): refresh CHANGES.md to HEAD
 - saga: complete 058-a70-shading
 - pages: A 70's 2741 baked and lit, with shading buttons (step 058)
 - docs(changes): refresh CHANGES.md to HEAD
