@@ -1,6 +1,6 @@
-number = 64
+number = 63
 slug = "c80-3d"
-status = "pending"
+status = "in-progress"
 description = "Per docs/plan.md owner direction 2026-12-14 night: C 80's still TRS-80 pictur..."
 role = "production"
 context_files = []
