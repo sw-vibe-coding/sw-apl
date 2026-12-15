@@ -1,0 +1,1 @@
+C 80 demo opens in 3D: console-3D trs80.glb with baked AO, lit; session 64x16 painted on the CRT face via planar UVs and a canvas; presets Closeup Half Full plus minus; 2D keeps the monitor render; help, citations, parity, check-pages; checked in Chrome
