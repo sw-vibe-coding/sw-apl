@@ -111,7 +111,7 @@ const keep = (state) => {
 // (C) '80's monitor, the owner's render: its glass and a little of its
 // bezel fill the room between the header and the bar, and the screen,
 // 64 by 16, is sized to the glass. The render's glare lies over the
-// text as it does over (B)'s.
+// text as it does over (B)'s. What is returned is the room.
 const MONITOR = { width: 650, height: 472 };
 const SCREEN = { left: 78, top: 106, right: 458, bottom: 362 };
 export function room(paper) {
@@ -131,4 +131,5 @@ export function room(paper) {
     const h = (SCREEN.bottom - SCREEN.top) * s * 0.95;
     paper.style.fontSize = `${Math.min(w / (64 * 0.6 + 1.6), h / (16 * 1.25 + 1))}px`;
   }).observe(space);
+  return space;
 }

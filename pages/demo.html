@@ -207,6 +207,9 @@
   #model .zoom button[aria-pressed="true"] { background: #000; border-color: #fff; }
   #model .zoom.shade { top: auto; bottom: .5rem; }
   body.model3d #paper { position: absolute; left: -10000px; width: 80ch; height: 50vh; }
+  /* (C) in 3D (views80.js): the monitor's room out of sight, its
+     screen still holding the session the 3D screen is drawn from. */
+  body.trs80.model3d .room { position: absolute; left: -10000px; width: 60vw; height: 50vh; flex: none; }
   @media (prefers-reduced-motion: reduce) {
     body.greenbar #paper { scroll-behavior: auto; }
     body.greenbar #paper .ball { transition: none; }
@@ -770,6 +773,17 @@
       the keys the PC switched displays with; <b>Desk</b> shows them
       both. The color screen is dark: what draws on it is not
       implemented.
+    </p>
+  </div>
+  <div data-modes="C">
+    <h3>The TRS-80</h3>
+    <p>
+      The page opens in 3D: the TRS-80 itself, the session on its
+      monitor's screen. <b>Closeup</b> faces the screen, to read it
+      while you type; <b>Half</b> shows the keyboard too, and
+      <b>Full</b> the whole machine; + and − zoom, and a drag turns
+      it. <b>2D</b> shows the monitor alone, and <b>3D</b> the machine
+      again. Both are remembered.
     </p>
   </div>
   <div data-modes="A">

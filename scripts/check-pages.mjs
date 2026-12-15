@@ -845,6 +845,38 @@ self.onmessage = async (event) => { self.onmessage = null; await init(); start(e
   await page.context().close();
 }
 
+// (C) '80 opens in 3D: the owner's TRS-80, with Closeup, Half and Full
+// over it, its CRT the session's screen, drawn again when a line is
+// entered; 2D brings back the monitor, its glass holding the screen.
+async function trs80(page) {
+  await page.waitForFunction(() => document.getElementById('model')?.screen
+    || /could not/.test(document.getElementById('model')?.textContent ?? ''), null, { timeout: 30000 })
+    .catch(() => {});
+  const glass = () => page.evaluate(() => {
+    const c = document.getElementById('model').screen;
+    if (!c) return null;
+    const px = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+    let lit = 0;
+    let sum = 0;
+    for (let k = 0; k < px.length; k += 4) {
+      if (px[k + 1] > 120) { lit++; sum = (sum * 31 + k) % 1000000007; }
+    }
+    return { lit, sum, views: [...document.querySelectorAll('#model .zoom button')].map((b) => b.textContent),
+      three: document.body.classList.contains('model3d') };
+  });
+  const first = await glass();
+  await page.keyboard.type('2-3');
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(800);
+  const then = await glass();
+  check('(C) opens in 3D, the TRS-80 with Closeup, Half and Full, its screen drawn again after a line',
+    first !== null && first.three && ['Closeup', 'Half', 'Full', '+', '−'].every((v) => first.views.includes(v))
+      && then.lit > first.lit && then.sum !== first.sum, JSON.stringify({ first, then }));
+  await page.click('nav.bar >> text=/^2D$/');
+  check('(C) 2D brings back the monitor', await page.evaluate(() => document.getElementById('model').hidden
+    && !document.body.classList.contains('model3d')), 'still in 3D');
+}
+
 // 9e''. (B) '75's 5100: the page opens with the session in the CRT,
 //       zoomed so the glass and a little bezel fill the room; a line
 //       typed there is answered there; Whole machine shows it all, and
@@ -878,6 +910,7 @@ self.onmessage = async (event) => { self.onmessage = null; await init(); start(e
   for (const mode of ['A', 'C']) {
     const other = await visitIn(mode);
     check(`(${mode}) has no 5100 switch`, !(await other.$('#show-crt')), 'a switch');
+    if (mode === 'C') await trs80(other);
     if (mode === 'C') {
       const seen = await other.evaluate(() => {
         const glass = document.querySelector('.monitor .glass');

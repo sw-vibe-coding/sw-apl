@@ -327,6 +327,18 @@ The owner's own projects, MIT, each © Michael A Wright:
   `images/redistributed/three/`.
   <https://github.com/softwarewrighter/console-3D>
 
+## The TRS-80 in (C)'s 3D view
+
+- **console-3D**, softwarewrighter, the owner's, MIT, © Michael A
+  Wright: the TRS-80 Model I with its video monitor, expansion
+  interface and disk drive, `pages/machines/trs80.glb`, with ambient
+  occlusion baked in, as console-3D publishes it at commit 3911d0f
+  (its `docs/live/trs80/trs80.glb`). Its proportions are taken from
+  photographs and the museum dimensions console-3D's report names.
+  (C) lays the session over the CRT's face. three.js draws it, as for
+  the 2741.
+  <https://github.com/softwarewrighter/console-3D>
+
 ## The 3279 in (E)'s 3D view
 
 - **console-3D**, softwarewrighter, the owner's, MIT, © Michael A

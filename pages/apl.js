@@ -201,10 +201,8 @@ function chosen() {
   return "B";
 }
 const MODE = chosen();
-if (MODE === "C") {
-  document.body.classList.add("trs80");
-  room(paper);
-}
+if (MODE === "C") document.body.classList.add("trs80");
+const monitor = MODE === "C" ? room(paper) : null;
 // (B) can show its session on the 5100 itself.
 if (MODE === "B") crt(paper, line);
 // (D) shows its session on the PC's green screen, beside its color one.
@@ -220,6 +218,8 @@ const bar = document.querySelector("nav.bar");
 document.getElementById("session").addEventListener("mousedown", (e) => {
   if (e.target.closest("nav.bar button, #model button")) e.preventDefault();
 });
+// (C) shows the TRS-80's monitor, or the whole machine in 3D.
+if (monitor) (await import(stamped("./views80.js"))).views(bar, monitor, paper);
 const printing = MODE === "A"
   ? selectric(bar, ink, await overstrikes(), views(bar, paper, line, greenbar(paper, line)))
   : null;
