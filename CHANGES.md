@@ -12,8 +12,15 @@ counts, deferred follow-ups), see
 narratives, see [`docs/saga.md`](docs/saga.md).
 
 
+## 2026-12-15
+
+- saga: complete 063-c80-3d
+- saga: reorder c80-3d ahead of b75-3d
+- pages: (C) '80 in 3D, the session on the TRS-80's screen (step 063)
+
 ## 2026-12-14
 
+- docs(changes): refresh CHANGES.md to HEAD
 - saga: complete 062-machines-ao
 - pages: baked-AO machines and one set of presets (step 062)
 - saga: insert b75-3d, c80-3d, d83-3d, e95-complex
