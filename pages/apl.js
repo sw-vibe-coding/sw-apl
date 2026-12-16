@@ -218,15 +218,18 @@ const bar = document.querySelector("nav.bar");
 document.getElementById("session").addEventListener("mousedown", (e) => {
   if (e.target.closest("nav.bar button, #model button")) e.preventDefault();
 });
-// (B) and (C) show their machine's screen in a picture of it, or the
-// whole machine in 3D.
+// (B), (C) and (D) show their machine's screens in a picture of it, or
+// the whole machine in 3D.
 const MACHINES = {
   B: { model: "model75", screen: "screen75", from: [paper, line], key: "apl-5100-view",
     two: "The 5100's screen, in 2D", three: "The 5100, in 3D" },
+  D: { model: "model83", screen: "screen83", from: [paper, line, document.querySelector("#desk canvas.color")],
+    key: "apl-pc-view", two: "The desk, in 2D", three: "The PC, in 3D" },
   C: { model: "model80", screen: "screen80", from: [paper], key: "apl-trs80-view",
     two: "The monitor alone", three: "The TRS-80, in 3D" },
 };
-if (front ?? monitor) (await import(stamped("./switch3d.js"))).views(bar, front ?? monitor, MACHINES[MODE]);
+const pictured = front ?? monitor ?? (picture && document.getElementById("desk"));
+if (pictured) (await import(stamped("./switch3d.js"))).views(bar, pictured, MACHINES[MODE]);
 const printing = MODE === "A"
   ? selectric(bar, ink, await overstrikes(), views(bar, paper, line, greenbar(paper, line)))
   : null;

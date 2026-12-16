@@ -5,8 +5,8 @@
 // it is mapped onto them in perspective, so the text and the frame lie
 // on the glass the way the render's own did. The view zooms to the
 // live monitor: Alt-F1 the monochrome, Alt-F4 or Alt-F8 the color, as
-// the PC switched; Desk shows it all. Or, flat (2D), the two screens
-// stand side by side, square on, each in a bezel.
+// the PC switched; Desk shows it all. Or, Flat, the two screens stand
+// side by side, square on, each in a bezel; Render goes back.
 
 // The render's size, and each glass's corners in its pixels: top left,
 // top right, bottom right, bottom left.
@@ -54,7 +54,7 @@ export function desk(paper, line) {
   const show = (name) => {
     view.dataset.view = name;
     keep(name);
-    flat.textContent = view.hasAttribute("data-flat") ? "3D" : "2D";
+    flat.textContent = view.hasAttribute("data-flat") ? "Render" : "Flat";
     if (view.hasAttribute("data-flat")) side(view, machine, [mono, frame], bezels);
     else fit(view, machine, mono, frame);
   };
@@ -73,6 +73,8 @@ export function desk(paper, line) {
   show(kept(KEPT, "mono"));
   return (picture) => {
     const color = paint(frame, JSON.parse(picture));
+    // Marked, so the 3D view, which watches it, draws it again.
+    frame.dataset.painted = String(Number(frame.dataset.painted ?? 0) + 1);
     if (view.hasAttribute("data-flat")) return;
     if (color && view.dataset.view === "mono") {
       drawn = true;
@@ -93,7 +95,7 @@ function part(tag, name) {
 function button(name, go) {
   const b = part("button", name);
   b.type = "button";
-  b.textContent = { mono: "Mono", color: "Color", desk: "Desk", flat: "2D" }[name];
+  b.textContent = { mono: "Mono", color: "Color", desk: "Desk", flat: "Flat" }[name];
   b.addEventListener("click", go);
   return b;
 }

@@ -935,9 +935,11 @@ async function machine3d(page, mode, name) {
 
 // 9e'''. (D) '83's desk: the session on the green monochrome glass, a
 //        320 by 200 canvas on the color one, the view following Mono,
-//        Color and Alt-F4; the timeline's D'83 callout leads here.
+//        Color and Alt-F4; the timeline's D'83 callout leads here. It
+//        opens in 3D, the PC's monitors showing both.
 {
   const page = await visitIn('D');
+  await machine3d(page, 'D', 'PC');
   const seen = await page.evaluate(() => ({
     inside: document.querySelector('#desk .mono').contains(document.getElementById('paper')),
     canvas: [document.querySelector('#desk canvas.color')?.width, document.querySelector('#desk canvas.color')?.height],
@@ -949,6 +951,14 @@ async function machine3d(page, mode, name) {
   await page.keyboard.press('Alt+F4');
   const view = await page.evaluate(() => document.getElementById('desk').dataset.view);
   check('(D) Alt-F4 zooms to the color screen', view === 'color', view);
+  // Back in 3D, a picture AP205 draws is on the color monitor.
+  await page.click('#view3d');
+  await send(page, ')LOAD 1 GRAPHICS');
+  await send(page, 'WAVE');
+  const painted = await page.waitForFunction(() => Number(document.getElementById('model').dataset.painted) > 0,
+    null, { timeout: 20000 }).then(() => true, () => false);
+  check('(D) in 3D, a picture is drawn on the color monitor', painted,
+    await page.evaluate(() => JSON.stringify(document.getElementById('model').dataset)));
   await page.context().close();
 }
 

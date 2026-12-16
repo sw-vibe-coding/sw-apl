@@ -351,6 +351,19 @@ The owner's own projects, MIT, each © Michael A Wright:
   the 2741.
   <https://github.com/softwarewrighter/console-3D>
 
+## The PC in (D)'s 3D view
+
+- **console-3D**, softwarewrighter, the owner's, MIT, © Michael A
+  Wright: the IBM PC with a monochrome and a color monitor,
+  `pages/machines/pcdual.glb`, with ambient occlusion baked in, as
+  console-3D publishes it at commit 3911d0f (its
+  `docs/live/pcdual/pcdual.glb`). Its chassis follows the 5150's
+  nominal dimensions; the monitors and the keyboard are taken from
+  photographs, as console-3D's report says. (D) lays the session over
+  the left monitor's phosphor and the color display's frame over the
+  right's. three.js draws it, as for the 2741.
+  <https://github.com/softwarewrighter/console-3D>
+
 ## The 3279 in (E)'s 3D view
 
 - **console-3D**, softwarewrighter, the owner's, MIT, © Michael A

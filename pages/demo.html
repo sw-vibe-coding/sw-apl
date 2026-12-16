@@ -209,9 +209,10 @@
   body.model3d #paper { position: absolute; left: -10000px; width: 80ch; height: 50vh; }
   /* (C) in 3D (switch3d.js): the monitor's room out of sight, its
      screen still holding the session the 3D screen is drawn from. */
-  /* (B) in 3D (switch3d.js): the 5100's picture, its switch and the
-     line out of sight, the session still in them. */
-  body.model3d #crt, body.model3d:has(#crt) #line {
+  /* (B) and (D) in 3D (switch3d.js): the 5100's picture, its switch
+     and the line, or the PC's desk, out of sight, the session still in
+     them. */
+  body.model3d #crt, body.model3d #desk, body.model3d:has(#crt) #line {
     position: absolute; left: -10000px; width: 60vw; height: 50vh; flex: none;
   }
   body.model3d #show-crt { display: none; }
@@ -774,11 +775,20 @@
     <p>
       The session is on the green monochrome screen, as on a PC with
       an APL character set in its monochrome adapter; the color screen
-      beside it is the PC's color graphics display. <b>Mono</b> and
-      <b>Color</b> zoom to each, as Alt-F1 and Alt-F4 (or Alt-F8) do,
-      the keys the PC switched displays with; <b>Desk</b> shows them
-      both. The color screen is dark: what draws on it is not
-      implemented.
+      beside it is the PC's color graphics display, which AP205 draws
+      on (library 1's GRAPHICS shows how).
+    </p>
+    <p>
+      The page opens in 3D: the PC itself, both screens on its
+      monitors. <b>Closeup</b> faces the monochrome screen, to read it
+      while you type; <b>Half</b> shows both screens and the keyboard,
+      and <b>Full</b> the whole machine; + and − zoom, and a drag
+      turns it. <b>2D</b> shows the desk in a picture: <b>Mono</b> and
+      <b>Color</b> zoom to each screen, as Alt-F1 and Alt-F4 (or
+      Alt-F8) do, the keys the PC switched displays with; <b>Desk</b>
+      shows them both, and <b>Flat</b> stands the two screens side by
+      side, <b>Render</b> going back. <b>3D</b> brings the machine
+      back. Each choice is remembered.
     </p>
   </div>
   <div data-modes="B">
