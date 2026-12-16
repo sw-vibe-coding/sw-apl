@@ -310,7 +310,7 @@ the tables above pin; these rows are the run around it.
 | `⎕` and `⍞` read the next card | done | batch tests, sample 99-program-74 |
 | No system commands and no saved workspaces | done | batch tests, sample 99-errors-74 |
 | Each card drawn with the holes an 029 punches, from its card code | done | code tests, web tests |
-| The page, `demo.html?mode=U`: a demo deck a card at a time, in 2D or in the 029 in 3D (Closeup, Half and Full, closer and farther, remembered; its baked ambient occlusion kept); submitted, the printout on green-bar paper | done | web tests |
+| The page, `demo.html?mode=U`: a demo deck a card at a time, in the 029 in 3D, where it opens, or in 2D, the choice remembered (Closeup, Half and Full, closer and farther, remembered; its baked ambient occlusion kept); submitted, the printout on green-bar paper | done | web tests |
 | The keypunch: the 029's keyboard and the computer's punch the card; REL, FEED, DUP, SKIP; cards fed in, taken out, the deck restored and kept; the `$` spellings listed; the printout beside the deck, a card or an error's card and column chosen on it to repunch | done | check-punch, check-pages, web tests |
 | The demo decks: domino, a program, typos, life, a sine plot, primes, statistics, sorting, each running to its end | done | web tests, samples 99-*-74 |
 | A deck from nothing: New deck with its control cards; buttons for `@RUN`, `@APL,I`, `@FIN`; idioms punched a card at a time; a `$` spelling chosen, punched | done | check-punch, check-pages |
@@ -345,7 +345,7 @@ primitives serve its simple arrays unchanged.
 | `sw-apl2 --tui`: the session full screen, 32 rows of 80, the input line at the bottom in the 3279's colors; Alt with a key for the APL characters; the history on the arrow keys | done | screen tests |
 | Keys: Alt, and Alt with Shift, with a key for every character APL2 reads; the same layout at the terminal and on the page, which shows it as a table (`glyph-entry.md`) | done | layout tests, check-pages |
 | The live page, `apl2.html`: the 3279's screen, 31 lines and the input line at the six-space indent; Alt with a key or the palette for the APL characters; the history on the arrow keys; Try examples | done | check-pages |
-| The 3279 in 3D on the page: the owner's model, the session and AP 126's graphics drawn on its screen, typing as in 2D; Closeup, Half and Full views, closer and farther, remembered; ambient occlusion baked into the model | done | check-pages |
+| The 3279 in 3D on the page, where it opens, 2D remembered when chosen: the owner's model, the session and AP 126's graphics drawn on its screen, typing as in 2D; Closeup, Half and Full views, closer and farther, remembered; ambient occlusion baked into the model | done | check-pages |
 | Shared variables with auxiliary processor 126: `⎕SVO`, `⎕SVR`, `⎕SVC`; up to seven pairs; requests and the return code vector; the commands ¯1 to ¯10; the GDDM calls of the graphics field, drawn on the page, a key, a click or a Try example returning to the session | done | ap126 tests, gddm tests, shared tests, sample 99-ap126-95, check-pages |
 | Defined functions: the header's result, arguments and locals; every function ambivalent; local names with dynamic scope; labels; branching; a niladic function; the result | done | defined tests, call tests, sample 99-defined-95 |
 | The line editor: `∇` with a header or a name, the `[n]` prompt, lines replaced and inserted by number, `[⎕]` displays, `[∆]`, `[→]`, the closing `∇` | done | editor tests, defined tests, sample 99-defined-95, check-pages |

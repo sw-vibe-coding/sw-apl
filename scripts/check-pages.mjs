@@ -1482,6 +1482,11 @@ async function machine3d(page, mode, name) {
     cards: document.getElementById('cards').children.length,
     drawn: document.getElementById('card').height > 0,
   }));
+  check('the deck page opens in 3D, the 029 drawn',
+    await page.waitForFunction(() => document.body.classList.contains('model3d')
+      && document.querySelector('#model canvas'), null, { timeout: 30000 }).then(() => true, () => false),
+    'not in 3D');
+  await page.click('#view');
   check('mode U is the deck page, its first deck on its first card',
     card.at === 'deck.html' && card.where === `Card 1 of ${card.cards}` && card.decks >= 9 && card.drawn,
     JSON.stringify(card));
@@ -1627,6 +1632,11 @@ async function machine3d(page, mode, name) {
   await page.waitForSelector('#glyphs button', { timeout: 20000 }).catch(() => {});
   check('the APL2 page starts without a script error', thrown.length === 0, thrown.join(' | '));
   check('mode E is the APL2 page', page.url().endsWith('apl2.html'), page.url());
+  check('the APL2 page opens in 3D, the 3279 drawn',
+    await page.waitForFunction(() => document.body.classList.contains('model3d')
+      && document.getElementById('model').screen, null, { timeout: 30000 }).then(() => true, () => false),
+    'not in 3D');
+  await page.click('#view');
   const screen = () => page.evaluate(() => document.getElementById('lines').textContent);
   const enter = async (text) => {
     const before = (await screen()).length;

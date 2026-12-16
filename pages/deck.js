@@ -239,7 +239,8 @@ function views() {
     draw();
   };
   button.addEventListener("click", () => set(!document.body.classList.contains("model3d")));
-  set(store.get(VIEW) === "3d");
+  // 3D unless 2D was chosen last time, as every demo opens.
+  set(store.get(VIEW) !== "2d");
 }
 
 // The controls: the deck picker, the buttons, the keys, sound.
