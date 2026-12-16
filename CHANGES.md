@@ -14,6 +14,8 @@ narratives, see [`docs/saga.md`](docs/saga.md).
 
 ## 2026-12-15
 
+- pages: (B) '75 in 3D, the session on the 5100's screen (step 064)
+- docs(changes): refresh CHANGES.md to HEAD
 - saga: complete 064-b75-3d
 - saga: insert opens-3d after b75-3d
 - docs(changes): refresh CHANGES.md to HEAD
