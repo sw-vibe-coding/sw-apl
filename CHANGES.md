@@ -14,6 +14,9 @@ narratives, see [`docs/saga.md`](docs/saga.md).
 
 ## 2026-12-15
 
+- saga: complete 064-b75-3d
+- saga: insert opens-3d after b75-3d
+- docs(changes): refresh CHANGES.md to HEAD
 - saga: complete 063-c80-3d
 - saga: reorder c80-3d ahead of b75-3d
 - pages: (C) '80 in 3D, the session on the TRS-80's screen (step 063)
