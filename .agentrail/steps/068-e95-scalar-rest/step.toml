@@ -1,0 +1,8 @@
+number = 68
+slug = "e95-scalar-rest"
+status = "pending"
+description = "Per docs/mode-e.md, split from e95-complex: floor, ceiling, residue, and the ..."
+role = "production"
+context_files = []
+created_at = "2026-12-16T13:49:33"
+commits = []

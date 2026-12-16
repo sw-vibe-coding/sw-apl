@@ -1,0 +1,1 @@
+Per docs/mode-e.md, split from e95-complex: floor, ceiling, residue, and the greatest common divisor and least common multiple on complex numbers, as the LR figures give them; and the rest of LR chapter 5 not covered by earlier steps, surveyed against the LR first; samples in E. TDD.

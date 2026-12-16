@@ -1,0 +1,1 @@
+E complex numbers: J D R constants, J display with PP and column alignment, arithmetic, power and log with principal roots, circle functions -12 to 12 per LR fig 18, tolerant equal and match, order DOMAIN; fast paths fall back; e95-scalar-rest split for complex floor ceiling residue gcd lcm and the rest of LR ch 5
