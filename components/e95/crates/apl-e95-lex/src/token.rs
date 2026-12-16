@@ -1,6 +1,6 @@
 //! Tokens.
 
-use apl_e95_value::Number;
+use apl_e95_value::{Complex, Number};
 
 /// The primitive functions' glyphs.
 pub const FUNCTIONS: &str = "+-×÷⌈⌊|*⍟○!~?∧∨⍲⍱<≤=≥>≠⍴⍳,↑↓⌽⊖⍉∊⍋⍒⊥⊤⌹⍎⍕⊂⊃≡⍷⌷";
@@ -12,6 +12,8 @@ pub const OPERATORS: &str = "/\\⌿⍀¨.∘";
 #[derive(Debug, Clone, PartialEq)]
 pub enum Kind {
     Num(Number),
+    /// A nonreal constant, written with `J`, `D` or `R`.
+    Cplx(Complex),
     /// A quoted literal, its doubled quotes made single.
     Str(Vec<char>),
     Name(String),

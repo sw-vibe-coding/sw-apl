@@ -19,20 +19,17 @@ use apl_e95_value::{AplError, AplResult, Array, ErrorKind, Item};
 pub fn cell(token: &Tok, top: Option<&Cell>, st: &mut State) -> AplResult<Option<Cell>> {
     let at = token.at;
     let target = matches!(top, Some(Cell::Asgn(_)));
-    let value = |v: Option<Array>| {
-        v.map(|a| Cell::noun(a, at))
-            .ok_or_else(|| AplError::new(ErrorKind::Value).at(at))
-    };
+    let function = |n: &str| QUADS.contains(&n) || FNQUADS.contains(&n);
+    let unset = || AplError::new(ErrorKind::Value).at(at);
     let cell = match &token.kind {
         Kind::Num(n) => Cell::noun(Array::number(*n), at),
+        Kind::Cplx(z) => Cell::noun(Array::scalar(Item::Cplx(*z)), at),
         Kind::Str(text) => Cell::noun(literal(text), at),
         Kind::Name(name) if target => Cell::Target(name.clone(), at),
         Kind::Name(name) => return named(name, at, st),
         Kind::Quad(name) if target => Cell::Target(format!("⎕{name}"), at),
-        Kind::Quad(name) if QUADS.contains(&name.as_str()) || FNQUADS.contains(&name.as_str()) => {
-            Cell::Fun(Func::Sys(name.clone()), at)
-        }
-        Kind::Quad(name) if !name.is_empty() => value(st.sys(name))?,
+        Kind::Quad(name) if function(name) => Cell::Fun(Func::Sys(name.clone()), at),
+        Kind::Quad(name) if !name.is_empty() => Cell::noun(st.sys(name).ok_or_else(unset)?, at),
         Kind::Glyph(c) => glyph(*c, at),
         Kind::LParen => Cell::LParen(at),
         Kind::RParen => Cell::RParen(at),

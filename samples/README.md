@@ -271,6 +271,12 @@ and structural functions on the left of the arrow, a whole item
 replaced by pick, a selection inside a picked item, enlist selecting
 every simple scalar; and enlist and index as functions.
 
+`99-complex-95.apl` shows (E) '95's complex numbers: constants in J,
+D and R notation shown in J; conjugate, magnitude, direction and the
+four arithmetic functions; roots and logarithms of negative numbers;
+the complex number circle functions and their inverses; equal on
+both parts and order refused; and a matrix with its Js aligned.
+
 `99-defined-operators-95.apl` shows (E) '95's defined operators: a
 monadic one taking a defined, a primitive and a derived function; an
 ambivalent dyadic one; one with an array operand; their derived

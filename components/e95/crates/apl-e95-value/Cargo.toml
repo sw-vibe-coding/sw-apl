@@ -8,6 +8,7 @@ authors.workspace = true
 repository.workspace = true
 
 [dependencies]
+apl-e95-complex = { path = "../apl-e95-complex" }
 apl-value = { path = "../../../value/crates/apl-value" }
 
 [lints]

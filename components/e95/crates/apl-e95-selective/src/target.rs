@@ -72,7 +72,12 @@ fn argument(toks: &[Tok], f: usize, st: &State) -> usize {
 /// Whether `t` ends an array.
 fn noun(t: &Tok, st: &State) -> bool {
     match &t.kind {
-        Kind::Num(_) | Kind::Str(_) | Kind::RParen | Kind::RBrack | Kind::Quad(_) => true,
+        Kind::Num(_)
+        | Kind::Cplx(_)
+        | Kind::Str(_)
+        | Kind::RParen
+        | Kind::RBrack
+        | Kind::Quad(_) => true,
         Kind::Name(n) => st.vars.contains_key(n),
         _ => false,
     }

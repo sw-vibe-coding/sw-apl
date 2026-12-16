@@ -34,6 +34,10 @@ pub fn matches(a: &Array, b: &Array, ct: f64) -> bool {
 fn same(x: &Item, y: &Item, ct: f64) -> bool {
     match (x, y) {
         (Item::Num(m), Item::Num(n)) => m.tolerant_eq(*n, ct),
+        (Item::Cplx(_), _) | (_, Item::Cplx(_)) => match (x.complex(), y.complex()) {
+            (Some(m), Some(n)) => m.near(n, ct),
+            _ => false,
+        },
         (Item::Char(c), Item::Char(d)) => c == d,
         (Item::Nest(a), Item::Nest(b)) => matches(a, b, ct),
         _ => false,

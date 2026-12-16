@@ -1,0 +1,14 @@
+[package]
+name = "apl-e95-circle"
+description = "sw-apl2 (E) '95: the circle functions ¯12 to 12 on complex numbers"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+apl-e95-complex = { path = "../apl-e95-complex" }
+
+[lints]
+workspace = true

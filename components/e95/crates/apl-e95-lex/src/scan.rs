@@ -1,6 +1,6 @@
 //! The scan: a token at a time, left to right.
 
-use apl_e95_value::{AplError, AplResult, ErrorKind};
+use apl_e95_value::{AplError, AplResult, Complex, ErrorKind, Number};
 
 use crate::token::{Kind, Tok, first, single};
 use crate::words::{name, number, quoted, starts};
@@ -30,7 +30,7 @@ pub fn lex(line: &str) -> AplResult<Vec<Tok>> {
 fn token(s: &[char], i: usize) -> Option<(Kind, usize)> {
     let c = s[i];
     if starts(s, i) {
-        return number(s, i).map(|(n, end)| (Kind::Num(n), end));
+        return constant(s, i);
     }
     if first(c) {
         let (word, end) = name(s, i);
@@ -48,4 +48,31 @@ fn token(s: &[char], i: usize) -> Option<(Kind, usize)> {
         }
         _ => single(c).map(|k| (k, i + 1)),
     }
+}
+
+/// A numeric constant at `i`: a real number, or two joined by `J`, `D`
+/// or `R` -- the real and imaginary parts, or the magnitude and the
+/// angle in degrees or in radians. One whose imaginary part is 0 is
+/// real.
+fn constant(s: &[char], i: usize) -> Option<(Kind, usize)> {
+    let (a, end) = number(s, i)?;
+    let Some(&mark @ ('J' | 'D' | 'R')) = s.get(end) else {
+        return Some((Kind::Num(a), end));
+    };
+    if end + 1 >= s.len() || !starts(s, end + 1) {
+        return None;
+    }
+    let (right, end) = number(s, end + 1)?;
+    let (left, right) = (a.as_f64(), right.as_f64());
+    let value = match mark {
+        'J' => Complex::new(left, right),
+        'D' => Complex::degrees(left, right),
+        _ => Complex::polar(left, right),
+    };
+    let kind = if value.im == 0.0 {
+        Kind::Num(Number::from_f64(value.re))
+    } else {
+        Kind::Cplx(value)
+    };
+    Some((kind, end))
 }

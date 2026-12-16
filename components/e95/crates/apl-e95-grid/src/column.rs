@@ -5,6 +5,9 @@
 /// right-justified; otherwise everything is left-justified.
 #[must_use]
 pub fn align(cells: &[(String, bool)]) -> Vec<String> {
+    if cells.iter().any(|(t, n)| *n && t.contains('J')) {
+        return crate::jcol::complex(cells);
+    }
     if cells.iter().any(|(_, n)| *n) {
         return numeric(cells);
     }
@@ -14,7 +17,7 @@ pub fn align(cells: &[(String, bool)]) -> Vec<String> {
 
 /// A column with a number in it: whole parts right-justified,
 /// fractions left-justified after them, so the points line up.
-fn numeric(cells: &[(String, bool)]) -> Vec<String> {
+pub(crate) fn numeric(cells: &[(String, bool)]) -> Vec<String> {
     let split = |(t, n): &(String, bool)| match t.find('.') {
         Some(k) if *n => (t[..k].to_string(), t[k..].to_string()),
         _ => (t.clone(), String::new()),

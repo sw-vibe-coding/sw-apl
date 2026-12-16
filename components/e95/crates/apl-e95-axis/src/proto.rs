@@ -8,7 +8,7 @@ use apl_e95_value::{AplResult, Array, Item, Number};
 #[must_use]
 pub fn fill(item: &Item) -> Item {
     match item {
-        Item::Num(_) => Item::Num(Number::Int(0)),
+        Item::Num(_) | Item::Cplx(_) => Item::Num(Number::Int(0)),
         Item::Char(_) => Item::Char(' '),
         Item::Nest(a) => Item::Nest(Box::new(Array {
             shape: a.shape.clone(),

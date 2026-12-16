@@ -4,7 +4,10 @@
 # is reached from sw-apl.
 [workspace]
 members = [
+    "crates/apl-e95-complex",
+    "crates/apl-e95-circle",
     "crates/apl-e95-value",
+    "crates/apl-e95-cscalar",
     "crates/apl-e95-lex",
     "crates/apl-e95-grid",
     "crates/apl-e95-display",

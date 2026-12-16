@@ -6,7 +6,9 @@ use apl_e95_state::State;
 use apl_e95_value::{AplError, AplResult, Array, ErrorKind, Item, Number, flat};
 use apl_prims_scalar::{DYADIC, MONADIC};
 
-use crate::element::{one, two};
+use apl_e95_cscalar::LEAVES;
+
+use crate::element::{one, two, whole};
 
 /// `g r`, or `g[x] r`, if (E) does it, else `None` for the shared
 /// primitives.
@@ -25,10 +27,11 @@ pub fn monad(g: char, x: Option<&Array>, r: &Array, st: &mut State) -> Option<Ap
         '≡' => Ok(Array::number(
             i64::try_from(depth(r)).map_or(Number::Float(f64::MAX), Number::Int),
         )),
-        _ if flat(r).is_some() => return None,
+        _ if flat(r).is_some() && !LEAVES.contains(g) => return None,
         '⍴' => Ok(shape(r)),
         ',' => Ok(ravel(r)),
-        _ if MONADIC.contains(g) => apl_e95_nest::monadic(r, &mut |x| one(g, x, st)),
+        _ if MONADIC.contains(g) => whole(g, None, r, st)
+            .unwrap_or_else(|| apl_e95_nest::monadic(r, &mut |x| one(g, x, st))),
         _ => Err(AplError::new(ErrorKind::Domain)),
     })
 }
@@ -51,9 +54,10 @@ pub fn dyad(
     }
     Some(match g {
         '≡' => Ok(Array::number(Number::Int(i64::from(matches(l, r, st.ct))))),
-        _ if flat(l).is_some() && flat(r).is_some() => return None,
+        _ if flat(l).is_some() && flat(r).is_some() && !LEAVES.contains(g) => return None,
         '⍴' => reshape(l, r),
-        _ if DYADIC.contains(g) => apl_e95_nest::dyadic(l, r, &mut |x, y| two(g, x, y, st)),
+        _ if DYADIC.contains(g) => whole(g, Some(l), r, st)
+            .unwrap_or_else(|| apl_e95_nest::dyadic(l, r, &mut |x, y| two(g, x, y, st))),
         _ => Err(AplError::new(ErrorKind::Domain)),
     })
 }

@@ -4,6 +4,7 @@
 
 mod cell;
 mod column;
+mod jcol;
 
 pub use cell::{cell, line};
 pub use column::{align, gaps, widest};

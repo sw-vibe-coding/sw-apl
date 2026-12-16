@@ -56,6 +56,9 @@ fn atom(item: &Item) -> String {
     match item {
         Item::Num(Number::Int(k)) => k.to_string().replace('-', "¯"),
         Item::Num(Number::Float(x)) => format!("{x:?}").replace('-', "¯").replace('e', "E"),
+        Item::Cplx(z) => format!("{:?}J{:?}", z.re, z.im)
+            .replace('-', "¯")
+            .replace('e', "E"),
         Item::Char(c) => format!(
             "'{}'",
             if *c == '\'' {

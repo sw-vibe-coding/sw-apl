@@ -1,5 +1,5 @@
 use apl_e95_lex::{Kind, lex};
-use apl_e95_value::Number;
+use apl_e95_value::{Complex, Number};
 
 fn kinds(line: &str) -> Vec<Kind> {
     lex(line)
@@ -53,4 +53,20 @@ fn literals_and_comments() {
 fn what_cannot_be_read_says_where() {
     assert_eq!(lex("1 'AB").expect_err("unclosed").caret, Some(2));
     assert_eq!(lex("1 $").expect_err("no such").caret, Some(2));
+}
+
+#[test]
+fn complex_constants_in_j_d_and_r() {
+    assert_eq!(kinds("3J¯4"), [Kind::Cplx(Complex::new(3.0, -4.0))]);
+    assert_eq!(kinds("2J0"), [Kind::Num(Number::Int(2))]);
+    assert_eq!(kinds("1D90"), [Kind::Cplx(Complex::new(0.0, 1.0))]);
+    assert_eq!(kinds("2D180"), [Kind::Num(Number::Int(-2))]);
+    assert_eq!(kinds("3R0"), [Kind::Num(Number::Int(3))]);
+    assert_eq!(kinds("1E2J1E1"), [Kind::Cplx(Complex::new(100.0, 10.0))]);
+}
+
+#[test]
+fn a_j_without_its_imaginary_part_is_malformed() {
+    assert!(lex("3J").is_err());
+    assert!(lex("3J+1").is_err());
 }

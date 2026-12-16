@@ -1,0 +1,13 @@
+[package]
+name = "apl-e95-complex"
+description = "sw-apl2 (E) '95: complex numbers, their arithmetic, powers and logarithms"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true

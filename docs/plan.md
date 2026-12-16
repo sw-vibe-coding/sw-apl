@@ -1873,7 +1873,7 @@ drawing on the page's 3279 graphics field); `e95-graphs` (GRAPHS:
 PLOT, VS, AND, TITLE, axis labels, CHART, PIECHART, USE, the
 viewport and window variables, VIEW, RESTORE, ERASE);
 `e95-structural`; `e95-operators`; `e95-defined-operators` (split
-from `e95-operators`, 2026-12-13); `e95-selective`; `e95-complex` (complex numbers, the circle functions and the rest of [LR] chapter 5, split from `e95-selective`, 2026-12-14); `e95-system`.
+from `e95-operators`, 2026-12-13); `e95-selective`; `e95-complex` (complex numbers, their arithmetic, powers and logarithms, and the circle functions, split from `e95-selective`, 2026-12-14); `e95-scalar-rest` (floor, ceiling, residue, GCD and LCM on complex numbers, and the rest of [LR] chapter 5, split from `e95-complex`, 2026-12-16); `e95-system`.
 
 ## Owner direction (2026-11-30): sw-apl2, a CLI of its own for (E)
 

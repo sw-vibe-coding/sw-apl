@@ -8,6 +8,7 @@ mod array;
 mod bridge;
 mod item;
 
+pub use apl_e95_complex::Complex;
 pub use apl_value::{AplError, AplResult, ErrorKind, Number};
 pub use array::Array;
 pub use bridge::{chars, flat, from_flat, numbers};

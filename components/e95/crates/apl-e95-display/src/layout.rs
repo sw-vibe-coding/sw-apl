@@ -37,7 +37,7 @@ fn columns(a: &Array, rows: usize, cols: usize, pp: usize) -> (Vec<Vec<String>>,
         .map(|j| align(&column(j).map(|i| cell(i, pp)).collect::<Vec<_>>()))
         .collect();
     let numeric = (0..cols)
-        .map(|j| column(j).any(|i| matches!(i, Item::Num(_))))
+        .map(|j| column(j).any(|i| matches!(i, Item::Num(_) | Item::Cplx(_))))
         .collect();
     (texts, numeric)
 }

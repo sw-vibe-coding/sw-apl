@@ -1,6 +1,9 @@
-//! Across to the shared primitives.
+//! Across to the shared primitives. A function that can leave the
+//! reals and finds a real argument outside its domain there goes the
+//! long way instead, to (E)'s complex functions.
 
-use apl_e95_value::{AplResult, Array, flat, from_flat};
+use apl_e95_cscalar::LEAVES;
+use apl_e95_value::{AplError, AplResult, Array, ErrorKind, flat, from_flat};
 use apl_prims_scalar::DYADIC;
 
 /// Whether `g` is a dyadic scalar primitive.
@@ -25,17 +28,14 @@ pub fn folded(
         Some(Some(x)) => Some(x),
         None => None,
     };
-    Some(
-        apl_prims::axis_index(x.as_ref(), first, r.shape.len(), io)
-            .and_then(|k| {
-                if scan {
-                    apl_prims::scan(g, &r, k, ct)
-                } else {
-                    apl_prims::reduce(g, &r, k, ct)
-                }
-            })
-            .map(from_flat),
-    )
+    let out = apl_prims::axis_index(x.as_ref(), first, r.shape.len(), io).and_then(|k| {
+        if scan {
+            apl_prims::scan(g, &r, k, ct)
+        } else {
+            apl_prims::reduce(g, &r, k, ct)
+        }
+    });
+    kept(out, &[g]).map(|z| z.map(from_flat))
 }
 
 /// `l∘.g r` (`f` the jot) or `l f.g r`, if the functions are scalar
@@ -51,5 +51,17 @@ pub fn product(f: char, g: char, l: &Array, r: &Array, ct: f64) -> Option<AplRes
     } else {
         apl_prims::inner(f, g, &l, &r, ct)
     };
-    Some(out.map(from_flat))
+    kept(out, &[f, g]).map(|z| z.map(from_flat))
+}
+
+/// `out`, unless it is a DOMAIN ERROR from one of `fns` that can leave
+/// the reals.
+fn kept<T>(out: AplResult<T>, fns: &[char]) -> Option<AplResult<T>> {
+    match out {
+        Err(AplError {
+            kind: ErrorKind::Domain,
+            ..
+        }) if fns.iter().any(|&g| LEAVES.contains(g)) => None,
+        out => Some(out),
+    }
 }

@@ -68,6 +68,6 @@ pub(crate) fn like(proto: &Item, id: &Item) -> Item {
             items: a.items.iter().map(|i| like(i, id)).collect(),
             proto: None,
         })),
-        Item::Num(_) | Item::Char(_) => id.clone(),
+        Item::Num(_) | Item::Cplx(_) | Item::Char(_) => id.clone(),
     }
 }

@@ -55,6 +55,9 @@ fn every_value_comes_back_the_same() {
         "''",
         "0 3⍴'ABC'",
         "0⍴⊂1 'A'",
+        "3J4",
+        "1 ¯2.5J0.125 3",
+        "*0J1",
     ] {
         let a = value(expr, &mut st);
         let again = literal(&a);

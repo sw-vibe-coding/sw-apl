@@ -103,13 +103,15 @@ outline and the examples the tests start from.
   - Numbers and characters may be mixed in one array.
   - A mixed array whose items are all simple scalars is still simple.
 - **Numbers:**
-  - Numbers may be complex, written with `J` (`3J4`) and always
-    displayed that way.
-  - [Intro] also gives two polar forms: magnitude `R` angle in radians
-    and magnitude `D` angle in degrees. Whether Version 2 keeps them
-    is checked against [LR] in the step that builds numbers.
+  - Numbers may be complex. [LR] chapter 2 gives three forms of a
+    constant: real and imaginary parts joined by `J` (`3J4`), and the
+    polar forms, magnitude `D` angle in degrees (`1D90`) and magnitude
+    `R` angle in radians. Either part may be scaled: `1.2E5J¯4E¯4`.
+    A constant whose imaginary part is 0, or whose angle is a whole
+    number of half turns, is real.
   - Monadic `+` is conjugate and monadic `×` is direction.
   - Odd roots of negative numbers are complex.
+  - See "Complex numbers" below for the functions on them.
 - **Depth** is 0 for a simple scalar and 1 for a simple non-scalar
   array. Each level of nesting adds one: a nested array's depth is one
   more than the greatest depth of its items.
@@ -211,9 +213,13 @@ Grouped by the step that builds them.
 - **`e95-selective`:**
   - selective specification and bracket assignment;
   - enlist `∊` and index `⌷`, with or without an axis.
-- **`e95-complex`**, split from `e95-selective`:
-  - complex numbers and the circle functions `¯12` to `12`;
-  - the rest of [LR] chapter 5 not covered by the steps above.
+- **`e95-complex`**, split from `e95-selective`: complex numbers,
+  their arithmetic, powers and logarithms, and the circle functions
+  `¯12` to `12`.
+- **`e95-scalar-rest`**, split from `e95-complex`: floor, ceiling,
+  residue, and the greatest common divisor and least common multiple
+  on complex numbers, as [LR]'s figures give them; and the rest of
+  [LR] chapter 5 not covered by the steps above.
 
 Each step reads its own pages of [LR] chapter 5 and writes the rules
 here as it goes.
@@ -283,6 +289,44 @@ without, find, and grade with a collating sequence.
     of lowercase over uppercase, spelling counts before case.
   - A character not in the sequence comes after all that are.
   - Equal rows keep their order, down as well as up.
+
+### Complex numbers
+
+From [LR] chapters 2 and 5.
+
+- **Held:** a number is complex when its imaginary part is not 0; a
+  result whose imaginary part is 0 is real again.
+- **Shown** in `J` notation, each part as a real number is shown at
+  `⎕PP`, however it was written. A part smaller than the other by
+  more than `⎕PP` orders of magnitude is not shown: `2J3E45` shows as
+  `0J3E45`, and `3E45J2` as `3E45`. In a matrix the `J`s align in a
+  column, the parts aligned on either side as real numbers are.
+- **The arithmetic:** add, subtract, multiply and divide; conjugate
+  `+`, negative `-`, direction `×` (`Z÷|Z`, 0 for 0), reciprocal `÷`
+  and magnitude `|`.
+- **Powers and logarithms:** `*` and `⍟`, monadic and dyadic. `L*R`
+  is `*R×⍟L` but for a whole `R`, which is repeated multiplication.
+  Where there are many roots the result is the one with the smallest
+  nonnegative angle, so `¯8*÷3` is `1J1.732050808`, not `¯2`, and
+  `¯16*÷2` is `0J4`. The logarithm of a negative number is complex:
+  `⍟¯1` is `0J3.141592654`. 0 to a power must have a nonnegative
+  real power.
+- **Circle functions** `L○R` for `L` from `¯12` to `12` ([LR] Figures
+  17 and 18): the circular, hyperbolic and Pythagorean functions and
+  their inverses, on complex `R` by the figure's formulas; `9○R` the
+  real part, `10○R` the magnitude, `11○R` the imaginary part, `12○R`
+  the phase; `¯9○R` is `R`, `¯10○R` the conjugate, `¯11○R` is
+  `0J1×R` and `¯12○R` is `*0J1×R`. `8○R` is `(¯1-R*2)*.5`, its sign
+  chosen for the first quadrant and adjusted elsewhere so the cuts
+  fall where [LR] places them; `¯8○R` is `-8○R`. A real argument a
+  real function cannot take -- `¯1○2`, `¯4○.5` -- gives the complex
+  result.
+- **Equal and not equal** compare both parts, within `⎕CT` of the
+  larger magnitude; so does match.
+- **Order** -- less, greater, the grades, maximum, minimum -- is for
+  real numbers alone: a nonreal argument is a DOMAIN ERROR.
+- **Not implemented:** floor, ceiling, residue, and the greatest
+  common divisor and least common multiple of a nonreal number.
 
 ### Operators
 
