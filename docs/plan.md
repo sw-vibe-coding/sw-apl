@@ -1902,6 +1902,17 @@ So `e85-mode` becomes the skeleton of that component (its session,
 the CLI's dispatch, clear-workspace defaults and the command set),
 and `e85-nested-values` builds its value model and display inside it.
 
+## Owner direction (2026-12-15): every demo starts in 3D
+
+The owner, finding (E)'s page opening on its screen with the 3D view
+behind a button: "yes, they should all start in 3D, consistently".
+(A) and (C) open in 3D, and (B) does with `b75-3d`; (U) and (E) open
+on their 2D card and screen.
+
+- **`opens-3d`**, inserted after `b75-3d`: (U)'s card and (E)'s
+  screen open in 3D as the others do, 2D remembered when chosen;
+  check-pages checks every demo's first view is 3D.
+
 ## Owner direction (2026-12-14, night): every machine in 3D, ambient occlusion baked
 
 console-3D baked ambient occlusion into the 2741 again (sharper), the

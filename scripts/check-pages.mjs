@@ -161,6 +161,12 @@ async function visit() {
   await page.goto(url, { waitUntil: 'load' });
   await page.waitForTimeout(3000); // the isolation worker installs and reloads
   await settle(page);
+  // The page itself, not the machine in 3D: (B), which a first visit
+  // opens in, starts on its 5100 model; its own checks are with (B)'s.
+  if (await page.evaluate(() => document.body.classList.contains('model3d'))) {
+    await page.click('#view3d');
+    await page.waitForTimeout(300);
+  }
   return page;
 }
 
@@ -845,10 +851,11 @@ self.onmessage = async (event) => { self.onmessage = null; await init(); start(e
   await page.context().close();
 }
 
-// (C) '80 opens in 3D: the owner's TRS-80, with Closeup, Half and Full
-// over it, its CRT the session's screen, drawn again when a line is
-// entered; 2D brings back the monitor, its glass holding the screen.
-async function trs80(page) {
+// (B) '75 and (C) '80 open in 3D: the owner's model of the machine,
+// with Closeup, Half and Full over it, its screen the session's, drawn
+// again when a line is entered; 2D brings back the picture, its glass
+// holding the screen.
+async function machine3d(page, mode, name) {
   await page.waitForFunction(() => document.getElementById('model')?.screen
     || /could not/.test(document.getElementById('model')?.textContent ?? ''), null, { timeout: 30000 })
     .catch(() => {});
@@ -869,11 +876,12 @@ async function trs80(page) {
   await page.keyboard.press('Enter');
   await page.waitForTimeout(800);
   const then = await glass();
-  check('(C) opens in 3D, the TRS-80 with Closeup, Half and Full, its screen drawn again after a line',
+  check(`(${mode}) opens in 3D, the ${name} with Closeup, Half and Full, its screen drawn again after a line`,
     first !== null && first.three && ['Closeup', 'Half', 'Full', '+', '−'].every((v) => first.views.includes(v))
       && then.lit > first.lit && then.sum !== first.sum, JSON.stringify({ first, then }));
   await page.click('nav.bar >> text=/^2D$/');
-  check('(C) 2D brings back the monitor', await page.evaluate(() => document.getElementById('model').hidden
+  await page.waitForTimeout(300);
+  check(`(${mode}) 2D brings back the picture`, await page.evaluate(() => document.getElementById('model').hidden
     && !document.body.classList.contains('model3d')), 'still in 3D');
 }
 
@@ -884,6 +892,7 @@ async function trs80(page) {
 //       switch; (C)'s screen is in its monitor.
 {
   const page = await visitIn('B');
+  await machine3d(page, 'B', '5100');
   const seen = () => page.evaluate(() => {
     const glass = document.querySelector('#crt .glass');
     const room = document.getElementById('crt').getBoundingClientRect();
@@ -910,7 +919,7 @@ async function trs80(page) {
   for (const mode of ['A', 'C']) {
     const other = await visitIn(mode);
     check(`(${mode}) has no 5100 switch`, !(await other.$('#show-crt')), 'a switch');
-    if (mode === 'C') await trs80(other);
+    if (mode === 'C') await machine3d(other, 'C', 'TRS-80');
     if (mode === 'C') {
       const seen = await other.evaluate(() => {
         const glass = document.querySelector('.monitor .glass');
@@ -1779,6 +1788,10 @@ const offlineContext = await fastContext();
 offline: {
   const context = offlineContext;
   const page = await context.newPage();
+  // The page itself: (B)'s 5100 in 3D loads three.js and the model at
+  // every reload, which a headless browser draws slowly enough to keep
+  // the new build's worker waiting.
+  await page.addInitScript(() => localStorage.setItem('apl-5100-view', '2d'));
   await page.goto(url, { waitUntil: 'load' });
   await page.waitForTimeout(3000);
   await settle(page);

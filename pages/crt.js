@@ -21,7 +21,7 @@ const KEPT = "apl-crt-view";
 const BEZEL = 18;
 
 // Build the view, hang its switch on the bar, and bring it back as
-// the last visit left it.
+// the last visit left it. What is returned is the view.
 export function crt(paper, line) {
   const view = part("div", "crt");
   view.id = "crt";
@@ -45,6 +45,7 @@ export function crt(paper, line) {
   zoom.addEventListener("click", () => set(view.classList.contains("zoomed") ? "on" : "zoom"));
   new ResizeObserver(() => fit(view, machine, glass)).observe(view);
   set(kept());
+  return view;
 }
 
 // One element, with a class and maybe words.

@@ -327,6 +327,18 @@ The owner's own projects, MIT, each © Michael A Wright:
   `images/redistributed/three/`.
   <https://github.com/softwarewrighter/console-3D>
 
+## The 5100 in (B)'s 3D view
+
+- **s5100-3D**, softwarewrighter, the owner's, MIT, © Michael A
+  Wright: the IBM 5100, `pages/machines/5100.glb`, with ambient
+  occlusion baked in and its screen named "5100 display screen", as
+  s5100-3D publishes it at commit 50ab29c (its
+  `docs/live/5100/ibm5100.glb`, built from its commit e77bd0a). Its
+  proportions are taken from photographs and the museum dimensions
+  s5100-3D's report names. (B) lays the session over the screen.
+  three.js draws it, as for the 2741.
+  <https://github.com/softwarewrighter/s5100-3D>
+
 ## The TRS-80 in (C)'s 3D view
 
 - **console-3D**, softwarewrighter, the owner's, MIT, © Michael A

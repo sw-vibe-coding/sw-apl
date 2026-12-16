@@ -204,7 +204,7 @@ const MODE = chosen();
 if (MODE === "C") document.body.classList.add("trs80");
 const monitor = MODE === "C" ? room(paper) : null;
 // (B) can show its session on the 5100 itself.
-if (MODE === "B") crt(paper, line);
+const front = MODE === "B" ? crt(paper, line) : null;
 // (D) shows its session on the PC's green screen, beside its color one.
 const picture = MODE === "D" ? desk(paper, line) : null;
 // (A) prints as the 2741 did, a character at a time, overstrikes
@@ -218,8 +218,15 @@ const bar = document.querySelector("nav.bar");
 document.getElementById("session").addEventListener("mousedown", (e) => {
   if (e.target.closest("nav.bar button, #model button")) e.preventDefault();
 });
-// (C) shows the TRS-80's monitor, or the whole machine in 3D.
-if (monitor) (await import(stamped("./views80.js"))).views(bar, monitor, paper);
+// (B) and (C) show their machine's screen in a picture of it, or the
+// whole machine in 3D.
+const MACHINES = {
+  B: { model: "model75", screen: "screen75", from: [paper, line], key: "apl-5100-view",
+    two: "The 5100's screen, in 2D", three: "The 5100, in 3D" },
+  C: { model: "model80", screen: "screen80", from: [paper], key: "apl-trs80-view",
+    two: "The monitor alone", three: "The TRS-80, in 3D" },
+};
+if (front ?? monitor) (await import(stamped("./switch3d.js"))).views(bar, front ?? monitor, MACHINES[MODE]);
 const printing = MODE === "A"
   ? selectric(bar, ink, await overstrikes(), views(bar, paper, line, greenbar(paper, line)))
   : null;
