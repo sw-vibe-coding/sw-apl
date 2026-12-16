@@ -1,0 +1,1 @@
+Per docs/plan.md owner direction 2026-12-15: every demo starts in 3D. U 74 card and E 95 screen open in 3D as A, B and C do, 2D remembered when chosen; check-pages checks each demo's first view is 3D; Help says so; checked in Chrome.
