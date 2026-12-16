@@ -1,0 +1,1 @@
+U 74 deck page and E 95 APL2 page open in 3D unless 2D was chosen last, as A, B and C do; help notes; check-pages checks both open in 3D with the model drawn; parity; checked in Chrome
