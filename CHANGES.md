@@ -12,8 +12,14 @@ counts, deferred follow-ups), see
 narratives, see [`docs/saga.md`](docs/saga.md).
 
 
+## 2026-12-16
+
+- saga: complete 067-e95-complex, insert e95-scalar-rest
+- e95: complex numbers and the circle functions ?12 to 12 (step 067)
+
 ## 2026-12-15
 
+- docs(changes): refresh CHANGES.md to HEAD
 - saga: complete 066-d83-3d
 - pages: (D) '83 in 3D, the session and AP205's frame on the PC's monitors (step 066)
 - docs(changes): refresh CHANGES.md to HEAD
