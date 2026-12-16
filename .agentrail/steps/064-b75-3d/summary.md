@@ -1,0 +1,1 @@
+B 75 opens in 3D: s5100-3D 5100 GLB at 50ab29c with baked AO, lit; session folded at 64 on the named screen; presets; stage3d and switch3d shared with C; switch3d precached, fixing an offline start regression from 063; checks and docs; checked in Chrome
