@@ -1,8 +1,9 @@
 number = 66
 slug = "d83-3d"
-status = "pending"
+status = "completed"
 description = "Per docs/plan.md owner direction 2026-12-14 night: D 83's still PC picture be..."
 role = "production"
 context_files = []
 created_at = "2026-12-14T14:06:59"
-commits = []
+completed_at = "2026-12-15T18:55:09"
+commits = ["7cf7bb6ca3a4cd565c583d05289958d12494dc6d"]

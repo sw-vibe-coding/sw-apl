@@ -1,0 +1,1 @@
+D 83 opens in 3D: console-3D pcdual GLB with baked AO, lit; session 80x25 on the left monitor, AP205 color frame on the right, redrawn per picture; presets; screentext shared by B and D; desk flat toggle renamed Flat and Render; help, citations, parity, check-pages; checked in Chrome. Every timeline demo now opens on a 3D model
