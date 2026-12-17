@@ -14,7 +14,7 @@ use crate::route::char_item;
 /// `g x` for a simple item.
 pub(crate) fn one(g: char, x: &Item, st: &mut State) -> AplResult<Item> {
     if matches!(x, Item::Cplx(_)) {
-        return monadic(g, x);
+        return monadic(g, x, st.ct);
     }
     let mut env = Env {
         io: st.io,
@@ -25,7 +25,7 @@ pub(crate) fn one(g: char, x: &Item, st: &mut State) -> AplResult<Item> {
     let z = apply_monadic(g, &x, None, &mut env);
     st.link = env.link;
     match z {
-        Err(e) if leaves(g, &e) => monadic(g, &Item::of(from_flat(x))),
+        Err(e) if leaves(g, &e) => monadic(g, &Item::of(from_flat(x)), st.ct),
         z => z.map(|z| Item::of(from_flat(z))),
     }
 }

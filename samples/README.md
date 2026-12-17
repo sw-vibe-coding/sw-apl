@@ -275,7 +275,9 @@ every simple scalar; and enlist and index as functions.
 D and R notation shown in J; conjugate, magnitude, direction and the
 four arithmetic functions; roots and logarithms of negative numbers;
 the complex number circle functions and their inverses; equal on
-both parts and order refused; and a matrix with its Js aligned.
+both parts and order refused; a matrix with its Js aligned; floor,
+ceiling and residue by LR's rectangles; factorial and binomial by the
+gamma function; and decode and encode with complex radices.
 
 `99-defined-operators-95.apl` shows (E) '95's defined operators: a
 monadic one taking a defined, a primitive and a derived function; an

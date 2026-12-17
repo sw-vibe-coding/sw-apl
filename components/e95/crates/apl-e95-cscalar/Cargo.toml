@@ -10,6 +10,7 @@ repository.workspace = true
 [dependencies]
 apl-e95-value = { path = "../apl-e95-value" }
 apl-e95-circle = { path = "../apl-e95-circle" }
+apl-e95-cround = { path = "../apl-e95-cround" }
 
 [lints]
 workspace = true

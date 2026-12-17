@@ -5,12 +5,13 @@ use apl_e95_value::{AplResult, Complex, Item, Number};
 use crate::{domain, item, number};
 
 /// `x g y` for numbers, real or not: add, subtract, multiply, divide,
-/// power, logarithm, the circle functions, and equal and not equal
-/// within comparison tolerance `ct`.
+/// power, logarithm, the circle functions, residue, binomial, and
+/// equal and not equal within comparison tolerance `ct`.
 ///
 /// # Errors
-/// DOMAIN ERROR for a function on real numbers alone, a division by
-/// 0 but of 0, 0 to a power that is not a nonnegative real, a
+/// DOMAIN ERROR for a function on real numbers alone, a binomial
+/// whose right factorial is of a negative integer, a division by 0 but
+/// of 0, 0 to a power that is not a nonnegative real, a
 /// logarithm of or to base 0 or to base 1, a circle function's left
 /// argument not an integer from `¯12` to `12`, or an argument not a
 /// number.
@@ -28,6 +29,8 @@ pub fn dyadic(g: char, left: &Item, right: &Item, ct: f64) -> AplResult<Item> {
         '*' => item(a.pow(b).ok_or_else(domain)?),
         '⍟' if a != zero && b != zero && a != one => item(b.ln() / a.ln()),
         '○' => item(circle(a, b).ok_or_else(domain)?),
+        '|' => item(apl_e95_cround::residue(a, b)),
+        '!' => item(apl_e95_cround::binomial(a, b).ok_or_else(domain)?),
         '=' => truth(a.near(b, ct)),
         '≠' => truth(!a.near(b, ct)),
         _ => return Err(domain()),

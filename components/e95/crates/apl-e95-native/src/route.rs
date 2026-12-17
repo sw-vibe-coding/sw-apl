@@ -56,6 +56,8 @@ pub fn dyad(
         '≡' => Ok(Array::number(Number::Int(i64::from(matches(l, r, st.ct))))),
         _ if flat(l).is_some() && flat(r).is_some() && !LEAVES.contains(g) => return None,
         '⍴' => reshape(l, r),
+        '⊥' => apl_e95_cbase::decode(l, r),
+        '⊤' => apl_e95_cbase::encode(l, r),
         _ if DYADIC.contains(g) => whole(g, Some(l), r, st)
             .unwrap_or_else(|| apl_e95_nest::dyadic(l, r, &mut |x, y| two(g, x, y, st))),
         _ => Err(AplError::new(ErrorKind::Domain)),

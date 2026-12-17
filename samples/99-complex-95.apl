@@ -25,3 +25,14 @@
 3J4=3J4 3J¯4
 3J4<5
 2 2⍴1J2 3 4J5 6
+⍝ Floor and ceiling take the corner of a rectangle around the number;
+⍝ residue follows floor.
+⌊1J2 1.2J2.5 ¯1.2J¯2.5
+⌈1.5J2.5
+3J4|4J6 7J10
+⍝ Factorial is the gamma function of one more.
+!3J2
+2!3J1
+⍝ Decode and encode take complex radices.
+1J1⊥1 2 3 4
+0 3J4⊤7J10

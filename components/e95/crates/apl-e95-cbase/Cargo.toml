@@ -1,0 +1,16 @@
+[package]
+name = "apl-e95-cbase"
+description = "sw-apl2 (E) '95: decode and encode with complex numbers"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+apl-e95-value = { path = "../apl-e95-value" }
+apl-e95-cscalar = { path = "../apl-e95-cscalar" }
+apl-e95-cround = { path = "../apl-e95-cround" }
+
+[lints]
+workspace = true

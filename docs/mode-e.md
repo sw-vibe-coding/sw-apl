@@ -217,9 +217,11 @@ Grouped by the step that builds them.
   their arithmetic, powers and logarithms, and the circle functions
   `¯12` to `12`.
 - **`e95-scalar-rest`**, split from `e95-complex`: floor, ceiling,
-  residue, and the greatest common divisor and least common multiple
-  on complex numbers, as [LR]'s figures give them; and the rest of
-  [LR] chapter 5 not covered by the steps above.
+  residue, factorial and binomial on complex numbers, and decode and
+  encode with them. And and or are Boolean only in APL2.
+- **`e95-partition`:** partition `⊂`, with and without an axis.
+- **`e95-complex-matrix`:** matrix divide and inverse `⌹` on complex
+  numbers.
 
 Each step reads its own pages of [LR] chapter 5 and writes the rules
 here as it goes.
@@ -325,8 +327,25 @@ From [LR] chapters 2 and 5.
   larger magnitude; so does match.
 - **Order** -- less, greater, the grades, maximum, minimum -- is for
   real numbers alone: a nonreal argument is a DOMAIN ERROR.
-- **Not implemented:** floor, ceiling, residue, and the greatest
-  common divisor and least common multiple of a nonreal number.
+- **Floor** of `A+0J1×B` is a lattice point found from the floors `a`
+  and `b` of the parts and the fractions `x` and `y` left over:
+  `a+0J1×b` when `x+y` is less than 1, else one more in the real part
+  when `x` is at least `y`, or one more in the imaginary part when it
+  is not ([LR] Figure 21). So `⌊1.5J2.5` is `2J2`.
+- **Ceiling** is `-⌊-R` ([LR] Figure 16): `⌈1.5J2.5` is `1J3`.
+- **Residue** `L|R` is `R-L×⌊R÷L`, the floor with no tolerance, and `R`
+  when `L` is 0. With a nonreal argument the result need not have the
+  sign of `L`: `2|3J1` is `¯1J1`.
+- **Factorial** `!R` is the gamma function of `R+1`, for any number
+  but a negative integer: `!3J2` is `¯3.01154037J1.770168194`.
+  **Binomial** `L!R` is `(!R)÷(!L)×!R-L`, 0 when a factorial below
+  the line is of a negative integer.
+- **Decode and encode** take complex numbers: `1J1⊥1 2 3 4` is `5J9`,
+  and encode is by residue as [LR] defines it, so `0 3J4⊤7J10` is
+  `2 1J2`.
+- **And and or** are Boolean functions in APL2: there is no greatest
+  common divisor or least common multiple, real or complex.
+- **Not implemented:** matrix divide and inverse on complex numbers.
 
 ### Operators
 

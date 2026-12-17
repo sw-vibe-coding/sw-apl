@@ -1873,7 +1873,7 @@ drawing on the page's 3279 graphics field); `e95-graphs` (GRAPHS:
 PLOT, VS, AND, TITLE, axis labels, CHART, PIECHART, USE, the
 viewport and window variables, VIEW, RESTORE, ERASE);
 `e95-structural`; `e95-operators`; `e95-defined-operators` (split
-from `e95-operators`, 2026-12-13); `e95-selective`; `e95-complex` (complex numbers, their arithmetic, powers and logarithms, and the circle functions, split from `e95-selective`, 2026-12-14); `e95-scalar-rest` (floor, ceiling, residue, GCD and LCM on complex numbers, and the rest of [LR] chapter 5, split from `e95-complex`, 2026-12-16); `e95-system`.
+from `e95-operators`, 2026-12-13); `e95-selective`; `e95-complex` (complex numbers, their arithmetic, powers and logarithms, and the circle functions, split from `e95-selective`, 2026-12-14); `e95-scalar-rest` (floor, ceiling, residue, factorial and binomial on complex numbers, and decode and encode with them, split from `e95-complex`, 2026-12-16; APL2's and and or are Boolean only, so there is no GCD or LCM to extend); `e95-partition` (partition, with and without an axis, found missing in that step's survey of [LR] chapter 5); `e95-complex-matrix` (matrix divide and inverse on complex numbers, from the same survey); `e95-system` (which owns execute and format, monadic and dyadic, also found missing).
 
 ## Owner direction (2026-11-30): sw-apl2, a CLI of its own for (E)
 

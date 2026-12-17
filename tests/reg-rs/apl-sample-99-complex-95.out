@@ -47,3 +47,21 @@ DOMAIN ERROR
       2 2⍴1J2 3 4J5 6
 1J2 3
 4J5 6
+      ⍝ Floor and ceiling take the corner of a rectangle around the number;
+      ⍝ residue follows floor.
+      ⌊1J2 1.2J2.5 ¯1.2J¯2.5
+1J2 1J2 ¯1J¯3
+      ⌈1.5J2.5
+1J3
+      3J4|4J6 7J10
+1J2 1J2
+      ⍝ Factorial is the gamma function of one more.
+      !3J2
+¯3.01154037J1.770168194
+      2!3J1
+2.5J2.5
+      ⍝ Decode and encode take complex radices.
+      1J1⊥1 2 3 4
+5J9
+      0 3J4⊤7J10
+2 1J2
