@@ -1,0 +1,8 @@
+number = 69
+slug = "e95-partition"
+status = "pending"
+description = "Per docs/mode-e.md, found missing in the e95-scalar-rest survey of LR chapter..."
+role = "production"
+context_files = []
+created_at = "2026-12-16T18:29:09"
+commits = []

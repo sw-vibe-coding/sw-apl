@@ -1,0 +1,1 @@
+Per docs/mode-e.md, found missing in the e95-scalar-rest survey of LR chapter 5: partition L and R with and without an axis, as LR pages 188 to 193 give it, selective specification included if LR allows it; samples in E. TDD.

@@ -1,0 +1,1 @@
+E complex floor and ceiling by LR rectangles, residue by floor with no tolerance, factorial and binomial by complex gamma, decode and encode with complex numbers; LR ch 5 survey: and/or Boolean only so no GCD or LCM; inserted e95-partition and e95-complex-matrix; execute and format left to e95-system

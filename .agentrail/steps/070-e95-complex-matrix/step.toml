@@ -1,0 +1,8 @@
+number = 70
+slug = "e95-complex-matrix"
+status = "pending"
+description = "Per docs/mode-e.md, found missing in the e95-scalar-rest survey: matrix divid..."
+role = "production"
+context_files = []
+created_at = "2026-12-16T18:29:09"
+commits = []

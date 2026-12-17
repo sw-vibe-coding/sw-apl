@@ -1,0 +1,1 @@
+Per docs/mode-e.md, found missing in the e95-scalar-rest survey: matrix divide and matrix inverse on complex numbers, least squares as LR gives it; samples in E. TDD.
