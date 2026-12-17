@@ -12,8 +12,14 @@ counts, deferred follow-ups), see
 narratives, see [`docs/saga.md`](docs/saga.md).
 
 
+## 2026-12-17
+
+- saga: complete 068-e95-scalar-rest, insert e95-partition and e95-complex-matrix
+- e95: complex floor, ceiling, residue, factorial, binomial, decode and encode (step 068)
+
 ## 2026-12-16
 
+- docs(changes): refresh CHANGES.md to HEAD
 - saga: complete 067-e95-complex, insert e95-scalar-rest
 - e95: complex numbers and the circle functions ?12 to 12 (step 067)
 
