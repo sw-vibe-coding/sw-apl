@@ -1,0 +1,1 @@
+C screen paced a line at a time; space held freezes, Shift-@ pauses until another key, BREAK drops the rest; board HOLD, Shift-@, BREAK; C BIRDS DESCRIBE, NOTHERE, HOWBIRDS and CALC DESCRIBE page with PRESS ENTER TO CONTINUE; C BIRDS says THIS APL
