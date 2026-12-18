@@ -14,6 +14,9 @@ narratives, see [`docs/saga.md`](docs/saga.md).
 
 ## 2026-12-17
 
+- saga: complete 069-c80-paced-output
+- C '80: the screen prints a line at a time, held, paused and broken (step 069)
+- docs(changes): refresh CHANGES.md to HEAD
 - saga: complete 068-e95-scalar-rest, insert e95-partition and e95-complex-matrix
 - e95: complex floor, ceiling, residue, factorial, binomial, decode and encode (step 068)
 
