@@ -1902,6 +1902,29 @@ So `e85-mode` becomes the skeleton of that component (its session,
 the CLI's dispatch, clear-workspace defaults and the command set),
 and `e85-nested-values` builds its value model and display inside it.
 
+## Owner direction (2026-12-17): C's output, paced and held
+
+Owner: in the C '80 demo, `)LOAD 1 BIRDS` then `DESCRIBE` scrolls off
+the 16-line screen with no way back. The APL80 manual's answer is to
+hold the space bar to freeze printed output and to press BREAK to
+stop; the owner adds the TRS-80's Shift-@, which pauses until another
+key is pressed. Decided:
+
+1. **Slower.** C's screen prints a line at a time at a pace a reader
+   can catch, not all at once.
+2. **Held and paused.** Holding the space bar freezes the printing
+   until it is let go (APL80's manual); Shift-@ pauses it until another
+   key is pressed (the TRS-80's). The on-screen board has a key for
+   each, and BREAK.
+3. **BREAK stops it.** Escape, or the board's BREAK, drops what is
+   still to print and stops a running function, as BREAK did.
+4. **DESCRIBE pages.** A C workspace's DESCRIBE longer than the screen
+   shows a screenful, then waits with PRESS ENTER TO CONTINUE.
+5. **"THIS APL", not APL\360.** C's BIRDS talks about the APL it runs
+   in; it said APL/360, copied from A's.
+
+No scroll-back: APL80 had none.
+
 ## Owner direction (2026-12-15): every demo starts in 3D
 
 The owner, finding (E)'s page opening on its screen with the 3D view

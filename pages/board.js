@@ -512,7 +512,10 @@ function credit() {
 // The board in (C) '80: APL80's characters, each key the character to
 // type -- a shifted letter drawn dotted, as the TRS-80 drew it -- with
 // the symbol it stands for under it. A tap types the character, as the
-// TRS-80's own keys do; Enter and the backspace are the page's.
+// TRS-80's own keys do; Enter and the backspace are the page's. BREAK,
+// HOLD and Shift-@ are for the screen while it prints: BREAK stops it,
+// HOLD freezes it while pressed, as the space bar held did in APL80,
+// and Shift-@ pauses it until another key.
 const APL80 = [
   ["x", "×"], ["%", "÷"], ["p", "⍴"], ["i", "⍳"], ["r", "⌽"], ["g", "⍉"],
   ["o", "○"], ["j", "|"], ["h", "⌈"], ["l", "⌊"], ["@", "⍟"], ["n", "~"],
@@ -523,7 +526,7 @@ const APL80 = [
   ["←", "←"], ["→", "→"], ["↑", "↑"], ["↓", "↓"],
 ];
 
-export function trs80(root, tap) {
+export function trs80(root, tap, screen = {}) {
   root.classList.add("trs80-board");
   const keys = document.createElement("div");
   keys.className = "apl80-keys";
@@ -549,6 +552,31 @@ export function trs80(root, tap) {
     key.addEventListener("click", () => tap(sends));
     keys.append(key);
   }
+  keys.append(...printKeys(screen));
   root.append(keys);
   return root;
+}
+
+// BREAK, HOLD and Shift-@: `screen` has what each does.
+function printKeys({ brk, hold, pause }) {
+  const made = [];
+  const key = (label, name) => {
+    const k = document.createElement("button");
+    k.type = "button";
+    k.className = "wide";
+    k.textContent = label;
+    k.setAttribute("aria-label", name);
+    made.push(k);
+    return k;
+  };
+  if (brk) key("BREAK", "BREAK: stop").addEventListener("click", brk);
+  if (pause) key("\u21e7@", "Shift-@: pause until another key").addEventListener("click", pause);
+  if (hold) {
+    const k = key("HOLD", "Hold: freeze the printing while pressed");
+    k.addEventListener("pointerdown", () => hold(true));
+    for (const up of ["pointerup", "pointerleave", "pointercancel"]) {
+      k.addEventListener(up, () => hold(false));
+    }
+  }
+  return made;
 }

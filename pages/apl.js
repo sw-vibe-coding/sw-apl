@@ -30,6 +30,7 @@ const { desk } = await import(stamped("./desk.js"));
 const { selectric } = await import(stamped("./selectric.js"));
 const { greenbar } = await import(stamped("./greenbar.js"));
 const { views } = await import(stamped("./views2741.js"));
+const { video } = await import(stamped("./video80.js"));
 
 // Must agree with channel.rs, which is where these are documented.
 const SIZE = 64 * 1024;
@@ -230,9 +231,12 @@ const MACHINES = {
 };
 const pictured = front ?? monitor ?? (picture && document.getElementById("desk"));
 if (pictured) (await import(stamped("./switch3d.js"))).views(bar, pictured, MACHINES[MODE]);
+// (A) prints by the 2741, a character at a time; (C) by the TRS-80's
+// screen, a line at a time, held by the space bar and paused by
+// Shift-@ (video80.js).
 const printing = MODE === "A"
   ? selectric(bar, ink, await overstrikes(), views(bar, paper, line, greenbar(paper, line)))
-  : null;
+  : MODE === "C" ? video({ show: ink }) : null;
 // Help says only what this mode has: each part marked with the modes
 // it is for is shown in those alone.
 for (const part of document.querySelectorAll("#help [data-modes]")) {
@@ -584,13 +588,21 @@ const SHOWN = "apl-board-shown";
 // an overstrike begun by tapping can be finished by typing.
 async function keyboard() {
   const tap = (sends) => {
+    // A key ends a Shift-@ pause, as on the TRS-80, and types nothing.
+    if (printing?.paused?.()) return printing.resume();
     if (!typing) return;
     const state = JSON.parse(strike(sends));
     if (state.submit) return send(wire.header, wire.body, board.take());
     draw(state);
   };
   // (C) has a board of APL80's characters; the others the 2741's.
-  if (MODE === "C") trs80(boardEl, tap);
+  if (MODE === "C") {
+    trs80(boardEl, tap, {
+      brk: attention,
+      hold: (on) => printing.hold(on),
+      pause: () => printing.pause(),
+    });
+  }
   else await build(boardEl, stamped, tap, attention, MODE);
 
   const button = document.getElementById("show-board");
@@ -780,6 +792,24 @@ function attention() {
   Atomics.store(wire.header, ATTN, 1);
 }
 
+// (C)'s keys while its screen prints, as on the TRS-80: the space bar
+// held freezes the printing (APL80's manual), Shift-@ -- the @ key --
+// pauses it, and then any other key goes on. Whether the key was one.
+function screenKey(event) {
+  const alone = ["Shift", "Control", "Alt", "Meta", "CapsLock"].includes(event.key);
+  if (event.key === " ") {
+    if (!event.repeat) printing.hold(true);
+  } else if (event.key === "@") {
+    printing.pause();
+  } else if (printing.paused() && !alone) {
+    printing.resume();
+  } else {
+    return false;
+  }
+  event.preventDefault();
+  return true;
+}
+
 // Walk the history. `step` is -1 for up and 1 for down.
 //
 // The line being typed is kept the moment the reader steps off it,
@@ -809,6 +839,7 @@ function listen(header, body) {
       event.preventDefault();
       return attention();
     }
+    if (!typing && printing?.hold && printing.busy() && screenKey(event)) return;
     if (!typing || event.metaKey) return;
     // The arrows the keyboard does not claim are this terminal's.
     if (!event.ctrlKey && !event.altKey
@@ -821,6 +852,10 @@ function listen(header, body) {
     event.preventDefault();
     if (state.submit) return send(header, body, board.take());
     draw(state);
+  });
+  // The space bar let go ends a hold, wherever the printing is.
+  addEventListener("keyup", (event) => {
+    if (event.key === " ") printing?.hold?.(false);
   });
   addEventListener("paste", (event) => {
     if (!typing) return;

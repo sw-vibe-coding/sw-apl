@@ -69,6 +69,10 @@ own BIRDS: every bird in the list flies, reaching any function by
 execute, the Mockingbird and the Sage included, and NOTHERE says what
 is still missing.
 
+`99-birds-80.apl` runs in (C) '80, where )LOAD 1 BIRDS takes (C)'s
+BIRDS: DESCRIBE, NOTHERE and HOWBIRDS each show a screenful of the
+TRS-80's 16 lines, then PRESS ENTER TO CONTINUE and wait for a line.
+
 `73-set-operations.apl` builds intersection, difference, union and
 unique from membership, compression and the index generator, since
 APL\360 has no primitive for any of them -- on numbers and on

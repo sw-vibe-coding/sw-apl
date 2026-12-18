@@ -179,14 +179,25 @@ async function visitIn(mode) {
   return page;
 }
 
-async function send(page, text) {
+// Type `text` and Enter, as a paste is typed, and go on at once.
+async function enterNow(page, text) {
   await page.evaluate((t) => {
     const data = new DataTransfer();
     data.setData('text', t);
     dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }));
     dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
   }, text);
+}
+
+// Type `text` and Enter, and wait for the answer: at least 900ms, and
+// in (C), whose screen prints a line at a time, until it takes typing
+// again.
+async function send(page, text) {
+  await enterNow(page, text);
   await page.waitForTimeout(900);
+  for (let i = 0; i < 40 && !(await typing(page).catch(() => true)); i++) {
+    await page.waitForTimeout(250);
+  }
 }
 
 const paper = (page) => page.evaluate(() => document.getElementById('paper').textContent);
@@ -827,6 +838,55 @@ self.onmessage = async (event) => { self.onmessage = null; await init(); start(e
     .some((h) => h.textContent === 'Defining and changing functions' && h.checkVisibility()));
   check('Help has a section on the del editor', editor, 'no section');
   await page.mouse.click(5, 5);
+  await page.context().close();
+}
+
+// 9g. (C) '80's screen prints a line at a time, as the TRS-80's did:
+//     the space bar held freezes it, Shift-@ pauses it until another
+//     key, Escape (BREAK) stops it; and BIRDS' DESCRIBE waits after a
+//     screenful.
+{
+  const page = await visitIn('C');
+  await send(page, ')LOAD 1 BIRDS');
+  const until = async (ok, seconds = 8) => {
+    for (let i = 0; i < seconds * 10 && !(await ok()); i++) await page.waitForTimeout(100);
+    return ok();
+  };
+  await enterNow(page, 'DESCRIBE');
+  await page.waitForTimeout(200);
+  const early = await paper(page);
+  check('(C) prints a line at a time', early.includes('BIRDS: THE COMBINATORS THIS APL')
+    && !early.includes('STARLING'), early.slice(-200));
+  await page.keyboard.down(' ');
+  const held = await paper(page);
+  await page.waitForTimeout(700);
+  check('(C) the space bar held freezes the printing', await paper(page) === held, 'it went on');
+  await page.keyboard.up(' ');
+  const waits = await until(async () => (await paper(page)).includes('PRESS ENTER TO CONTINUE')
+    && await typing(page));
+  check('(C) DESCRIBE waits after a screenful', waits, (await paper(page)).slice(-200));
+  await send(page, '');
+  check('(C) DESCRIBE goes on after Enter', (await paper(page)).includes('NOTHERE SAYS'),
+    (await paper(page)).slice(-200));
+  await enterNow(page, 'HOWBIRDS');
+  await page.waitForTimeout(200);
+  await page.keyboard.press('@');
+  const paused = await paper(page);
+  await page.waitForTimeout(700);
+  check('(C) Shift-@ pauses the printing', await paper(page) === paused, 'it went on');
+  await page.keyboard.press('x');
+  const resumed = await until(async () => (await paper(page)).includes('PRESS ENTER TO CONTINUE')
+    && await typing(page));
+  check('(C) another key ends the pause', resumed, (await paper(page)).slice(-200));
+  await send(page, '');
+  await enterNow(page, 'NOTHERE');
+  await page.waitForTimeout(200);
+  await page.keyboard.press('Escape');
+  const back = await until(() => typing(page), 3);
+  await page.waitForTimeout(500);
+  const after = await paper(page);
+  check('(C) BREAK stops the printing', back && !after.includes('FACT 6 IS 720'), after.slice(-200));
+  check('(C) BIRDS speaks of THIS APL', !after.includes('APL/360'), 'APL/360 shows');
   await page.context().close();
 }
 
@@ -1895,7 +1955,8 @@ serving.delete('/build-info.json');
     `${await pressed('Fast')} ${await pressed('Sound')}`);
   // Sixty characters at fifteen a second take four seconds.
   const full = 'ABCDEFGHIJ'.repeat(6);
-  await send(page, "60⍴'ABCDEFGHIJ'");
+  await enterNow(page, "60⍴'ABCDEFGHIJ'");
+  await page.waitForTimeout(900);
   const early = await paper(page);
   check('it prints a character at a time, the keyboard locked meanwhile',
     !early.includes(full) && early.includes('ABC') && !(await typing(page)),

@@ -298,6 +298,22 @@ the code does when it is shown (`apl-c80-screen`):
 - **-1 to -1023, PRINT @**: the next character goes at that place, 64
   to a line.
 
+The demo's screen prints a line at a time, about ten lines a second,
+so a reader can catch it before it scrolls away; there is no
+scroll-back, as there was none. While it prints:
+
+- **The space bar held** freezes it, and letting go goes on. This is
+  APL80's own, from its manual.
+- **Shift-@**, the `@` key, pauses it until another key is pressed,
+  as on the TRS-80.
+- **BREAK** -- Escape, or the board's BREAK -- drops what is still to
+  print and stops a running function.
+
+The board has HOLD, Shift-@ and BREAK for a phone. A (C) workspace's
+DESCRIBE, or any text longer than the screen, shows a screenful and
+then PRESS ENTER TO CONTINUE, waiting on `⍞`: BIRDS' DESCRIBE, NOTHERE
+and HOWBIRDS do, and CALC's DESCRIBE.
+
 They are held as characters -- a control code as itself, a block as
 its sextant, the rest in the Private Use Area -- and sent as the
 terminal codes that do the same: a terminal obeys them, and so does
