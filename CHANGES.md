@@ -12,8 +12,14 @@ counts, deferred follow-ups), see
 narratives, see [`docs/saga.md`](docs/saga.md).
 
 
+## 2026-12-18
+
+- saga: complete 070-e95-partition
+- e95: partition, with and without an axis (step 070)
+
 ## 2026-12-17
 
+- docs(changes): refresh CHANGES.md to HEAD
 - saga: complete 069-c80-paced-output
 - C '80: the screen prints a line at a time, held, paused and broken (step 069)
 - docs(changes): refresh CHANGES.md to HEAD
