@@ -335,6 +335,7 @@ dependencies = [
  "apl-e95-join",
  "apl-e95-nest",
  "apl-e95-part",
+ "apl-e95-partition",
  "apl-e95-reshape",
  "apl-e95-search",
  "apl-e95-select",
@@ -363,6 +364,14 @@ version = "0.1.0"
 dependencies = [
  "apl-e95-axis",
  "apl-e95-nest",
+ "apl-e95-value",
+]
+
+[[package]]
+name = "apl-e95-partition"
+version = "0.1.0"
+dependencies = [
+ "apl-e95-axis",
  "apl-e95-value",
 ]
 

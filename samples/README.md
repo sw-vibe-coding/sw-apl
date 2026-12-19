@@ -275,6 +275,11 @@ and structural functions on the left of the arrow, a whole item
 replaced by pick, a selection inside a picked item, enlist selecting
 every simple scalar; and enlist and index as functions.
 
+`99-partition-95.apl` shows (E) '95's partition: a new vector where
+the left argument rises, positions marked 0 left out, words split at
+blanks, a level of nesting added, a matrix along its last axis or the
+axis named, and the lengths that must agree.
+
 `99-complex-95.apl` shows (E) '95's complex numbers: constants in J,
 D and R notation shown in J; conjugate, magnitude, direction and the
 four arithmetic functions; roots and logarithms of negative numbers;

@@ -1,7 +1,7 @@
 //! The structural functions (E) does itself on every array, simple or
 //! not, so that each has one meaning, APL2's: with an axis, pick,
 //! find, without, index of and membership by match, grade with a
-//! collating sequence, enlist and index.
+//! collating sequence, enlist and index, and partition.
 
 use apl_e95_state::State;
 use apl_e95_value::{AplResult, Array};
@@ -38,6 +38,7 @@ pub(crate) fn dyad(
         '\\' | '⍀' => apl_e95_select::expand(l, x, g == '⍀', r, io),
         ',' | '⍪' => apl_e95_join::catenate(l, x, g == '⍪', r, io),
         '⌷' => apl_e95_index::squad(l, x, r, io),
+        '⊂' => apl_e95_partition::partition(l, x, r, io),
         _ => return searched(g, x, l, r, (io, ct)),
     })
 }

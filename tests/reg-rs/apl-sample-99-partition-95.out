@@ -1,0 +1,37 @@
+      ⍝!MODES (E)
+      ⍝ Partition in APL2: L⊂R cuts R into vectors, a new one wherever L
+      ⍝ rises, and leaves out the positions where L is 0.
+      1 1 2⊂'ABC'
+ AB C 
+      1 0 1⊂'ABC'
+ A C 
+      2 1 2⊂10 20 30
+ 10 20  30 
+      ⍝ Words, the blanks between them left out.
+      X←' A STITCH IN TIME  '
+      (' '≠X)⊂X
+ A STITCH IN TIME 
+      ⍴(' '≠X)⊂X
+4
+      ⍝ It adds a level of nesting.
+      OTB←'ONE' 'TWO' 'BUCKLE MY SHOE'
+      ≡OTB
+2
+      ≡1 1 2⊂OTB
+3
+      ⍝ A matrix along its last axis, or along the axis named.
+      M←2 4⍴'AB CDE F'
+      1 1 0 1⊂M
+ AB C 
+ DE F 
+      N←4 3⍴⍳12
+      1 0 1 1⊂[1]N
+ 1     2     3    
+ 7 10  8 11  9 12 
+      ⍝ The lengths must agree, unless L is one item.
+      1 0 1⊂'ABCD'
+LENGTH ERROR
+      1 0 1⊂'ABCD'
+           ^
+      1⊂'ABC'
+ ABC 

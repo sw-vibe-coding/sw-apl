@@ -1,0 +1,15 @@
+[package]
+name = "apl-e95-partition"
+description = "sw-apl2 (E) '95: partition, with and without an axis"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+apl-e95-value = { path = "../apl-e95-value" }
+apl-e95-axis = { path = "../apl-e95-axis" }
+
+[lints]
+workspace = true

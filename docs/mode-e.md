@@ -234,6 +234,16 @@ here as it goes.
   axis of `R`, each item that axis's index list: `2 3⌷M` is `M[2;3]`.
   With an axis, `L`'s items index the axes named and the rest are
   taken whole: `(⊂1 3)⌷[1]M` is `M[1 3;]`. It is typed Alt+Shift+K.
+- **Partition** `L⊂R` and `L⊂[X]R`: each line of `R` along its last
+  axis, or axis `X`, cut into vectors. A new vector starts wherever an
+  item of `L` is greater than the one before it, the first compared
+  with 0, and a position where `L` is 0 is left out: `1 1 2⊂'ABC'` is
+  `'AB' (,'C')`, and `(' '≠X)⊂X` splits `X` into its words. `L` is a
+  simple scalar or vector of nonnegative integers, extended if it has
+  one item, else as long as the axis. The result has `R`'s shape but
+  along that axis, as long as the number of vectors, and is one level
+  deeper. `R` may not be a scalar. Partition is not among the
+  functions of selective specification.
 
 From [LR] chapter 5. (E) does these itself on every array, simple
 ones too, so each has one meaning, APL2's: take, drop, reverse,
