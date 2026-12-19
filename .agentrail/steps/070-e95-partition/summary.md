@@ -1,0 +1,1 @@
+E partition L and R with and without an axis per LR pp 188-193: new vector where L rises, zeros left out, one-item L extended, one level deeper, LR identities hold; not part of selective specification
