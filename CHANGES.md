@@ -12,8 +12,14 @@ counts, deferred follow-ups), see
 narratives, see [`docs/saga.md`](docs/saga.md).
 
 
+## 2026-12-19
+
+- saga: complete 071-e95-complex-matrix
+- e95: matrix divide and inverse on complex numbers (step 071)
+
 ## 2026-12-18
 
+- docs(changes): refresh CHANGES.md to HEAD
 - saga: complete 070-e95-partition
 - e95: partition, with and without an axis (step 070)
 
