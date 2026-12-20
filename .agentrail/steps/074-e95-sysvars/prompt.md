@@ -1,0 +1,1 @@
+Split from e95-system: the APL2 Release 2 system variables per docs/mode-e.md (QUAD AI AV EM ET FC L LC LX NLT PR R SVE TC TS TZ UL WA, with the clear workspace values and the session variables), what is left out and why; samples in E. TDD.

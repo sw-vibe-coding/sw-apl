@@ -1,8 +1,9 @@
 number = 72
-slug = "e95-system"
-status = "pending"
+slug = "e95-execute-format"
+status = "completed"
 description = "Per docs/mode-e.md: the APL2 Release 2 system functions, variables and comman..."
 role = "production"
 context_files = []
 created_at = "2026-11-28T08:47:29"
-commits = []
+completed_at = "2026-12-20T11:13:40"
+commits = ["87159ff3666e80d9260d62748a11d9bc58d1db95"]

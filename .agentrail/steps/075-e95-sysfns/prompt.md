@@ -1,0 +1,1 @@
+Split from e95-system: the APL2 Release 2 system functions per docs/mode-e.md (QUAD AF AT DL EA EC ES NA NL TF, and what remains of FX NC EX CR), what is left out and why; samples in E. TDD.

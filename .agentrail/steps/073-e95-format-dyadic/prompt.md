@@ -1,0 +1,1 @@
+Split from e95-system: dyadic format in E per docs/mode-e.md and LR chapter 5, Format by Specification (width and precision pairs, negative precision for E-format) and Format by Example (the picture, with QUAD FC giving the decimal point, comma, fill, overflow, print-as-blank and minus characters), on simple numeric arrays; samples in E. TDD.

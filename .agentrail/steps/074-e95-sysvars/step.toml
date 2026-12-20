@@ -1,0 +1,8 @@
+number = 74
+slug = "e95-sysvars"
+status = "pending"
+description = "Split from e95-system: the APL2 Release 2 system variables per docs/mode-e.md..."
+role = "production"
+context_files = []
+created_at = "2026-12-19T19:37:58"
+commits = []
