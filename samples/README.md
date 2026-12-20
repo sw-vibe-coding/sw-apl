@@ -280,6 +280,11 @@ the left argument rises, positions marked 0 left out, words split at
 blanks, a level of nesting added, a matrix along its last axis or the
 axis named, and the lengths that must agree.
 
+`99-cmatrix-95.apl` shows (E) '95's matrix divide and inverse on
+complex numbers: a system of equations solved, the inverse and its
+identity, a least squares fit, a vector and a scalar inverted, and the
+DOMAIN ERRORs for a singular matrix and for more columns than rows.
+
 `99-complex-95.apl` shows (E) '95's complex numbers: constants in J,
 D and R notation shown in J; conjugate, magnitude, direction and the
 four arithmetic functions; roots and logarithms of negative numbers;

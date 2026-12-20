@@ -10,6 +10,7 @@ repository.workspace = true
 [dependencies]
 apl-e95-partition = { path = "../apl-e95-partition" }
 apl-e95-cbase = { path = "../apl-e95-cbase" }
+apl-e95-cmatrix = { path = "../apl-e95-cmatrix" }
 apl-e95-cscalar = { path = "../apl-e95-cscalar" }
 apl-e95-index = { path = "../apl-e95-index" }
 apl-e95-value = { path = "../apl-e95-value" }

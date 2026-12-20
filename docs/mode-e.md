@@ -355,7 +355,13 @@ From [LR] chapters 2 and 5.
   `2 1J2`.
 - **And and or** are Boolean functions in APL2: there is no greatest
   common divisor or least common multiple, real or complex.
-- **Not implemented:** matrix divide and inverse on complex numbers.
+- **Matrix divide and inverse** take complex numbers: `L⌹R` is the
+  least squares solution of `R+.×Z ←→ L`, a vector taken as one
+  column and a scalar as 1 by 1, so with `R←2 2⍴0J1 0 0 2`, `1 4⌹R`
+  is `0J¯1 2`. `⌹R` is the identity divided by `R`, a left inverse
+  when `R` has more rows than columns; a vector inverts in the unit
+  circle, `⌹0J1 1` being `0J¯0.5 0.5`. A singular `R`, or one with
+  more columns than rows, is a DOMAIN ERROR.
 
 ### Operators
 

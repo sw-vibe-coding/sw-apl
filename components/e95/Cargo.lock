@@ -171,6 +171,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "apl-e95-cmatrix"
+version = "0.1.0"
+dependencies = [
+ "apl-e95-cscalar",
+ "apl-e95-value",
+]
+
+[[package]]
 name = "apl-e95-complex"
 version = "0.1.0"
 
@@ -329,6 +337,7 @@ name = "apl-e95-native"
 version = "0.1.0"
 dependencies = [
  "apl-e95-cbase",
+ "apl-e95-cmatrix",
  "apl-e95-cscalar",
  "apl-e95-index",
  "apl-e95-items",

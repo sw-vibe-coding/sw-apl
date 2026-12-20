@@ -30,6 +30,7 @@ pub fn monad(g: char, x: Option<&Array>, r: &Array, st: &mut State) -> Option<Ap
         _ if flat(r).is_some() && !LEAVES.contains(g) => return None,
         '⍴' => Ok(shape(r)),
         ',' => Ok(ravel(r)),
+        '⌹' => apl_e95_cmatrix::matrix_inverse(r),
         _ if MONADIC.contains(g) => whole(g, None, r, st)
             .unwrap_or_else(|| apl_e95_nest::monadic(r, &mut |x| one(g, x, st))),
         _ => Err(AplError::new(ErrorKind::Domain)),
@@ -58,6 +59,7 @@ pub fn dyad(
         '⍴' => reshape(l, r),
         '⊥' => apl_e95_cbase::decode(l, r),
         '⊤' => apl_e95_cbase::encode(l, r),
+        '⌹' => apl_e95_cmatrix::matrix_divide(l, r),
         _ if DYADIC.contains(g) => whole(g, Some(l), r, st)
             .unwrap_or_else(|| apl_e95_nest::dyadic(l, r, &mut |x, y| two(g, x, y, st))),
         _ => Err(AplError::new(ErrorKind::Domain)),

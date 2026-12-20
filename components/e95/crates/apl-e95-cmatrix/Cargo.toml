@@ -1,0 +1,15 @@
+[package]
+name = "apl-e95-cmatrix"
+description = "sw-apl2 (E) '95: matrix divide and matrix inverse with complex numbers"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+apl-e95-value = { path = "../apl-e95-value" }
+apl-e95-cscalar = { path = "../apl-e95-cscalar" }
+
+[lints]
+workspace = true
