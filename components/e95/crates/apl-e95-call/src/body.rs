@@ -1,15 +1,14 @@
 //! The function's lines, run.
 
 use apl_e95_defn::{Defn, Header};
-use apl_e95_eval::{evaluate, statements};
+use apl_e95_eval::statements;
 use apl_e95_func::Operands;
-use apl_e95_lex::Kind;
 use apl_e95_state::State;
 use apl_e95_value::{AplError, AplResult, Array, ErrorKind, Number};
 
 use crate::DEPTH;
 
-use crate::branch::branch;
+use crate::branch::{Done, statement};
 
 /// Whether a function headed `h` may be called with these arguments
 /// now.
@@ -70,14 +69,10 @@ pub fn body(defn: &Defn, st: &mut State) -> AplResult<()> {
 /// A value not assigned is shown, as `⎕←` shows it.
 fn line(defn: &Defn, n: usize, st: &mut State) -> AplResult<usize> {
     for toks in statements(defn.statement(n))? {
-        if toks.first().is_some_and(|t| t.kind == Kind::Branch) {
-            match branch(&toks, st)? {
-                Some(target) => return Ok(target),
-                None => continue,
-            }
-        }
-        if let Some((a, false)) = evaluate(&toks, st)? {
-            st.shown.push(a);
+        match statement(&toks, st)? {
+            Done::Branch(Some(target)) => return Ok(target),
+            Done::Value(Some((a, false))) => st.shown.push(a),
+            Done::Branch(None) | Done::Value(_) => {}
         }
     }
     Ok(n + 1)

@@ -10,7 +10,7 @@ mod body;
 mod branch;
 mod frame;
 
-pub use branch::branch;
+pub use branch::{Done, branch, statement};
 pub use frame::call;
 
 /// How deep calls may go before WS FULL.

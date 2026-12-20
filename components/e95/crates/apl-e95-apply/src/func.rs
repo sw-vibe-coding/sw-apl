@@ -57,6 +57,21 @@ pub fn dyad(f: &Func, l: &Array, r: &Array, st: &mut State) -> AplResult<Array> 
     }
 }
 
+/// `f r` with `f` applied directly, not by an operator: so an execute
+/// may branch where it is leftmost, and is a SYNTAX ERROR for a branch
+/// anywhere else.
+///
+/// # Errors
+/// VALUE ERROR for an execute with no value; what the function reports.
+pub fn direct(f: &Func, r: &Array, st: &mut State) -> AplResult<Array> {
+    match f {
+        Func::Prim('⍎', None) => (st.hooks.execute)(r, true, st)?
+            .map(|(a, _)| a)
+            .ok_or_else(|| AplError::new(ErrorKind::Value)),
+        _ => monad(f, r, st),
+    }
+}
+
 /// `f r`, or `l f r` with a left argument: an operator's operand.
 ///
 /// # Errors

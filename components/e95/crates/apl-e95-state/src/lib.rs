@@ -6,5 +6,5 @@ mod defined;
 mod state;
 mod sys;
 
-pub use defined::{Caller, Hooks};
+pub use defined::{Caller, Executor, Hooks};
 pub use state::State;

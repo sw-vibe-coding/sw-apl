@@ -1,9 +1,36 @@
 //! A branch.
 
 use apl_e95_eval::evaluate;
+use apl_e95_execute::{Leftmost, inside, leftmost};
 use apl_e95_lex::{Kind, Tok};
 use apl_e95_state::State;
-use apl_e95_value::{AplError, AplResult, ErrorKind, Number, numbers};
+use apl_e95_value::{AplError, AplResult, Array, ErrorKind, Number, numbers};
+
+/// What a statement did: its value and whether it is shy, if it has
+/// one, or, for a branch, where it goes.
+#[derive(Debug)]
+pub enum Done {
+    Value(Option<(Array, bool)>),
+    Branch(Option<usize>),
+}
+
+/// Run the statement `toks`: a branch, an execute leftmost in it that
+/// may be one, or an expression.
+///
+/// # Errors
+/// What the statement reports.
+pub fn statement(toks: &[Tok], st: &mut State) -> AplResult<Done> {
+    if toks.first().is_some_and(|t| t.kind == Kind::Branch) {
+        return branch(toks, st).map(Done::Branch);
+    }
+    match leftmost(toks, st)? {
+        Leftmost::Branch(text, inner) => branch(&inner, st)
+            .map(Done::Branch)
+            .map_err(|e| inside(&text, e, st).at(toks[0].at)),
+        Leftmost::Value(v) => Ok(Done::Value(v)),
+        Leftmost::Not => evaluate(toks, st).map(Done::Value),
+    }
+}
 
 /// If `toks` is a branch, `→` and an expression, the line it goes to:
 /// the first item of its value; `None` for an empty one, which goes on

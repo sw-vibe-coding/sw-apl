@@ -1,0 +1,17 @@
+[package]
+name = "apl-e95-execute"
+description = "sw-apl2 (E) '95: execute, the statement a character vector represents"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+apl-e95-value = { path = "../apl-e95-value" }
+apl-e95-state = { path = "../apl-e95-state" }
+apl-e95-lex = { path = "../apl-e95-lex" }
+apl-e95-eval = { path = "../apl-e95-eval" }
+
+[lints]
+workspace = true

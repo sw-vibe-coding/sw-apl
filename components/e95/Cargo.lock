@@ -133,6 +133,7 @@ version = "0.1.0"
 dependencies = [
  "apl-e95-defn",
  "apl-e95-eval",
+ "apl-e95-execute",
  "apl-e95-func",
  "apl-e95-lex",
  "apl-e95-state",
@@ -238,6 +239,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "apl-e95-execute"
+version = "0.1.0"
+dependencies = [
+ "apl-e95-eval",
+ "apl-e95-lex",
+ "apl-e95-state",
+ "apl-e95-value",
+]
+
+[[package]]
 name = "apl-e95-fast"
 version = "0.1.0"
 dependencies = [
@@ -264,6 +275,14 @@ version = "0.1.0"
 dependencies = [
  "apl-e95-axis",
  "apl-e95-each",
+ "apl-e95-value",
+]
+
+[[package]]
+name = "apl-e95-format"
+version = "0.1.0"
+dependencies = [
+ "apl-e95-display",
  "apl-e95-value",
 ]
 
@@ -339,6 +358,7 @@ dependencies = [
  "apl-e95-cbase",
  "apl-e95-cmatrix",
  "apl-e95-cscalar",
+ "apl-e95-format",
  "apl-e95-index",
  "apl-e95-items",
  "apl-e95-join",
@@ -455,6 +475,7 @@ dependencies = [
  "apl-e95-clock",
  "apl-e95-defn",
  "apl-e95-editor",
+ "apl-e95-execute",
  "apl-e95-fns",
  "apl-e95-library",
  "apl-e95-run",

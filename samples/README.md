@@ -285,6 +285,12 @@ complex numbers: a system of equations solved, the inverse and its
 identity, a least squares fit, a vector and a scalar inverted, and the
 DOMAIN ERRORs for a singular matrix and for more columns than rows.
 
+`99-execute-95.apl` shows (E) '95's execute and monadic format:
+statements executed, an assignment that shows nothing, conditional
+execution with no value, an error shown inside the executed statement
+and at the execute, a branch from an execute in a function and one
+that is a SYNTAX ERROR, and the display as a character array.
+
 `99-complex-95.apl` shows (E) '95's complex numbers: constants in J,
 D and R notation shown in J; conjugate, magnitude, direction and the
 four arithmetic functions; roots and logarithms of negative numbers;

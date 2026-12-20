@@ -14,11 +14,11 @@ use crate::element::{one, two, whole};
 /// primitives.
 #[must_use]
 pub fn monad(g: char, x: Option<&Array>, r: &Array, st: &mut State) -> Option<AplResult<Array>> {
-    if let Some(z) = crate::structure::monad(g, x, r, st.io) {
-        return Some(z);
-    }
     if x.is_some() {
-        return None;
+        return crate::structure::monad(g, x, r, st.io);
+    }
+    if let Some(z) = crate::structure::monad(g, None, r, st.io).or_else(|| any(g, r, st)) {
+        return Some(z);
     }
     Some(match g {
         '⊂' => Ok(enclose(r)),
@@ -64,6 +64,20 @@ pub fn dyad(
             .unwrap_or_else(|| apl_e95_nest::dyadic(l, r, &mut |x, y| two(g, x, y, st))),
         _ => Err(AplError::new(ErrorKind::Domain)),
     })
+}
+
+/// Format and execute, which (E) does for any argument. An execute
+/// here is one an operator applies, or one with nowhere for no value
+/// to go.
+fn any(g: char, r: &Array, st: &mut State) -> Option<AplResult<Array>> {
+    match g {
+        '⍕' => Some(Ok(apl_e95_format::format(r, st.pp))),
+        '⍎' => Some((st.hooks.execute)(r, false, st).and_then(|z| {
+            z.map(|(a, _)| a)
+                .ok_or_else(|| AplError::new(ErrorKind::Value))
+        })),
+        _ => None,
+    }
 }
 
 /// Whether `a` holds a character, for the comparisons.

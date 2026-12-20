@@ -14,6 +14,7 @@ apl-e95-lex = { path = "../apl-e95-lex" }
 apl-e95-state = { path = "../apl-e95-state" }
 apl-e95-defn = { path = "../apl-e95-defn" }
 apl-e95-eval = { path = "../apl-e95-eval" }
+apl-e95-execute = { path = "../apl-e95-execute" }
 
 [lints]
 workspace = true

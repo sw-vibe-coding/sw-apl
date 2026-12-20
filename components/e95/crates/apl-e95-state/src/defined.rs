@@ -20,19 +20,26 @@ pub type Caller = fn(
     &mut State,
 ) -> AplResult<Option<Array>>;
 
-/// The hooks a state is given: the caller, and the clock that stamps a
-/// definition when it is fixed.
+/// Execute the statement a character vector represents: its value and
+/// whether it is shy, if it has one. The flag is whether the execute
+/// was applied directly rather than by an operator.
+pub type Executor = fn(&Array, bool, &mut State) -> AplResult<Option<(Array, bool)>>;
+
+/// The hooks a state is given: the caller, the executor, and the clock
+/// that stamps a definition when it is fixed.
 #[derive(Clone, Copy)]
 pub struct Hooks {
     pub call: Caller,
+    pub execute: Executor,
     pub clock: fn() -> String,
 }
 
 impl Default for Hooks {
-    /// No caller (every call a VALUE ERROR) and no clock.
+    /// No caller or executor (every call a VALUE ERROR) and no clock.
     fn default() -> Self {
         Hooks {
             call: |_, _, _, _, _| Err(AplError::new(ErrorKind::Value)),
+            execute: |_, _, _| Err(AplError::new(ErrorKind::Value)),
             clock: String::new,
         }
     }

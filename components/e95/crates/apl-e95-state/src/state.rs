@@ -41,6 +41,10 @@ pub struct State {
     /// Where the error being reported was, in a defined function: the
     /// line as it is shown, `F[2] ...`, and the column of its caret.
     pub site: Option<(String, usize)>,
+    /// The statements executed by `⍎` that the error being reported was
+    /// inside, innermost first: each as it is shown, and the column of
+    /// its caret.
+    pub executed: Vec<(String, usize)>,
     /// The caller and the clock.
     pub hooks: Hooks,
 }
@@ -62,6 +66,7 @@ impl Default for State {
             labels: Vec::new(),
             depth: 0,
             site: None,
+            executed: Vec::new(),
             hooks: Hooks::default(),
         }
     }

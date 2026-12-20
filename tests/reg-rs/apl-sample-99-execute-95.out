@@ -1,0 +1,69 @@
+      ⍝!MODES (E)
+      ⍝ Execute in APL2: ⍎R evaluates the statement R represents.
+      ⍎'⍳4'
+1 2 3 4
+      1+⍎'⍳4'
+2 3 4 5
+      ⍎'195÷5×13'
+3
+      ⍎'''AGNES'''
+AGNES
+      ⍝ An assignment executed shows nothing.
+      ⍎'MATRIX←3 3⍴⍳9'
+      MATRIX
+1 2 3
+4 5 6
+7 8 9
+      ⍝ An empty statement has no value: conditional execution.
+      V←⍳0
+      ⍎(0=⍴V)/'''EMPTY'''
+EMPTY
+      CTR←0
+      ⍎(1=CTR)/'124'
+      S←⍎''
+VALUE ERROR
+      S←⍎''
+        ^
+      ⍝ An error is shown inside the statement, then at the execute.
+      1+⍎'2÷0'
+DOMAIN ERROR
+      2÷0
+       ^
+      1+⍎'2÷0'
+        ^
+      ⍝ A branch, only from an execute leftmost in its statement.
+      ∇Z←F
+[1]   Z←1
+[2]   ⍎'→L1'
+[3]   Z←2
+[4]   L1:Z←Z+10
+[5]   ∇
+      F
+11
+      2+⍎'→1'
+SYNTAX ERROR
+      →1
+      ^
+      2+⍎'→1'
+        ^
+      ⍎¨'2+2' '3×3'
+4 9
+      ⍝ Monadic format: the display as a simple character array.
+      ⍕4×⍳4
+4 8 12 16
+      ⍴⍕4×⍳4
+9
+      R←2 3⍴'ONE' 1 1 'TWO' 2 22
+      ⍕R
+ ONE 1  1 
+ TWO 2 22 
+      ⍴⍕R
+2 10
+      D←(1 2) (3 4 5) 6 (2 2 3⍴6+⍳12)
+      ⍴⍕D
+5 27
+      ⎕PP←5
+      I←⍕÷3 6
+      ⎕PP←10
+      I
+0.33333 0.16667

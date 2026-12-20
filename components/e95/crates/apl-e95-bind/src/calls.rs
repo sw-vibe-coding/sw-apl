@@ -1,6 +1,6 @@
 //! The functions' rules, and the loop that applies every rule.
 
-use apl_e95_apply::{Func, dyad, monad};
+use apl_e95_apply::{Func, direct, dyad};
 use apl_e95_cell::{Cell, splice, top};
 use apl_e95_state::State;
 use apl_e95_value::{AplResult, Array};
@@ -22,7 +22,9 @@ pub fn settle(stack: &mut Vec<Cell>, st: &mut State, dop_next: bool) -> AplResul
 }
 
 /// `l f r`, or `f r` without `l`. At the statement's left end, where
-/// nothing uses the value, a defined function may give none.
+/// nothing uses the value, a defined function or an execute may give
+/// none. An execute applied here is applied directly, not by an
+/// operator.
 fn apply(
     f: &Func,
     l: Option<&Array>,
@@ -31,12 +33,15 @@ fn apply(
     edge: bool,
 ) -> AplResult<Option<Array>> {
     match (f, l) {
+        (Func::Prim('⍎', None), None) if edge => {
+            Ok((st.hooks.execute)(r, true, st)?.map(|(a, _)| a))
+        }
         (Func::Defined(name), l) if edge => (st.hooks.call)(name, None, l, Some(r), st),
         (Func::Operator { name, left, right }, l) if edge => {
             (st.hooks.call)(name, Some((left, right.as_deref())), l, Some(r), st)
         }
         (f, Some(l)) => dyad(f, l, r, st).map(Some),
-        (f, None) => monad(f, r, st).map(Some),
+        (f, None) => direct(f, r, st).map(Some),
     }
 }
 
@@ -69,7 +74,7 @@ fn monadic(stack: &mut Vec<Cell>, st: &mut State) -> AplResult<bool> {
     if let Some([_, Cell::Fun(..), Cell::Fun(g, at), Cell::Noun { a: r, .. }]) =
         top(stack, 4).as_deref()
     {
-        let (z, at) = (monad(g, r, st).map_err(|e| e.at(*at))?, *at);
+        let (z, at) = (direct(g, r, st).map_err(|e| e.at(*at))?, *at);
         splice(stack, 2, 2, Cell::noun(z, at));
         return Ok(true);
     }

@@ -52,6 +52,7 @@ impl Default for Session {
         let st = State {
             hooks: Hooks {
                 call: apl_e95_call::call,
+                execute: apl_e95_execute::execute,
                 clock: apl_e95_clock::stamp,
             },
             ..State::default()

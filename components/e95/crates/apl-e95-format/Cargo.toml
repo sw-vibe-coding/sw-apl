@@ -1,0 +1,15 @@
+[package]
+name = "apl-e95-format"
+description = "sw-apl2 (E) '95: monadic format, the display as a character array"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+apl-e95-value = { path = "../apl-e95-value" }
+apl-e95-display = { path = "../apl-e95-display" }
+
+[lints]
+workspace = true

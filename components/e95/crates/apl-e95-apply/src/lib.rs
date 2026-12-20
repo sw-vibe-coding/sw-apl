@@ -8,5 +8,5 @@ mod derived;
 mod func;
 mod prim;
 
-pub use func::{Func, Operand, dyad, monad};
+pub use func::{Func, Operand, direct, dyad, monad};
 pub use prim::{index, simple};

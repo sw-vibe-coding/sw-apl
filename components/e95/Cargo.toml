@@ -12,6 +12,8 @@ members = [
     "crates/apl-e95-cscalar",
     "crates/apl-e95-cbase",
     "crates/apl-e95-cmatrix",
+    "crates/apl-e95-format",
+    "crates/apl-e95-execute",
     "crates/apl-e95-lex",
     "crates/apl-e95-grid",
     "crates/apl-e95-display",

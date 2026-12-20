@@ -143,7 +143,7 @@ outline and the examples the tests start from.
 - **The character set:**
   - `⎕AV` is 256 characters in EBCDIC order.
   - `⎕AF` maps characters to numbers and back, always in origin 0.
-  - [LR] appendix A gives the table. It is built in `e95-system`.
+  - [LR] appendix A gives the table. It is built in `e95-sysvars`.
 
 ### Syntax
 
@@ -222,6 +222,12 @@ Grouped by the step that builds them.
 - **`e95-partition`:** partition `⊂`, with and without an axis.
 - **`e95-complex-matrix`:** matrix divide and inverse `⌹` on complex
   numbers.
+- **`e95-execute-format`**, split from `e95-system`: execute `⍎` and
+  monadic format `⍕`.
+- **`e95-format-dyadic`**, split from `e95-system`: dyadic format, by
+  specification and by example, with `⎕FC`.
+- **`e95-sysvars`** and **`e95-sysfns`**, split from `e95-system`: the
+  system variables, and the system functions with the state indicator.
 
 Each step reads its own pages of [LR] chapter 5 and writes the rules
 here as it goes.
@@ -491,7 +497,7 @@ weights.
   left argument name has no value: `⎕NC 'Y'` is 0, and using it is a
   VALUE ERROR. A left argument given to a function whose header has
   none is a SYNTAX ERROR (**ours**: APL2 has VALENCE ERROR, which
-  `e95-system` brings).
+  `e95-sysfns` brings).
 - **Local names**, the arguments and the labels included, put aside
   what they meant for the call -- a variable or a function -- and give
   it back after, so a function it calls sees them (dynamic scope). A
@@ -513,7 +519,7 @@ weights.
 - **A niladic function** is called where its name stands.
 - **An error in a function** is reported with the function's name and
   line, `AVERAGE[1] Z←(+/X)÷⍴X`, the caret counted from that line. With
-  no state indicator yet (**ours**, until `e95-system`), the function
+  no state indicator yet (**ours**, until `e95-sysfns`), the function
   does not stay suspended: its local names are given back and the
   session returns to immediate execution.
 - **Recursion** is limited to 100 calls deep; beyond that is WS FULL
@@ -532,8 +538,8 @@ weights.
 
 ## System functions and variables
 
-[LR] chapter 6. Built in `e95-system`, apart from the ones the
-earlier steps need.
+[LR] chapter 6. Built in `e95-sysvars` and `e95-sysfns`, apart from
+the ones the earlier steps need.
 
 - **Functions:**
   - `⎕AF`, `⎕AT`, `⎕CR`, `⎕DL`, `⎕EA`, `⎕EC`, `⎕ES`, `⎕EX`;
@@ -578,12 +584,32 @@ earlier steps need.
 - **Input and output:**
   - `⍞` always gives a vector.
   - `⎕PR` decides what replaces the prompt in `⍞` input.
+- **Execute** `⍎R` ([LR] chapter 5):
+  - R is a simple character scalar or vector, else RANK ERROR above
+    rank 1 or DOMAIN ERROR; an empty R is the empty statement.
+  - Its expressions run left to right, as on a line with diamonds; a
+    value not the last and not assigned is shown (**ours**: [LR] does
+    not say), and the last one's is the result.
+  - An empty statement, or a function that gives no result, has no
+    value: `⍎''` shows nothing, and `S←⍎''` is a VALUE ERROR.
+  - An assignment executed leftmost on a line shows nothing:
+    `⍎'M←3 3⍴⍳9'`.
+  - An error inside R is reported with R at the input indent and its
+    caret, then the line with the caret under the `⍎`.
+  - A branch is executed only by an execute leftmost in its statement
+    and not applied by an operator: `⍎'→L1'` on a function's line
+    branches, `2+⍎'→L1'` is a SYNTAX ERROR and `⍎¨'2+2' '→L1'` a
+    DOMAIN ERROR.
 - **Format:**
-  - Monadic `⍕` handles nested and mixed arrays.
+  - Monadic `⍕` handles nested and mixed arrays: a simple character
+    array is itself; a simple array keeps its shape but the last axis,
+    the width of its lines; a nested array is a vector when every item
+    at every depth is a scalar or a vector, and otherwise a matrix of
+    its display's lines. It follows `⎕PP`.
   - Dyadic `⍕` takes a width and precision, or a picture (format by
-    example).
-  - `⎕FC` controls the decimal point, comma, fill, overflow,
-    print-as-blank and minus characters.
+    example), and `⎕FC` controls the decimal point, comma, fill,
+    overflow, print-as-blank and minus characters, in
+    `e95-format-dyadic`. **Not implemented:** dyadic `⍕`.
 
 ## System commands
 
@@ -654,7 +680,7 @@ earlier steps need.
   - `∇F` opens an existing function after its last line; a whole
     header for a function that exists is a DEFN ERROR.
 - **`)EDITOR 2`**, the full-screen editor, fits the 3279 page. It
-  follows `e95-system` if the owner wants it.
+  follows `e95-sysfns` if the owner wants it.
 - **Named editors** (`)EDITOR name`, a host editor) are left out.
 
 ## Shared variables and auxiliary processor 126
