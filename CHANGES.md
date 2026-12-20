@@ -12,8 +12,14 @@ counts, deferred follow-ups), see
 narratives, see [`docs/saga.md`](docs/saga.md).
 
 
+## 2026-12-20
+
+- saga: complete 072-e95-execute-format, split e95-system
+- e95: execute and monadic format (step 072)
+
 ## 2026-12-19
 
+- docs(changes): refresh CHANGES.md to HEAD
 - saga: complete 071-e95-complex-matrix
 - e95: matrix divide and inverse on complex numbers (step 071)
 
