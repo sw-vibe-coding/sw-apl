@@ -28,6 +28,7 @@ export async function model2741(host) {
   const stage = stageFor(THREE, host);
   const rig = rigFor(THREE, gltf.scene, config);
   stage.scene.add(gltf.scene);
+  slideRoller(THREE, gltf.scene);
   const sheet = sheetFor(THREE, gltf.scene);
   stage.scene.add(sheet.mesh);
   const look = aim(THREE, stage, rig, config);
@@ -265,6 +266,28 @@ function sheetFor(THREE, root) {
       draw();
     },
   };
+}
+
+// The paper bail's left roller, slid along its rod to just right of
+// the middle one, as an operator slides it, so it does not hide the
+// start of the line being typed. The rollers are part of the platen's
+// mesh: the left one is the vertices between x -0.153 and -0.137.
+function slideRoller(THREE, root) {
+  const mesh = root.getObjectByName("static_platen_rubber");
+  root.updateMatrixWorld(true);
+  const geometry = mesh.geometry.clone();
+  const position = geometry.getAttribute("position");
+  const back = mesh.matrixWorld.clone().invert();
+  const v = new THREE.Vector3();
+  for (let i = 0; i < position.count; i++) {
+    v.fromBufferAttribute(position, i).applyMatrix4(mesh.matrixWorld);
+    if (v.x < -0.153 || v.x > -0.137) continue;
+    v.x += 0.16;
+    v.applyMatrix4(back);
+    position.setXYZ(i, v.x, v.y, v.z);
+  }
+  geometry.computeBoundingSphere();
+  mesh.geometry = geometry;
 }
 
 // Where the form's own data puts the printing on `canvas`, in its
