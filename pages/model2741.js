@@ -16,9 +16,6 @@ const here = (path) => new URL(`${path}${at}`, import.meta.url).href;
 const LINE_M = 0.0254 / 6;
 // The canvas the sheet is drawn on, pixels to a meter.
 const PX_M = 4000;
-// Fan-fold paper for the 2741: 14 7/8 inches across, its half-inch
-// tractor margins outside the carriage's 130 columns.
-const PAPER_M = 14.875 * 0.0254;
 
 // Build the view in `host`. What is returned follows the printer's
 // events and the line being typed.
@@ -31,7 +28,7 @@ export async function model2741(host) {
   const stage = stageFor(THREE, host);
   const rig = rigFor(THREE, gltf.scene, config);
   stage.scene.add(gltf.scene);
-  const sheet = sheetFor(THREE, gltf.scene, config);
+  const sheet = sheetFor(THREE, gltf.scene);
   stage.scene.add(sheet.mesh);
   const look = aim(THREE, stage, rig, config);
   const controls = new OrbitControls(stage.camera, stage.renderer.domElement);
@@ -197,37 +194,34 @@ function mover(rig, draw) {
   };
 }
 
-// The paper: continuous fan-fold green-bar, one strip from the platen
-// up past the top of the machine, over, and down behind it, with the
-// lines printed so far, the newest at the platen. It starts where the
-// model's own sheet does and leans back as that one does, and is as
-// wide as the paper the 2741 took, centered on the carriage's travel,
-// so column 1 prints to the right of the holes; the model's sheet is
-// hidden.
-function sheetFor(THREE, root, config) {
+// The paper: the model's own continuous form, 14 7/8 inches across,
+// wrapped on the platen and rising behind it, with the lines printed
+// so far, the newest on the print line. It is drawn on a copy of the
+// sheet outside the model, so the shading modes leave it alone; the
+// model's sheet, hidden in the model as it comes, stays hidden.
+function sheetFor(THREE, root) {
   // The loader writes a space in a node's name as an underscore.
   const sheet = root.getObjectByName("2741_loaded_paper_sheet");
-  const box = new THREE.Box3().setFromObject(sheet);
-  const size = box.getSize(new THREE.Vector3());
+  const form = sheet.userData;
   sheet.visible = false;
-  const path = strip(box, size);
-  const middle = config.left_x_m + (config.max_column * config.pitch_m) / 2;
-  const left = middle - PAPER_M / 2;
+  root.updateMatrixWorld(true);
   const canvas = document.createElement("canvas");
-  canvas.width = Math.round(PAPER_M * PX_M);
-  canvas.height = Math.round(path.length * PX_M);
+  canvas.width = Math.round(form.form_width_in * 0.0254 * PX_M);
+  canvas.height = Math.round(form.sheet_length_m * PX_M);
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = 4;
-  const mesh = new THREE.Mesh(ribbon(THREE, PAPER_M, path.points),
+  const mesh = new THREE.Mesh(sheet.geometry,
     new THREE.MeshBasicMaterial({ map: texture, side: THREE.DoubleSide, toneMapped: false }));
-  mesh.position.x = middle;
+  mesh.matrixAutoUpdate = false;
+  mesh.matrix.copy(sheet.matrixWorld);
+  const at = place(form, canvas);
   const lines = [""];
   let gone = 0;
   let typed = null;
   let column = 0;
   const draw = () => {
-    paint(canvas, { lines, gone, typed }, { left: (config.left_x_m - left) * PX_M, pitch: config.pitch_m * PX_M });
+    paint(canvas, { lines, gone, typed }, at);
     texture.needsUpdate = true;
   };
   const trim = () => {
@@ -273,51 +267,19 @@ function sheetFor(THREE, root, config) {
   };
 }
 
-// The strip's path in the machine's YZ plane, from the platen: up and
-// back along the model's sheet and beyond it, over a fold, and down
-// behind. Each point has its distance along the strip, `s`.
-function strip(box, size) {
-  const lean = Math.atan2(size.z, size.y);
-  const up = [Math.cos(lean), -Math.sin(lean)];
-  const rise = Math.hypot(size.y, size.z) + 0.12;
-  const radius = 0.03;
-  const points = [];
-  let [y, z, s] = [box.min.y, box.max.z, 0];
-  const to = (ny, nz) => {
-    s += Math.hypot(ny - y, nz - z);
-    [y, z] = [ny, nz];
-    points.push({ y, z, s });
+// Where the form's own data puts the printing on `canvas`, in its
+// pixels: column 1's left edge, the column pitch, the print line's
+// baseline (the canvas's top row is the sheet's top, v = 1) and the
+// width of each pin strip.
+function place(form, canvas) {
+  const pitch = form.column_step_u * canvas.width;
+  const lh = form.line_step_v * canvas.height;
+  return {
+    left: form.column1_u * canvas.width - pitch / 2,
+    pitch,
+    base: (1 - form.print_line_v) * canvas.height + lh * 0.3,
+    margin: form.print_area_uv[0] * canvas.width,
   };
-  points.push({ y, z, s });
-  for (let i = 1; i <= 24; i++) to(box.min.y + up[0] * rise * i / 24, box.max.z + up[1] * rise * i / 24);
-  // Over the fold: from leaning back to hanging straight down.
-  const [cy, cz] = [y - Math.sin(lean) * radius, z - Math.cos(lean) * radius];
-  const start = Math.atan2(y - cy, z - cz);
-  for (let i = 1; i <= 16; i++) {
-    const a = start + ((Math.PI - start) * i) / 16;
-    to(cy + radius * Math.sin(a), cz + radius * Math.cos(a));
-  }
-  for (let i = 1; i <= 12; i++) to(y - 0.2 / 12, z);
-  return { points, length: s };
-}
-
-// A strip of `width` along `points`, its texture running the length:
-// the bottom of the texture at the platen.
-function ribbon(THREE, width, points) {
-  const total = points.at(-1).s;
-  const position = [];
-  const uv = [];
-  const index = [];
-  points.forEach(({ y, z, s }, i) => {
-    position.push(-width / 2, y, z, width / 2, y, z);
-    uv.push(0, s / total, 1, s / total);
-    if (i) index.push(2 * i - 2, 2 * i - 1, 2 * i, 2 * i - 1, 2 * i + 1, 2 * i);
-  });
-  const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute("position", new THREE.Float32BufferAttribute(position, 3));
-  geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
-  geometry.setIndex(index);
-  return geometry;
 }
 
 // Fan-fold green-bar paper with `lines` on it, the last at the platen
@@ -325,17 +287,15 @@ function ribbon(THREE, width, points) {
 // sprocket hole every half inch in each tractor margin, and a
 // perforation every eleven inches, all counted from the first line
 // printed, so they move with the paper. `gone` lines have run off.
-function paint(canvas, { lines, gone, typed }, { left, pitch }) {
+function paint(canvas, { lines, gone, typed }, { left, pitch, base, margin }) {
   const g = canvas.getContext("2d");
   const lh = LINE_M * PX_M;
   const shown = typed === null ? lines : [...lines.slice(0, -1), lines.at(-1) + typed];
-  // The newest line just above the paper bail, where it can be read.
-  const base = canvas.height - lh * 2.6;
+  // The newest line on the print line, the earlier ones up the sheet.
   const y = (i) => base - (shown.length - 1 - i) * lh;
   const first = Math.max(0, shown.length - Math.ceil(canvas.height / lh) - 1);
   g.fillStyle = "#fbfcf7";
   g.fillRect(0, 0, canvas.width, canvas.height);
-  const margin = lh * 3;
   for (let i = first - 6; i < shown.length + 6; i++) {
     const n = i + gone;
     const top = y(i) - lh * 0.8;
