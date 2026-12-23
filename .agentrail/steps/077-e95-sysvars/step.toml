@@ -1,4 +1,4 @@
-number = 75
+number = 77
 slug = "e95-sysvars"
 status = "in-progress"
 description = "Split from e95-system: the APL2 Release 2 system variables per docs/mode-e.md..."

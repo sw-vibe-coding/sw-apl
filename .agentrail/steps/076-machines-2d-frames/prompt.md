@@ -1,0 +1,1 @@
+Owner direction 2026-12-23 in docs/plan.md (split from machines-refresh): render the 2D views that are renders again from console-3D's new models, the (C) TRS-80 monitor frame trs80-monitor.webp and the (D) PC desk frame 83-desk.webp, and measure each screen's glass again for crt.js, desk.js and demo.html. Check in Chrome, publish, check-pages, gates.

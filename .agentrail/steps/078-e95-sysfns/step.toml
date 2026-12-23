@@ -1,4 +1,4 @@
-number = 76
+number = 78
 slug = "e95-sysfns"
 status = "pending"
 description = "Split from e95-system: the APL2 Release 2 system functions per docs/mode-e.md..."
