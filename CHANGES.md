@@ -12,8 +12,20 @@ counts, deferred follow-ups), see
 narratives, see [`docs/saga.md`](docs/saga.md).
 
 
+## 2026-12-23
+
+- saga: complete 074-machines-refresh; insert 075-u74-print-bar and 076-machines-2d-frames
+- plan: (U)'s printer with or without the APL print bar; machines-refresh's 2D frames split out
+- pages: the 2741's left bail roller slid right, off the typed line (step 074, part 5)
+- pages: the 029's card moves left a column per punch (step 074, part 4)
+- pages: 029 card in the transport, 2741 printing on the form at column 1 (step 074, part 3)
+- pages: today's 5100, PC and 3279, Bob thumbnails, 2741 paper (step 074, part 2)
+- saga: insert 074-machines-refresh before e95-sysvars
+- pages: the 2741, 029 and TRS-80 from console-3D's new models (step 074, part 1)
+
 ## 2026-12-22
 
+- docs(changes): refresh CHANGES.md to HEAD
 - saga: complete 073-e95-format-dyadic
 - e95: dyadic format and QUAD FC (step 073)
 
