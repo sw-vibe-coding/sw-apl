@@ -13,17 +13,17 @@ const at = new URL(import.meta.url).search;
 const here = (path) => new URL(`${path}${at}`, import.meta.url).href;
 
 // The screen's texture: 80 columns by 32 rows, its pixels in the
-// glass's own proportions (295 mm by 266 mm in the model).
-const TEX = { width: 1280, height: 1154, cols: 80, rows: 32, left: 40, top: 33, cell: 34.4 };
+// glass's own proportions (332 mm by 246 mm in the model).
+const TEX = { width: 1280, height: 948, cols: 80, rows: 32, left: 40, top: 26, cell: 28 };
 const INK = { in: "#46e8e0", out: "#3fdc5a", err: "#ff5050" };
 // Each view: what it looks at, and from where -- the turn about the
 // upright, the angle down from overhead and the distance, in degrees
 // and meters, as console-3D's viewer gives a view. The screen's center
-// is at (0, 0.33, 0.028), facing +Z.
+// is at (0, 0.256, 0.027), facing +Z.
 const VIEWS = {
-  closeup: { target: [0, 0.33, 0.028], at: [0, 90, 0.52] },
-  half: { target: [0, 0.25, 0.1], at: [12, 66, 1.25] },
-  full: { target: [0, 0.22, -0.02], at: [28, 66, 1.55] },
+  closeup: { target: [0, 0.256, 0.027], at: [0, 90, 0.58] },
+  half: { target: [0, 0.176, 0.1], at: [12, 66, 1.25] },
+  full: { target: [0, 0.146, -0.02], at: [28, 66, 1.55] },
 };
 const VIEW = "sw-apl-3279-view";
 

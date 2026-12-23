@@ -15,12 +15,12 @@ const here = (path) => new URL(`${path}${at}`, import.meta.url).href;
 const MONO = "left APL monitor green phosphor";
 const COLOR = "right graphics monitor green phosphor";
 // Each view, as stage3d.js frames it. The monochrome screen's center
-// is near (-0.034, 0.304, 0.097), facing +Z; the color one's near
-// (0.467, 0.159, 0.077), turned 10 degrees toward it.
+// is near (-0.011, 0.304, 0.118), facing +Z; the color one's near
+// (0.469, 0.159, 0.063), turned toward it.
 const VIEWS = {
-  closeup: { target: [-0.034, 0.304, 0.097], at: [0, 90, 0.4] },
-  half: { target: [0.2, 0.2, 0.12], at: [0, 72, 1.25] },
-  full: { target: [0.2, 0.17, 0.02], at: [24, 62, 1.75] },
+  closeup: { target: [-0.011, 0.304, 0.118], at: [0, 90, 0.4] },
+  half: { target: [0.223, 0.2, 0.141], at: [0, 72, 1.25] },
+  full: { target: [0.223, 0.17, 0.041], at: [24, 62, 1.75] },
 };
 const TITLES = {
   closeup: "Face the monochrome screen, to read it",

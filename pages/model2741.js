@@ -16,6 +16,9 @@ const here = (path) => new URL(`${path}${at}`, import.meta.url).href;
 const LINE_M = 0.0254 / 6;
 // The canvas the sheet is drawn on, pixels to a meter.
 const PX_M = 4000;
+// Fan-fold paper for the 2741: 14 7/8 inches across, its half-inch
+// tractor margins outside the carriage's 130 columns.
+const PAPER_M = 14.875 * 0.0254;
 
 // Build the view in `host`. What is returned follows the printer's
 // events and the line being typed.
@@ -197,8 +200,10 @@ function mover(rig, draw) {
 // The paper: continuous fan-fold green-bar, one strip from the platen
 // up past the top of the machine, over, and down behind it, with the
 // lines printed so far, the newest at the platen. It starts where the
-// model's own sheet does and leans back as that one does; the model's
-// sheet is hidden.
+// model's own sheet does and leans back as that one does, and is as
+// wide as the paper the 2741 took, centered on the carriage's travel,
+// so column 1 prints to the right of the holes; the model's sheet is
+// hidden.
 function sheetFor(THREE, root, config) {
   // The loader writes a space in a node's name as an underscore.
   const sheet = root.getObjectByName("2741_loaded_paper_sheet");
@@ -206,21 +211,23 @@ function sheetFor(THREE, root, config) {
   const size = box.getSize(new THREE.Vector3());
   sheet.visible = false;
   const path = strip(box, size);
+  const middle = config.left_x_m + (config.max_column * config.pitch_m) / 2;
+  const left = middle - PAPER_M / 2;
   const canvas = document.createElement("canvas");
-  canvas.width = Math.round(size.x * PX_M);
+  canvas.width = Math.round(PAPER_M * PX_M);
   canvas.height = Math.round(path.length * PX_M);
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = 4;
-  const mesh = new THREE.Mesh(ribbon(THREE, size.x, path.points),
+  const mesh = new THREE.Mesh(ribbon(THREE, PAPER_M, path.points),
     new THREE.MeshBasicMaterial({ map: texture, side: THREE.DoubleSide, toneMapped: false }));
-  mesh.position.x = (box.min.x + box.max.x) / 2;
+  mesh.position.x = middle;
   const lines = [""];
   let gone = 0;
   let typed = null;
   let column = 0;
   const draw = () => {
-    paint(canvas, { lines, gone, typed }, { left: (config.left_x_m - box.min.x) * PX_M, pitch: config.pitch_m * PX_M });
+    paint(canvas, { lines, gone, typed }, { left: (config.left_x_m - left) * PX_M, pitch: config.pitch_m * PX_M });
     texture.needsUpdate = true;
   };
   const trim = () => {

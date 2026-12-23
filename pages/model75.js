@@ -13,11 +13,11 @@ const here = (path) => new URL(`${path}${at}`, import.meta.url).href;
 // glTF's do, the first row at the top, so the canvas is not flipped.
 const GLASS = "5100 display screen";
 // Each view, as stage3d.js frames it. The screen's center is near
-// (-0.132, 0.141, 0.080), facing forward and tilted 8 degrees up.
+// (-0.133, 0.141, 0.115), facing forward and tilted 8 degrees up.
 const VIEWS = {
-  closeup: { target: [-0.132, 0.141, 0.08], at: [0, 82, 0.14] },
-  half: { target: [-0.05, 0.1, 0.13], at: [10, 60, 0.7] },
-  full: { target: [0, 0.09, 0.02], at: [28, 60, 1.0] },
+  closeup: { target: [-0.133, 0.141, 0.115], at: [0, 82, 0.16] },
+  half: { target: [-0.05, 0.1, 0.165], at: [10, 60, 0.7] },
+  full: { target: [0, 0.09, 0.055], at: [28, 60, 1.0] },
 };
 const TITLES = { closeup: "Face the screen, to read it", half: "The screen and the keyboard", full: "The whole 5100" };
 
