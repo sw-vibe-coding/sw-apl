@@ -1,6 +1,6 @@
-number = 74
+number = 75
 slug = "e95-sysvars"
-status = "pending"
+status = "in-progress"
 description = "Split from e95-system: the APL2 Release 2 system variables per docs/mode-e.md..."
 role = "production"
 context_files = []
