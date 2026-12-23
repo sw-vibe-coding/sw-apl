@@ -12,8 +12,14 @@ counts, deferred follow-ups), see
 narratives, see [`docs/saga.md`](docs/saga.md).
 
 
+## 2026-12-22
+
+- saga: complete 073-e95-format-dyadic
+- e95: dyadic format and QUAD FC (step 073)
+
 ## 2026-12-20
 
+- docs(changes): refresh CHANGES.md to HEAD
 - saga: complete 072-e95-execute-format, split e95-system
 - e95: execute and monadic format (step 072)
 
