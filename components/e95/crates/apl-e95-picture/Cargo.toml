@@ -1,0 +1,15 @@
+[package]
+name = "apl-e95-picture"
+description = "sw-apl2 (E) '95's format by example: numbers laid out by a picture, under QUAD FC"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+apl-e95-field = { path = "../apl-e95-field" }
+apl-value = { path = "../../../value/crates/apl-value" }
+
+[lints]
+workspace = true

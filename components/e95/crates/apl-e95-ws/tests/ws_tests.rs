@@ -68,7 +68,7 @@ fn every_value_comes_back_the_same() {
 #[test]
 fn a_workspace_is_written_and_read_back() {
     let mut st = state();
-    for line in ["A←(1 2) 'X'", "B←2 2⍴'ABCD'", "⎕IO←0", "⎕PP←5"] {
+    for line in ["A←(1 2) 'X'", "B←2 2⍴'ABCD'", "⎕IO←0", "⎕PP←5", "⎕FC←',.'"] {
         let _ = apl_e95_run::run(line, &mut st);
     }
     let fixed = apl_e95_fns::fix(&["Z←F X".to_string(), "L:Z←X+1".to_string()], &mut st);
@@ -83,6 +83,8 @@ fn a_workspace_is_written_and_read_back() {
     );
     assert_eq!(back.vars, st.vars);
     assert_eq!((back.io, back.pp), (0, 5));
+    assert!(written.contains("\n⎕FC←',.'\n"));
+    assert_eq!(back.fc, [',', '.']);
     assert_eq!(back.fns["F"].cr(), ["Z←F X", "L:Z←X+1"]);
 }
 

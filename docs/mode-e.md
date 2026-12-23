@@ -606,10 +606,38 @@ the ones the earlier steps need.
     the width of its lines; a nested array is a vector when every item
     at every depth is a scalar or a vector, and otherwise a matrix of
     its display's lines. It follows `⎕PP`.
-  - Dyadic `⍕` takes a width and precision, or a picture (format by
-    example), and `⎕FC` controls the decimal point, comma, fill,
-    overflow, print-as-blank and minus characters, in
-    `e95-format-dyadic`. **Not implemented:** dyadic `⍕`.
+  - Format by specification, `L⍕R` with integers `L`: a width and
+    precision pair for each column, one pair for every column, or a
+    precision alone (width 0). A positive precision gives that many
+    decimal places, 0 a whole number, and a negative one scaled form
+    with that many digits and a power of ten as short as it can be
+    (`4.6899E¯1`). A whole part of 0 is left out when there are places
+    (`.47`). Numbers line up on the decimal point and a column is
+    right-justified; a column of characters only is left-justified. R
+    may hold real numbers, characters and simple character vectors;
+    anything else is a DOMAIN ERROR, as `2⍕1(2 3)` is. `⎕FC[1 4 6]`
+    give the decimal point, the overflow fill and the minus sign.
+  - Width 0 is one more than the widest item in the column, as the
+    LR's text says. The LR's printed `0⍕A` shows its first column
+    without the leading blank; **ours** follows the text.
+  - Format by example, `L⍕R` with a picture `L`, on simple real
+    numbers, as Figure 23 gives the control characters 0 to 9 and the
+    decorators. 1, 2 and 3 float a decoration by the number's sign.
+    Where a field has more than one of them, each applies to its own
+    side of the decimal point; where it has one, to both. A 4 shows
+    the decorations on its side as entered. An 8 fills the digits'
+    places with `⎕FC[3]`, and the decorations stay where they are.
+    `⎕FC[1 2 3 4 5]` give the point, the comma, the fill, the
+    overflow fill and the print-as-blank character.
+  - The code is built from (D) '83's picture format, which reads PC
+    APL's rules for 1 to 4 and 8, and it changes those rules to the
+    LR's. (D) is unchanged.
+  - `⎕FC` is a character vector of any length, of which format reads
+    the first six; missing ones are the clear workspace's. It can be
+    indexed in an assignment (`⎕FC[4]←'?'`), and a workspace keeps it.
+    **Ours:** assigning `⎕FC` anything but characters is a DOMAIN
+    ERROR at once, where APL2 waits and reports a `⎕FC` ERROR when
+    format uses it.
 
 ## System commands
 
@@ -837,9 +865,8 @@ IBM's GRAPHPAK, written as APL2 defined functions over AP 126.
     vector joined by `AND` to a graph of the same length takes that
     graph's X's, so `PLOT Y1 AND Y2 VS X` plots both against `X`.
 
-  So GRAPHS runs on flat APL2, without format or indexed assignment,
-  which (E) has not got yet: its labels are formatted by a function of
-  its own.
+  So GRAPHS runs on flat APL2, without format or indexed assignment:
+  its labels are formatted by a function of its own.
 
 ## Left out
 

@@ -50,11 +50,10 @@ pub fn dyad(
     if let Some(z) = crate::structure::dyad(g, x, l, r, st) {
         return Some(z);
     }
-    if x.is_some() {
-        return None;
-    }
     Some(match g {
+        _ if x.is_some() => return None,
         '≡' => Ok(Array::number(Number::Int(i64::from(matches(l, r, st.ct))))),
+        '⍕' => apl_e95_layout::dyadic(l, r, &st.fc),
         _ if flat(l).is_some() && flat(r).is_some() && !LEAVES.contains(g) => return None,
         '⍴' => reshape(l, r),
         '⊥' => apl_e95_cbase::decode(l, r),

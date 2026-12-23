@@ -41,13 +41,14 @@ pub fn specify(
 }
 
 /// Where a selective specification's left side ending at `end` starts:
-/// `NAME[...]`, or a parenthesized expression that is not only names
+/// `NAME[...]` or `⎕NAME[...]`, or a parenthesized expression that is not only names
 /// (that is a vector specification).
 fn left_side(toks: &[Tok], end: usize) -> Option<usize> {
     let open = opening(toks, end)?;
     match toks[end].kind {
         Kind::RBrack => {
-            (open > 0 && matches!(toks[open - 1].kind, Kind::Name(_))).then(|| open - 1)
+            let named = matches!(toks.get(open.wrapping_sub(1)), Some(t) if matches!(t.kind, Kind::Name(_) | Kind::Quad(_)));
+            named.then(|| open - 1)
         }
         Kind::RParen if names(&toks[open + 1..end]) => None,
         Kind::RParen => Some(open),

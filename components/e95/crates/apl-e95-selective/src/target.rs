@@ -42,14 +42,14 @@ pub(crate) fn peeled(inner: &[Tok], st: &State) -> Option<(Vec<Tok>, usize, Vec<
     Some((toks, t, steps))
 }
 
-/// The rightmost name outside brackets.
+/// The rightmost name, or system variable's name, outside brackets.
 fn rightmost(toks: &[Tok]) -> Option<usize> {
     let mut depth = 0usize;
     for k in (0..toks.len()).rev() {
         match &toks[k].kind {
             Kind::RBrack => depth += 1,
             Kind::LBrack => depth = depth.saturating_sub(1),
-            Kind::Name(_) if depth == 0 => return Some(k),
+            Kind::Name(_) | Kind::Quad(_) if depth == 0 => return Some(k),
             _ => {}
         }
     }

@@ -13,7 +13,7 @@ pub fn text(st: &State, stamp: &str) -> String {
         "⍝!MODES (E)".to_string(),
         format!("⍝!SAVED {stamp}"),
     ];
-    for name in ["IO", "CT", "PP", "RL"] {
+    for name in ["IO", "CT", "PP", "RL", "FC"] {
         if let Some(a) = st.sys(name) {
             out.push(format!("⎕{name}←{}", literal(&a)));
         }

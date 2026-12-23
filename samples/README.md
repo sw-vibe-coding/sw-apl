@@ -291,6 +291,13 @@ execution with no value, an error shown inside the executed statement
 and at the execute, a branch from an execute in a function and one
 that is a SYNTAX ERROR, and the display as a character array.
 
+`99-format-95.apl` shows (E) '95's dyadic format: columns given a
+width and a precision, decimal and scaled, with character columns
+beside them; numbers laid out in pictures with fixed and floating
+decorations, zero padding, a field mark and scaled form; and the
+format control, its overflow fill, fill character and the decimal
+point and minus sign it names.
+
 `99-complex-95.apl` shows (E) '95's complex numbers: constants in J,
 D and R notation shown in J; conjugate, magnitude, direction and the
 four arithmetic functions; roots and logarithms of negative numbers;

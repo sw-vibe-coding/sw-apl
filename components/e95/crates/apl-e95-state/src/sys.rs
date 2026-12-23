@@ -1,6 +1,6 @@
 //! The system variables by name.
 
-use apl_e95_value::{AplError, AplResult, Array, ErrorKind, Item, Number};
+use apl_e95_value::{AplError, AplResult, Array, ErrorKind, Item, Number, chars};
 
 use crate::state::State;
 
@@ -15,6 +15,11 @@ impl State {
             "PP" => whole(self.pp),
             "PW" => whole(self.pw),
             "RL" => i64::try_from(self.link).map_or(Number::Float(f64::MAX), Number::Int),
+            "FC" => {
+                return Some(Array::vector(
+                    self.fc.iter().map(|&c| Item::Char(c)).collect(),
+                ));
+            }
             _ => return None,
         };
         Some(Array::number(n))
@@ -26,6 +31,17 @@ impl State {
     /// VALUE ERROR for a name (E) has not got; DOMAIN ERROR for a
     /// value the variable cannot take.
     pub fn set_sys(&mut self, name: &str, value: &Array) -> AplResult<()> {
+        if name != "FC" {
+            return self.set_number(name, value);
+        }
+        // `⎕FC`: characters, a scalar or a vector, of any length.
+        let text = chars(value).filter(|_| value.shape.len() < 2 && !value.items.is_empty());
+        self.fc = text.ok_or_else(|| AplError::new(ErrorKind::Domain))?;
+        Ok(())
+    }
+
+    /// Set the system variable `name`, which takes one number.
+    fn set_number(&mut self, name: &str, value: &Array) -> AplResult<()> {
         let n = one(value)?;
         let domain = || AplError::new(ErrorKind::Domain);
         let int = match Number::from_f64(n) {

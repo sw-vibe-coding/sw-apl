@@ -14,25 +14,27 @@ pub type Eval = fn(&[Tok], &mut State) -> AplResult<Option<(Array, bool)>>;
 /// no one can type it.
 const TAGS: &str = "\u{1}";
 
-/// Carry out `left←n`, `left` the arrow's left side.
+/// Carry out `left←n`, `left` the arrow's left side, whose name may
+/// be a system variable's.
 ///
 /// # Errors
 /// VALUE ERROR for a name with no value; SYNTAX ERROR for a left side
 /// that selects nothing; what the selection and the pairing report.
 pub(crate) fn selective(left: &[Tok], n: &Array, st: &mut State, eval: Eval) -> AplResult<()> {
     let at = left[0].at;
-    let wrapped = left.len() > 1 && left[0].kind == Kind::LParen;
-    let inner = if wrapped {
-        &left[1..left.len() - 1]
-    } else {
-        left
+    let inner = match left {
+        [open, mid @ .., _] if open.kind == Kind::LParen => mid,
+        _ => left,
     };
     let syntax = || AplError::new(ErrorKind::Syntax).at(at);
     let (rest, t, steps) = peeled(inner, st).ok_or_else(syntax)?;
-    let Kind::Name(name) = rest[t].kind.clone() else {
-        return Err(syntax());
+    let name = match &rest[t].kind {
+        Kind::Name(n) => n.clone(),
+        Kind::Quad(q) => format!("⎕{q}"),
+        _ => return Err(syntax()),
     };
-    let z = match st.vars.get(&name).cloned() {
+    let sys = name.strip_prefix('⎕').map(|q| st.sys(q));
+    let z = match sys.unwrap_or_else(|| st.vars.get(&name).cloned()) {
         _ if rest.len() == 1 && steps.is_empty() => Ok(n.clone()),
         None => Err(AplError::new(ErrorKind::Value)),
         Some(base) => replaced(base, (rest, t, &steps), n, st, eval),

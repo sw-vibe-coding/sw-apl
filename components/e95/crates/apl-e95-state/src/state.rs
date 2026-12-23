@@ -24,6 +24,9 @@ pub struct State {
     pub pw: usize,
     /// `⎕RL`, the random link.
     pub link: u64,
+    /// `⎕FC`, the format control: the characters as they were given,
+    /// which format reads the first six of.
+    pub fc: Vec<char>,
     /// What `⎕←` showed during the statement, in order, for the
     /// session to display.
     pub shown: Vec<Array>,
@@ -50,7 +53,8 @@ pub struct State {
 }
 
 impl Default for State {
-    /// A clear workspace: `⎕IO` 1, `⎕CT` 1E¯13, `⎕PP` 10, `⎕RL` 16807.
+    /// A clear workspace: `⎕IO` 1, `⎕CT` 1E¯13, `⎕PP` 10, `⎕RL` 16807,
+    /// `⎕FC` `.,*0_¯`.
     fn default() -> Self {
         State {
             vars: BTreeMap::new(),
@@ -59,6 +63,7 @@ impl Default for State {
             pp: 10,
             pw: 80,
             link: 16807,
+            fc: ".,*0_¯".chars().collect(),
             shown: Vec::new(),
             shared: Shared::default(),
             fns: BTreeMap::new(),

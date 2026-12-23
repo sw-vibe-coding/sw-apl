@@ -33,7 +33,7 @@ pub fn copy(args: &[&str], cx: &mut Ctx) -> Vec<String> {
 fn wanted(names: &[&str], from: &State) -> Vec<String> {
     if names.is_empty() {
         let all = from.vars.keys().chain(from.fns.keys()).cloned();
-        all.chain(["⎕IO", "⎕CT", "⎕PP", "⎕RL"].map(String::from))
+        all.chain(["⎕IO", "⎕CT", "⎕PP", "⎕RL", "⎕FC"].map(String::from))
             .collect()
     } else {
         names.iter().map(|n| (*n).to_string()).collect()

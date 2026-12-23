@@ -260,6 +260,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "apl-e95-field"
+version = "0.1.0"
+
+[[package]]
 name = "apl-e95-fns"
 version = "0.1.0"
 dependencies = [
@@ -341,6 +345,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "apl-e95-layout"
+version = "0.1.0"
+dependencies = [
+ "apl-e95-picture",
+ "apl-e95-value",
+ "apl-value",
+]
+
+[[package]]
 name = "apl-e95-lex"
 version = "0.1.0"
 dependencies = [
@@ -362,6 +375,7 @@ dependencies = [
  "apl-e95-index",
  "apl-e95-items",
  "apl-e95-join",
+ "apl-e95-layout",
  "apl-e95-nest",
  "apl-e95-part",
  "apl-e95-partition",
@@ -402,6 +416,14 @@ version = "0.1.0"
 dependencies = [
  "apl-e95-axis",
  "apl-e95-value",
+]
+
+[[package]]
+name = "apl-e95-picture"
+version = "0.1.0"
+dependencies = [
+ "apl-e95-field",
+ "apl-value",
 ]
 
 [[package]]

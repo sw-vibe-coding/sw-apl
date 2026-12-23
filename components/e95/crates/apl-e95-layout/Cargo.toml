@@ -1,0 +1,16 @@
+[package]
+name = "apl-e95-layout"
+description = "sw-apl2 (E) '95: dyadic format, by specification and by example, under QUAD FC"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+apl-e95-value = { path = "../apl-e95-value" }
+apl-e95-picture = { path = "../apl-e95-picture" }
+apl-value = { path = "../../../value/crates/apl-value" }
+
+[lints]
+workspace = true
