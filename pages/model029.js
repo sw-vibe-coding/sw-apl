@@ -1,7 +1,8 @@
 // (U) '74's 3D view: the owner's IBM 029 keypunch (console-3D, MIT),
-// drawn by three.js, with the card being shown standing in its punch
-// station. The model's own card there is printed with a stock
-// picture; this draws the deck's card over it instead.
+// drawn by three.js, with the card being shown in its punch station.
+// The model's own card there is printed with a stock picture; this
+// draws the deck's card over it instead, and moves it a column to the
+// left at each column punched, as the 029 moves a card past its punch.
 //
 // Loaded only when the 3D view is chosen: three.js is a megabyte.
 
@@ -10,7 +11,8 @@ import { drawCard } from "./card029.js";
 const at = new URL(import.meta.url).search;
 const here = (path) => new URL(`${path}${at}`, import.meta.url).href;
 
-// The card in the punch station. The loader writes a space in a
+// The card in the punch station, its origin column 1's middle, its
+// motion along the bed in its extras. The loader writes a space in a
 // node's name as an underscore and drops the dot before a number.
 const CARD = "static_029_punched_card_print";
 
@@ -88,6 +90,9 @@ function unlit(THREE, root) {
 // The card in the punch station, drawn from a canvas.
 function faceFor(THREE, root) {
   const mesh = root.getObjectByName(CARD);
+  const { punch_x_m: punch, column_pitch_m: pitch, motion_axis: axis } = mesh.userData;
+  const rest = mesh.position.clone();
+  const step = new THREE.Vector3(...axis).multiplyScalar(pitch);
   const canvas = document.createElement("canvas");
   canvas.width = 1600;
   const texture = new THREE.CanvasTexture(canvas);
@@ -95,10 +100,12 @@ function faceFor(THREE, root) {
   texture.flipY = false;
   texture.anisotropy = 4;
   mesh.material = new THREE.MeshBasicMaterial({ map: texture, transparent: true, side: THREE.DoubleSide });
-  const center = new THREE.Box3().setFromObject(mesh).getCenter(new THREE.Vector3());
+  // Looked at on the punch line, mid-card when half the card is done.
+  const center = new THREE.Box3().setFromObject(mesh).getCenter(new THREE.Vector3()).setX(punch);
   return {
     center,
     draw(text, holes, column) {
+      mesh.position.copy(rest).addScaledVector(step, column ?? 0);
       drawCard(canvas, text, holes, column);
       texture.needsUpdate = true;
     },

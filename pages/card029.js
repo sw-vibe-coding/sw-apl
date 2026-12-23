@@ -26,15 +26,17 @@ export function drawCard(canvas, text, holes, column = null) {
   printed(g, grid, text);
 }
 
-// Where the columns and rows are.
+// Where the columns and rows are: a card 7.375 inches across, its
+// columns 0.087 inch apart, column 1's middle 0.251 inch from the left
+// edge.
 function layout(w, h) {
-  const left = w * 0.025;
+  const col = (w * 0.087) / 7.375;
+  const left = (w * 0.251) / 7.375 - col / 2;
   const top = h * 0.045;
   return {
-    left, top,
-    col: (w - 2 * left) / COLUMNS,
+    left, top, col,
     row: (h - 2 * top) / ROWS,
-    cut: left * 1.6,
+    cut: w * 0.04,
   };
 }
 
