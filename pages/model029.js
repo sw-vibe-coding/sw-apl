@@ -12,7 +12,7 @@ const here = (path) => new URL(`${path}${at}`, import.meta.url).href;
 
 // The card in the punch station. The loader writes a space in a
 // node's name as an underscore and drops the dot before a number.
-const CARD = "static_029_punched_card_print001";
+const CARD = "static_029_punched_card_print";
 
 // Build the view in `host`. What is returned shows a card.
 export async function model029(host) {

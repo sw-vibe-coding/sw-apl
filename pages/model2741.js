@@ -201,7 +201,7 @@ function mover(rig, draw) {
 // sheet is hidden.
 function sheetFor(THREE, root, config) {
   // The loader writes a space in a node's name as an underscore.
-  const sheet = root.getObjectByName("static_loaded_cream_paper");
+  const sheet = root.getObjectByName("2741_loaded_paper_sheet");
   const box = new THREE.Box3().setFromObject(sheet);
   const size = box.getSize(new THREE.Vector3());
   sheet.visible = false;

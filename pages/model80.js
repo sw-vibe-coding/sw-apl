@@ -12,11 +12,11 @@ const here = (path) => new URL(`${path}${at}`, import.meta.url).href;
 // The CRT's face, by its material's name in the model.
 const GLASS = "unpowered gray CRT phosphor";
 // Each view, as stage3d.js frames it. The screen's center is near
-// (-0.039, 0.277, 0.023), facing +Z.
+// (-0.031, 0.258, 0.05), facing +Z.
 const VIEWS = {
-  closeup: { target: [-0.039, 0.277, 0.023], at: [0, 90, 0.3] },
-  half: { target: [-0.06, 0.18, 0.12], at: [10, 66, 0.95] },
-  full: { target: [0, 0.14, 0.02], at: [28, 64, 1.35] },
+  closeup: { target: [-0.031, 0.258, 0.05], at: [0, 90, 0.3] },
+  half: { target: [-0.052, 0.17, 0.147], at: [10, 66, 1.05] },
+  full: { target: [0.008, 0.121, 0.047], at: [28, 64, 1.35] },
 };
 const TITLES = { closeup: "Face the screen, to read it", half: "The monitor and the keyboard", full: "The whole TRS-80" };
 

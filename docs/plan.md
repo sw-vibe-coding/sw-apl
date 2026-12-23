@@ -1902,6 +1902,31 @@ So `e85-mode` becomes the skeleton of that component (its session,
 the CLI's dispatch, clear-workspace defaults and the command set),
 and `e85-nested-values` builds its value model and display inside it.
 
+## Owner direction (2026-12-23): the machines refreshed from console-3D
+
+"look at the updated models in ../console-3D and replace your 3D
+models with the newer more correct ones", then "so for each
+thumbnail and each 2D and 3D view in each APL demo, use the updated
+model". console-3D published new GLBs (`docs/live/`) and renders
+(`images/*-render.png`) on 2026-12-23 for the 2741, 029, TRS-80, PC
+with both displays and 3279; the 5100 (s5100-3D) is unchanged.
+
+- **`machines-refresh`**, inserted before `e95-sysvars`, in two
+  pushes so the timeline and the 3D views can be seen first:
+  1. The 3D views of (A), (C), (D), (E) and (U) load the new GLBs,
+     checked for the node and screen names each page reads; the
+     timeline and README thumbnails are the new renders.
+  2. The 2D views that are renders, (C)'s monitor and (D)'s desk,
+     are rendered again from the new models, with the screens'
+     glass measured again.
+- In `e95-sysvars` (2026-12-23), `⎕EM`, `⎕ET`, `⎕L`, `⎕R` and
+  `⎕LC` describe the state indicator's top line, which (E) has not
+  got, and `⎕PR` acts only on `⍞` input, which (E) has not got
+  either. They move to two steps after it: `e95-state-indicator`
+  (suspension, `)SI`, `)SINL`, `)SIS`, `)RESET`, resuming with a
+  branch, and those five variables) and `e95-quad-input` (`⎕` and
+  `⍞` input, with `⎕PR`).
+
 ## Owner direction (2026-12-17): C's output, paced and held
 
 Owner: in the C '80 demo, `)LOAD 1 BIRDS` then `DESCRIBE` scrolls off
