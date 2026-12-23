@@ -1,8 +1,9 @@
 number = 73
 slug = "e95-format-dyadic"
-status = "pending"
+status = "completed"
 description = "Split from e95-system: dyadic format in E per docs/mode-e.md and LR chapter 5..."
 role = "production"
 context_files = []
 created_at = "2026-12-20T09:36:45"
-commits = []
+completed_at = "2026-12-22T20:08:39"
+commits = ["4d6f996c8d46dbca7cda70cc72aef1b64b01000b"]
