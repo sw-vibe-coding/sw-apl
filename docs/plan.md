@@ -1902,6 +1902,29 @@ So `e85-mode` becomes the skeleton of that component (its session,
 the CLI's dispatch, clear-workspace defaults and the command set),
 and `e85-nested-values` builds its value model and display inside it.
 
+## Owner direction (2026-12-23): (U)'s printer, with or without the APL print bar
+
+Running a deck in (U), the owner asked whether UMD APL would have
+printed the glyph echo at all, or only Latin characters. Minker says
+Hagerty's print bar printed APL characters and UNIVAC offered it to
+every customer; not every site bought it. Owner: "add a setting to
+allow/disallow APL glyphs. could be a checkbox to the top right of
+the keyboard: [x] Printer with APL characters -- selected by
+default, Supresses the APL glyphs in printout when unchecked".
+
+- **`u74-print-bar`**, inserted after `machines-refresh`: the run
+  takes a printer, with the APL print bar (as now, the default) or
+  without. Without it the listing has no glyph echo (the card as
+  punched is the statement), an error shows the card's statement as
+  punched with the caret under its column, and any character the 029
+  cannot punch prints as its `$` spelling (the 029's `¬` for `~`).
+  The deck page's checkbox, at the keyboard's top right, chooses it
+  and is remembered.
+- `machines-refresh` closes after its 3D views, thumbnails and the
+  2741 and 029 fixes; its second part, (C)'s monitor and (D)'s desk
+  rendered again from the new models, is its own step,
+  `machines-2d-frames`, after `u74-print-bar`.
+
 ## Owner direction (2026-12-23): the machines refreshed from console-3D
 
 "look at the updated models in ../console-3D and replace your 3D
